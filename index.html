@@ -1,28 +1,37 @@
 <!doctype html>
-<html lang="en">
+<html lang="uk">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#101d30">
-<meta name="description" content="THE CHRISTMAS RESCUE — a 19-day winter adventure."><title>THE CHRISTMAS RESCUE · 19 Days to Save Christmas</title>
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet"><link rel="stylesheet" href="style.css"><link rel="icon" href="favicon.svg" type="image/svg+xml">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#17233a">
+<title>THE CHRISTMAS RESCUE — 19 Days to Save Christmas</title>
+<meta name="description" content="A magical illustrated Christmas village and a 19-day English adventure.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700;9..144,800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/style.css">
 </head>
 <body>
-<div class="snow-layer" id="snow" aria-hidden="true"></div>
-<header class="topbar"><a class="brand" href="#village" aria-label="Christmas Rescue home"><span class="brand-star">✦</span><span>THE CHRISTMAS <b>RESCUE</b></span></a><nav class="main-nav" aria-label="Main navigation"><button class="nav-btn active" data-page="village">Village map</button><button class="nav-btn" data-page="calendar">19-day calendar</button></nav><div class="top-actions"><label class="music-upload" for="musicFile" title="Choose your own Christmas music">♫ <span>Add music</span></label><input id="musicFile" type="file" accept="audio/*" hidden><button id="musicToggle" class="icon-btn" aria-label="Play or pause music" title="Play / pause music">▶</button><input id="volume" class="volume" type="range" min="0" max="1" step="0.05" value="0.35" aria-label="Music volume"><audio id="player" loop></audio></div></header>
+<div class="grain"></div><div class="snow" id="snow"></div>
+<header class="topbar">
+  <a class="brand" href="#village"><span class="brand-mark">✦</span><span>THE CHRISTMAS <b>RESCUE</b><small>19 DAYS TO SAVE CHRISTMAS</small></span></a>
+  <nav><button class="nav active" data-page="village">The village</button><button class="nav" data-page="calendar">Advent calendar</button></nav>
+  <div class="top-right"><button class="tiny-btn" id="musicPick">♫ Music</button><input id="musicFile" type="file" accept="audio/*" hidden><button class="tiny-btn" id="musicToggle" title="Play or pause">▶</button><button class="tiny-btn admin-trigger" id="adminOpen">✧ Teacher</button><audio id="player" loop></audio></div>
+</header>
 <main>
 <section class="page active" id="villagePage" data-page-panel="village">
-<section class="hero"><div><p class="eyebrow">A LITTLE MAGIC IS WAITING</p><h1>Welcome to the<br><em>Christmas Village.</em></h1><p class="hero-copy">The town has fallen quiet. Explore its snowy streets, visit the homes and help bring the Christmas lights back, one little discovery at a time.</p><div class="hero-chips"><span>✧ 15 participant homes</span><span>✧ 1 teacher’s house</span><span>✧ 19 days of adventure</span></div></div><aside class="mission-card"><span class="mission-symbol">✧</span><p class="eyebrow">YOUR MISSION</p><strong>Bring back<br>the Christmas glow.</strong><p>Every home has a story. Every day brings a new task, a clue and a little reward.</p><button class="gold-btn" id="goCalendar">Explore the calendar <span>→</span></button></aside></section>
-<section class="map-section"><div class="section-title"><div><p class="eyebrow">EXPLORE THE TOWN</p><h2>The village map</h2><p class="section-sub">Choose a house to visit. Each home is its own little place.</p></div><div class="map-key"><span><i class="key-window"></i> Waiting to be lit</span><span><i class="key-house"></i> Visit a home</span></div></div>
-<div class="map-shell"><div class="map-tools"><span class="map-status"><i></i> WINTER NIGHT · LIVE MAP</span><div class="map-tool-buttons"><button id="zoomOut" aria-label="Zoom out">−</button><span id="zoomValue">100%</span><button id="zoomIn" aria-label="Zoom in">+</button><button id="mapReset" aria-label="Reset map">↺</button></div></div>
-<div class="map-viewport" id="mapViewport"><div class="town-map" id="townMap"><div class="sky-glow"></div><div class="moon"></div><div class="hill hill-back"></div><div class="hill hill-front"></div><div class="road road-main"></div><div class="road road-cross"></div><div class="town-square"><div class="square-tree"><i></i><i></i><i></i><b>✦</b></div><span>THE QUIET SQUARE</span></div><div class="map-decoration lamp lamp-a"><i></i></div><div class="map-decoration lamp lamp-b"><i></i></div><div class="map-decoration pine pine-a">♠</div><div class="map-decoration pine pine-b">♠</div><div class="map-decoration pine pine-c">♠</div><div class="map-decoration fence fence-a"></div><div class="map-decoration fence fence-b"></div><div class="house-grid" id="houseGrid"></div><button class="teacher-house" id="teacherHouse" aria-label="Visit the teacher's house"><span class="teacher-roof"></span><span class="teacher-body"><i class="teacher-window"></i><i class="teacher-door"></i><b>✦</b></span><span class="house-caption">TEACHER’S HOUSE</span></button><div class="map-sign">CHRISTMAS VILLAGE <small>EST. IN WINTER</small></div></div></div><div class="map-bottom"><span>Drag to explore · Scroll or use + / − to zoom</span><span>2D illustrated town map</span></div></div>
-</section>
-<section class="town-note"><div class="note-icon">✉</div><div><p class="eyebrow">A MESSAGE FROM THE NORTH POLE</p><h3>The first light is waiting for you.</h3><p>Visit a home, look around and discover the little things that make this town special. Your adventure begins with one small step.</p></div><button class="outline-btn" id="firstChapter">Read the first chapter →</button></section>
+  <div class="village-scene">
+    <div class="scene-vignette"></div><div class="scene-heading"><span class="eyebrow">A PLACE WHERE WINTER MAGIC LIVES</span><h1>Welcome to<br><em>Christmas Village.</em></h1><p>Fifteen little homes. One extraordinary rescue.</p><div class="scene-actions"><button class="gold-btn" id="joinBtn">Enter your house <span>→</span></button><button class="glass-btn" id="calendarBtn">Open the advent calendar</button></div></div>
+    <div class="scene-bottom"><span>✦ THE NORTHLIGHT VALLEY</span><span id="villageStatus">15 homes are waiting to be filled</span><span>EST. IN WINTER</span></div>
+    <div class="house-hotspots" id="houseGrid" aria-label="The fifteen houses"></div>
+    <button class="teacher-house" id="teacherHouse"><span>⌂</span><small>TEACHER’S HOUSE</small></button>
+  </div>
+  <section class="village-legend"><div><span class="legend-dot empty"></span> Available home</div><div><span class="legend-dot occupied"></span> A home with a resident</div><div class="legend-note">Choose a cottage to see its details. Your teacher gives you the private house code.</div></section>
 </section>
 <section class="page calendar-page" id="calendarPage" data-page-panel="calendar">
-<div class="calendar-hero"><p class="eyebrow">YOUR ADVENTURE · 19 CHAPTERS</p><h1>One town.<br><em>Nineteen days.</em></h1><p>Open each day to discover its story, complete an English challenge and collect a little Christmas reward.</p><div class="calendar-progress"><div class="progress-label"><span>YOUR CHRISTMAS RESCUE</span><b id="progressText">0 / 19 completed</b></div><div class="progress-track"><i id="progressBar"></i></div></div></div>
-<div class="calendar-layout"><div class="calendar-board" id="calendarBoard"></div><aside class="calendar-side"><div class="reward-box"><div class="gift-art">🎁</div><p class="eyebrow">YOUR REWARD SHELF</p><h3>Little treasures</h3><p>Every completed challenge can bring a new decoration, toy or magical keepsake.</p><div class="reward-shelf" id="rewardShelf"><span class="empty-reward">Your first surprise is waiting…</span></div></div><div class="calendar-tip"><span>✧</span><div><b>One day at a time</b><p>Complete chapters in order to unlock the next part of the story.</p></div></div></aside></div>
+ <div class="calendar-heading"><span class="eyebrow">THE STORY UNFOLDS ONE DAY AT A TIME</span><h1>Nineteen days.<br><em>One Christmas to save.</em></h1><p>Follow the clues, talk to the villagers and complete creative English missions.</p><div class="progress-wrap"><span id="progressText">0 / 19 chapters completed</span><div class="progress"><i id="progressBar"></i></div></div></div>
+ <div class="calendar-content"><div class="calendar-board" id="calendarBoard"></div><aside class="reward-panel"><div class="reward-art">🎁</div><span class="eyebrow">YOUR TREASURE SHELF</span><h2>Little things<br>with big magic.</h2><p>Collect decorations and keepsakes as you help the village.</p><div class="reward-shelf" id="rewardShelf">Your first treasure is waiting…</div><button class="glass-btn" id="backVillage">← Back to the village</button></aside></div>
 </section>
 </main>
-<footer><span>✦ THE CHRISTMAS RESCUE</span><span>19 DAYS TO SAVE CHRISTMAS</span><span>MADE WITH A LITTLE WINTER MAGIC</span></footer>
-<div class="overlay" id="overlay" aria-hidden="true"><section class="dialog" id="dialog" role="dialog" aria-modal="true" aria-labelledby="dialogTitle"><button class="close-btn" id="closeDialog" aria-label="Close">×</button><div id="dialogContent"></div></section></div>
-<script src="adventure-data.js"></script><script src="app.js"></script>
+<footer><span>✦ THE CHRISTMAS RESCUE</span><span>AN ILLUSTRATED WINTER ADVENTURE</span><span>MADE WITH A LITTLE MAGIC</span></footer>
+<div class="modal" id="modal" aria-hidden="true"><div class="modal-card"><button class="modal-close" id="modalClose">×</button><div id="modalContent"></div></div></div>
+<div class="curtain-intro" id="curtainIntro" aria-hidden="true"><div class="curtain-title"><span>YOU ARE INVITED TO</span><h1>Christmas Village</h1><p>A little magic is waiting behind the curtain.</p><button class="gold-btn" id="openCurtain">Open the story ✦</button></div><div class="curtain left"></div><div class="curtain right"></div><div class="curtain-rope">✦</div></div>
+<script src="/adventure-data.js"></script><script src="/app.js"></script>
 </body></html>
