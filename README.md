@@ -1,45 +1,50 @@
-# THE CHRISTMAS RESCUE — Version 3
+# THE CHRISTMAS RESCUE — Version 4 preview
 
-A painterly winter-village adventure with 15 private participant homes, one teacher house, one-time curtain intro, individual home codes, room decoration, and a 19-day calendar.
+A continuation of the supplied Cloudflare Workers + D1 project. This version keeps the existing project structure, Worker endpoints, D1 migration and original Day 1–3 learning content.
 
-## What's included
+## Version 4 changes
 
-- Full-screen hand-painted winter village artwork, 15 separate clickable cottage hotspots and responsive layout.
-- One-time opening-curtain scene (per browser).
-- 15 private house codes generated on the server; codes are shown only in the teacher dashboard and to the resident after entering.
-- One house per participant. A code belongs to exactly one house. The same code can be used on another device to return to that same house.
-- Name and English level A1–C2 are saved when the house is first claimed.
-- Room decoration: add and drag furniture/decor, save the layout to the shared database.
-- House-specific progress and reward shelf.
-- Separate village and calendar screens; original day 1–3 content for all six CEFR levels retained. Days 4–19 are clearly marked as coming soon until the remaining original activity content is added.
-- Teacher dashboard protected by an `ADMIN_KEY` secret. Teacher can see all house codes and assigned residents.
-- User-selected music plays locally in the current browser; audio is not uploaded.
+- Participant preview access no longer requires registration, passwords, private house codes or an API key.
+- A participant can choose any of the 15 houses, enter a display name and CEFR level, and open the room.
+- Guest house selection, progress, rewards and room layout are saved in the current browser's local storage.
+- Existing Cloudflare Worker and D1 code remain in place. The database and `ADMIN_KEY` secret are not deleted or changed.
+- House numbers are drawn on the front facade of each house illustration; the 15 house icons have architectural variations.
+- The participant room has a dark, unlit fireplace portal into an interactive Magical Realm preview, featuring the giant cactus tree, lanterns and an elf.
+- The Magical Realm includes a level-adjusted English word mini-game.
+- The room supports adding and dragging decorations, plus local image uploads (PNG/JPEG/WEBP/GIF). PNG transparency is preserved.
+- The cat has pet/feed interactions and simple reactions.
+- The teacher's house is directly explorable in preview mode and includes a cat and a dog.
+- The shared Christmas tree has a local preview decoration panel.
+- The 19-day calendar has a red Christmas palette. Days 1–3 remain playable; days 4–19 are marked as coming soon.
+- Music volume control has been added. Music files are selected by the visitor and stay in the current browser.
+- The opening curtain has a symmetrical decorative divider.
 
-## Important: one-time Cloudflare setup required
+## Important preview-mode limits
 
-This version uses Cloudflare D1 so house occupancy, house codes, furniture and progress are shared across different devices. The app will not support shared sign-in until D1 and the admin secret are configured.
+Guest mode is intentionally local to the current browser. A guest's house choice, uploaded pictures, room layout, shared-tree preview decorations and progress are not synchronized to other devices or participants. Clearing browser site data can remove this local preview data.
 
-1. In Cloudflare Dashboard, open **Workers & Pages → D1 SQL Database → Create database**. Name it `christmas-rescue-db`.
-2. Copy the database ID from the database details.
-3. Open `wrangler.toml` and replace `REPLACE_WITH_YOUR_D1_DATABASE_ID` with that ID.
-4. In the connected GitHub repository, upload the contents of this folder to the repository root. Keep any unrelated existing files only if they are still needed; use this `wrangler.toml` as the Worker configuration.
-5. In Cloudflare, add the Worker secret **ADMIN_KEY** (Settings → Variables and Secrets). Choose a strong private password and do not put it in GitHub.
-6. Deploy. Open the new D1 database → **Console** and paste/run the SQL from `migrations/0001_init.sql` once. (Alternatively, apply it with Wrangler: `npx wrangler d1 migrations apply christmas-rescue-db --remote`.)
-7. Open the site and use the **Teacher** button. Enter the same `ADMIN_KEY`. The dashboard initializes the 15 houses and generates their codes. Give each participant only their assigned code.
+Image uploads are kept as browser-local data URLs, with a 1.2 MB per-image limit in this preview. This is not a shared server upload system. A later storage implementation will be needed for cross-device images and shared participant rooms.
 
-If the project is deployed through GitHub integration, a change to `wrangler.toml` will trigger a new deployment. Check the deployment log for D1 binding errors. Do not share the admin key or the teacher's house-code list publicly.
+The teacher house preview is open so the interface can be tested. The separate administrative dashboard remains protected by the existing Cloudflare Worker `ADMIN_KEY`. Never place the secret in public source code or share it in chat.
 
-## How the house-code flow works
+## Run locally
 
-- Teacher opens the Teacher dashboard and sees the 15 generated codes.
-- Teacher privately gives each participant one code.
-- Participant selects the matching house on the village map, enters the code, their name and English level.
-- The server verifies that the code belongs to the selected house and claims the house if it is still empty.
-- The resident can use that same code on another device to return to the same house. The code is the access credential, so it must be kept private.
+1. Extract the ZIP.
+2. Open the project folder containing `wrangler.toml` in VS Code.
+3. For a quick static preview, serve the `public` folder using a local static server. The front end calls `/api/state` opportunistically; if the API is unavailable, it falls back to local guest mode.
+4. For a full Worker/D1 development session, use the existing Cloudflare setup and a correctly configured D1 binding.
 
-## Notes / current limits
+## Cloudflare deployment caution
 
-- This is the next functional foundation, not the final complete game. Day 1–3 learning content is present; days 4–19 and the full story/dialogue sequence still need to be authored and added for all six levels.
-- The first-time curtain is remembered by the browser. Clearing browser data can make the intro play again.
-- The current furniture editor saves emoji-based decor positions. It is a working interaction prototype; the next art pass should replace these symbols with original illustrated furniture assets.
-- The teacher dashboard currently lists codes and occupants. More controls (reset house, change assigned level, unlock day, inspect submissions) can be added in a later admin iteration.
+`wrangler.toml` in the supplied project contains `REPLACE_WITH_YOUR_D1_DATABASE_ID`. Do not run a Wrangler deployment with that placeholder. The existing Cloudflare dashboard binding may already be configured independently; verify it in Cloudflare before changing deployment settings. This version does not modify the D1 schema or require new secrets.
+
+## Version 5 additions
+
+- Participants can export their current browser-local save to a JSON file and import it again for the same house.
+- Import validates the save format, house number, CEFR level, chapter numbers and local decoration data before applying it.
+- The admin house register now clearly identifies itself as read-only and shows house/occupancy totals. No participant records can be edited from this view.
+- `DATA-SAFETY.md` contains the mandatory Cloudflare D1 backup, verification and non-destructive update procedure.
+
+## Data protection status
+
+This release makes no database changes and adds no migrations. `worker.js`, `wrangler.toml`, and `migrations/0001_init.sql` are preserved from the supplied v3 source. The live Cloudflare D1 database has not been accessed or backed up from this workspace. The JSON export feature backs up only local preview progress; it is not a D1 database backup.
