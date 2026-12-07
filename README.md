@@ -1,33 +1,21 @@
 # THE CHRISTMAS RESCUE — 19 Days to Save Christmas
 
-A standalone, static HTML/CSS/JavaScript preview of the illustrated Christmas Village. It does not require Lovable, Supabase, Node.js, a build step, or environment variables.
+Independent static preview build for Cloudflare Workers static assets.
 
-## Preview locally
+## Files
+- `index.html` — page structure and separate Village / Calendar views
+- `style.css` — responsive visual system, 2D town, room interiors, animations
+- `app.js` — map camera, individual homes, calendar, local preview progress, rewards, soundtrack player
+- `adventure-data.js` — original Days 1–3 activity data for A1, A2, B1, B2, C1 and C2, extracted from the supplied project
 
-Open `index.html` in a modern browser (Chrome, Edge, Firefox, or Safari).
+## Deploy
+Upload the contents of this folder to the connected GitHub repository and commit. Cloudflare will deploy the updated static assets.
 
-## Upload to GitHub
-
-Upload the **contents of this folder** to the root of your repository, not the ZIP file and not the enclosing folder. The repository root should contain `index.html`, `style.css`, `app.js`, `favicon.svg`, `README.md`, `_headers`, and `robots.txt`.
-
-## Publish with Cloudflare Pages + GitHub
-
-- Connect the GitHub repository to Cloudflare Pages.
-- Production branch: `main`
-- Framework preset: `None`
-- Build command: leave empty (or use `exit 0` if the dashboard requires a command)
-- Build output directory: `/` (the repository root; if the UI requires a relative path, use `.`)
-
-Cloudflare Pages will redeploy after each commit pushed to the connected GitHub repository.
-
-## What's included in this preview
-
-- Illustrated winter village with 15 individually named houses.
-- Clickable houses with information panels.
-- Pan and zoom controls, mouse-wheel zoom, and fullscreen view.
-- 19-day adventure strip; the first three chapter names are displayed as preview content.
-- Responsive layout for desktop and mobile.
-
-## Important scope note
-
-This is the independent visual preview, not the complete learning platform. Participant accounts, teacher/admin tools, saved progress, six differentiated English-level activity sets, and the complete 19-day story are not implemented in this static edition. No data is sent to a server or saved between devices.
+## Notes
+- The 15 participant homes are independent 2D buttons. Hover styling does not override their positioning transform.
+- House windows start dark and light only after entering that home.
+- The teacher's house opens a separate study interior with a dog and a cat.
+- The calendar contains 19 days. Days 1–3 use the original six-level chapter text, questions, options, feedback and rewards from `src/lib/adventure-content.ts`. Days 4–19 are marked as coming soon rather than inventing the original learning content.
+- Preview completion is stored locally in the browser with `localStorage`; it is not shared between devices or users.
+- The soundtrack picker plays a user-selected audio file locally in the current browser session. The file is not uploaded to a server. Browsers may require a click before audio can play.
+- This static preview does not implement participant accounts, admin permissions, server-side progress, multiplayer, or the original Supabase foundation. Teacher-house access is a visual preview only; role restrictions must be reconnected to the original authenticated app before public use.

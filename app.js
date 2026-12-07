@@ -1,15 +1,99 @@
-const houses=[
- ['The Lantern House','#e7cda8','#a54d4d'],['The Gingerbread Home','#e6bd91','#8b5549'],['The Pinecone Cottage','#d4d9bb','#52745e'],['The Snowflake House','#d4e2e4','#57758b'],['The Holly Cottage','#dfc1aa','#9b5b53'],['The Red Sled House','#e7c9a2','#a34d43'],['The Bell Tower Home','#d8d0b7','#687c78'],['The Bluebird Cottage','#c5d8d9','#50718b'],['The Candlelight House','#e9d5b2','#a36d4d'],['The Toymaker’s Home','#d7c2a6','#8d5a55'],['The Starry Cottage','#e2d8c0','#74618b'],['The Reindeer Lodge','#c7d1b5','#657b58'],['The Cocoa House','#e4c1a5','#8b4b48'],['The Wishing Well Home','#d7d9cf','#647c85'],['The Northlight Cottage','#d8c8ae','#7c5b62']
+const $ = (s, root=document) => root.querySelector(s);
+const $$ = (s, root=document) => [...root.querySelectorAll(s)];
+
+// Independent, stable 2D house objects. The camera moves the map container only;
+// hover effects animate each house button without overriding its map position.
+const houses = [
+ ['The Lantern House','#d8b995','#8e4c4d','lantern'],['The Gingerbread Home','#d9ad83','#8a5144','ginger'],['The Pinecone Cottage','#c4c9a7','#536c56','pine'],['The Snowflake House','#b8d0d5','#527187','snow'],['The Holly Cottage','#d5b6a3','#95554e','holly'],
+ ['The Red Sled House','#d7b58e','#9c4742','sled'],['The Bell Tower Home','#c7c3ad','#687b78','bell'],['The Bluebird Cottage','#b6cbd0','#4f7186','blue'],['The Candlelight House','#ddc29b','#956448','candle'],['The Toymaker’s Home','#c9b49c','#81544f','toy'],
+ ['The Starry Cottage','#d1c6b3','#6e6081','star'],['The Reindeer Lodge','#bbc7a9','#5f7756','deer'],['The Cocoa House','#d7b19b','#854c48','cocoa'],['The Wishing Well Home','#c4c9c2','#61767c','wish'],['The Northlight Cottage','#cdbca7','#77565d','north']
 ];
-const positions=[[180,300],[365,250],[555,280],[770,245],[975,290],[115,475],[300,445],[500,430],[700,420],[900,455],[1080,485],[205,600],[435,585],[690,590],[930,600]];
-const scene=document.getElementById('scene');
-function houseSvg(h,i){const [x,y]=positions[i], [name,wall,roof]=h;return `<g class="house" data-house="${i}" tabindex="0" role="button" aria-label="Open ${name}" transform="translate(${x} ${y})"><ellipse cx="0" cy="60" rx="76" ry="18" fill="#294353" opacity=".35"/><path d="M-54 0 L0 -34 55 0 55 56 0 85 -54 56Z" fill="${wall}"/><path d="M0 -34 L55 0 55 56 0 85Z" fill="#a9b9b1" opacity=".52"/><path d="M-65 1 L0 -54 65 1 50 9 0 -31 -50 9Z" fill="${roof}"/><path d="M0 -54 L65 1 50 9 0 -31Z" fill="#603d4b"/><path d="M-65 1 L0 -54 0 -40 -52 7Z" fill="#f2e8d5" opacity=".88"/><path d="M-38 17 h17 v21 h-17z" class="window"/><path d="M20 17 h17 v21 h-17z" class="window"/><path d="M-8 43 h19 v34 h-19z" class="door"/><circle cx="6" cy="60" r="1.7" fill="#f1c77d"/><path d="M-40 0v-19h-10v10h-7" stroke="#e9d7b9" stroke-width="3" fill="none" opacity=".7"/><path d="M27 -29v-31h13v26" fill="#9a6b60"/><path d="M30 -62q-8 -12 1 -17m6 17q-3 -11 6 -16" stroke="#e4eeee" stroke-width="3" fill="none" opacity=".4"/><path d="M-54 56 L0 85 55 56" fill="none" stroke="#f4eee0" stroke-width="5"/><path d="M-46 9h92" stroke="#fff4dd" stroke-width="3" opacity=".55"/><text class="label" x="0" y="108">${String(i+1).padStart(2,'0')} · ${name.replace('The ','').replace('’','')}</text><circle cx="-49" cy="-3" r="3" fill="#f4cb7b" filter="url(#glow)"/><circle cx="48" cy="4" r="3" fill="#f4cb7b" filter="url(#glow)"/></g>`}
-function tree(x,y,s=1){return `<g class="tree" transform="translate(${x} ${y}) scale(${s})"><ellipse cy="39" rx="29" ry="8" fill="#38535a" opacity=".3"/><path d="M0 -75 L-28 -28 -14 -28 -38 5 -17 5 -45 36 H45 L17 5 38 5 14 -28 28 -28Z" fill="#42695e" stroke="#a8c4b2" stroke-width="2"/><path d="M0 -75 L-28 -28 -14 -28 -38 5 -17 5 -45 36 H0Z" fill="#567d6a"/><path d="M0 36v22" stroke="#795e4a" stroke-width="10"/><circle cx="0" cy="-76" r="5" fill="#f5d28b" filter="url(#glow)"/><circle cx="-16" cy="-12" r="3" fill="#f3c77a"/><circle cx="17" cy="7" r="3" fill="#f3c77a"/><circle cx="-2" cy="20" r="3" fill="#f3c77a"/></g>`}
-scene.innerHTML=tree(600,220,1.15)+tree(70,480,.8)+tree(1135,390,.9)+tree(810,650,.7)+tree(360,170,.65)+houses.map(houseSvg).join('')+`<g transform="translate(600 85)"><path d="M0 0v94" stroke="#d6e1dc" stroke-width="3"/><path d="M0 5l65 18-65 22z" fill="#b34e49"/><path d="M0 5l-49 15 49 25z" fill="#e3b86f"/><text x="0" y="-13" text-anchor="middle" fill="#f1d49a" font-size="10" letter-spacing="3">CHRISTMAS VILLAGE</text></g>`;
-let scale=1,tx=0,ty=0,drag=null;const svg=document.getElementById('villageMap'),viewport=document.getElementById('viewport');function updateView(){document.getElementById('scene').setAttribute('transform',`translate(${tx} ${ty}) translate(600 360) scale(${scale}) translate(-600 -360)`);document.getElementById('zoomLabel').textContent=Math.round(scale*100)+'%'}function zoom(n){scale=Math.max(.75,Math.min(1.8,scale+n));updateView()}document.getElementById('zoomIn').onclick=()=>zoom(.12);document.getElementById('zoomOut').onclick=()=>zoom(-.12);document.getElementById('resetView').onclick=()=>{scale=1;tx=ty=0;updateView()};viewport.addEventListener('wheel',e=>{e.preventDefault();zoom(e.deltaY<0?.08:-.08)},{passive:false});viewport.addEventListener('pointerdown',e=>{if(e.target.closest('.house'))return;drag={x:e.clientX,y:e.clientY,tx,ty};viewport.setPointerCapture(e.pointerId)});viewport.addEventListener('pointermove',e=>{if(!drag)return;const r=viewport.getBoundingClientRect();tx=drag.tx+(e.clientX-drag.x)*1200/r.width/scale;ty=drag.ty+(e.clientY-drag.y)*720/r.height/scale;updateView()});viewport.addEventListener('pointerup',()=>drag=null);viewport.addEventListener('pointercancel',()=>drag=null);
-const modal=document.getElementById('modal');function openModal({eyebrow,title,copy,art='⌂',details='',primary='Take a look inside',action}){document.getElementById('modalEyebrow').textContent=eyebrow;document.getElementById('modalTitle').textContent=title;document.getElementById('modalCopy').textContent=copy;document.getElementById('modalArt').textContent=art;document.getElementById('modalDetails').innerHTML=details;const actions=document.getElementById('modalActions');actions.innerHTML=`<button class="gold-button" id="modalPrimary">${primary} <span>↗</span></button><button class="modal-secondary" id="modalCloseAlt">Back to village</button>`;document.getElementById('modalPrimary').onclick=action||(()=>closeModal());document.getElementById('modalCloseAlt').onclick=closeModal;modal.classList.add('open');modal.setAttribute('aria-hidden','false')}
-function closeModal(){modal.classList.remove('open');modal.setAttribute('aria-hidden','true')}document.getElementById('closeModal').onclick=closeModal;modal.addEventListener('click',e=>{if(e.target===modal)closeModal()});document.addEventListener('keydown',e=>{if(e.key==='Escape')closeModal()});function activateHouse(g){if(!g)return;const i=Number(g.dataset.house);document.querySelectorAll('.house').forEach(x=>x.classList.remove('selected'));g.classList.add('selected');openModal({eyebrow:'A LITTLE HOME IN THE VILLAGE',title:`${houses[i][0]}`,copy:'Every home has its own character, its own warm light, and a story waiting to be discovered. This is a preview of the village — no account or sign-in is needed.',art:['⌂','❄','✧','♧','✦'][i%5],details:`<b>HOUSE ${String(i+1).padStart(2,'0')} OF 15</b><br>One of fifteen homes in the Christmas Village.<br><span style="color:#e7c27d">✧</span> Participant house preview` ,primary:'Explore the adventure',action:()=>openDay(1)});}
-scene.addEventListener('click',e=>activateHouse(e.target.closest('.house')));
-scene.addEventListener('keydown',e=>{const g=e.target.closest('.house');if(g&&(e.key==='Enter'||e.key===' ')){e.preventDefault();activateHouse(g);}});
-const chapters=[['A Letter by the Fireplace','A new home. A mysterious message.'],['Footprints in the Snow','Someone was here last night.'],['The Cactus Christmas Tree','Something strange has happened to the magic.']];function openDay(day){if(day>3){openModal({eyebrow:`DAY ${String(day).padStart(2,'0')} · COMING SOON`,title:'A new chapter is on its way',copy:'This chapter belongs to the 19-day Christmas adventure. Its story and English activities will be added as the project develops.',art:'✧',details:'<b>19 DAYS TO SAVE CHRISTMAS</b><br>Six English levels are planned: A1, A2, B1, B2, C1 and C2.',primary:'Back to the village'});return}const c=chapters[day-1];openModal({eyebrow:`CHAPTER ${String(day).padStart(2,'0')} · THE CHRISTMAS RESCUE`,title:c[0],copy:c[1]+' Your journey begins in a quiet village covered in snow. Look closely: the smallest detail may become an important clue.',art:['✉','❄','🌵'][day-1],details:`<b>YOUR LEARNING JOURNEY</b><br>Choose one of six English levels: A1 · A2 · B1 · B2 · C1 · C2<br><br><span style="color:#e7c27d">Preview note:</span> the original project contains complete level-specific activities for the first three days. The independent edition is being rebuilt chapter by chapter.`,primary:'Lovely — continue exploring'});}
-const track=document.getElementById('dayTrack');for(let i=1;i<=19;i++){const b=document.createElement('button');b.className='day-dot'+(i===1?' available':'');b.textContent=i;b.title=`Day ${i}`;b.onclick=()=>openDay(i);track.appendChild(b)}document.getElementById('openDayOne').onclick=()=>openDay(1);document.getElementById('explore').onclick=()=>document.querySelector('.village-section').scrollIntoView({behavior:'smooth'});document.getElementById('fullscreen').onclick=()=>{if(!document.fullscreenElement)document.querySelector('.village-frame').requestFullscreen?.();else document.exitFullscreen?.()};document.getElementById('ambience').onclick=()=>openModal({eyebrow:'WINTER MOOD',title:'A quiet winter moment',copy:'Imagine the soft sound of snow falling, the warmth of a glowing window, and a little bell somewhere in the distance.',art:'♫',details:'Sound is decorative in this preview. No audio is played.',primary:'Back to the village'});
+const grid = $('#houseGrid');
+houses.forEach((h,i)=>{
+ const b=document.createElement('button'); b.className=`house house-${h[3]}`; b.type='button'; b.dataset.house=i; b.setAttribute('aria-label',`Visit ${h[0]}`);
+ b.style.setProperty('--wall',h[1]); b.style.setProperty('--roof',h[2]);
+ b.innerHTML=`<span class="house-shadow"></span><span class="house-roof"><i></i></span><span class="house-front"><i class="window window-left"></i><i class="window window-right"></i><i class="door"></i><b class="number">${String(i+1).padStart(2,'0')}</b></span><span class="house-caption">${h[0].replace('The ','')}</span>`;
+ b.addEventListener('click',()=>openHouse(i)); grid.appendChild(b);
+});
+
+// Snowfall is decorative only and does not affect map interaction.
+const snow=$('#snow'); for(let i=0;i<58;i++){const f=document.createElement('i');f.className='flake';f.style.left=(Math.random()*100)+'%';f.style.animationDuration=(8+Math.random()*14)+'s';f.style.animationDelay=(-Math.random()*18)+'s';f.style.opacity=(.25+Math.random()*.65).toFixed(2);f.style.setProperty('--drift',(Math.random()*90-45)+'px');f.style.width=f.style.height=(2+Math.random()*3)+'px';snow.appendChild(f)}
+
+// Separate navigation: map and calendar are distinct views, not stacked widgets.
+function showPage(name){$$('[data-page-panel]').forEach(p=>p.classList.toggle('active',p.dataset.pagePanel===name));$$('.nav-btn').forEach(b=>b.classList.toggle('active',b.dataset.page===name));window.scrollTo({top:0,behavior:'smooth'});}
+$$('.nav-btn').forEach(b=>b.addEventListener('click',()=>showPage(b.dataset.page)));
+$('#goCalendar').onclick=()=>showPage('calendar'); $('#firstChapter').onclick=()=>openDay(1); $('#goCalendar').setAttribute('type','button');
+
+// Map camera: map objects keep their own coordinates; pointer drag moves the map as a whole.
+const viewport=$('#mapViewport'), town=$('#townMap'); let scale=1, offsetX=0, offsetY=0, drag=null;
+function renderCamera(){town.style.transform=`translate(${offsetX}px,${offsetY}px) scale(${scale})`;$('#zoomValue').textContent=Math.round(scale*100)+'%'}
+function zoomBy(v){scale=Math.max(.78,Math.min(1.55,scale+v));renderCamera()}
+$('#zoomIn').onclick=()=>zoomBy(.1);$('#zoomOut').onclick=()=>zoomBy(-.1);$('#mapReset').onclick=()=>{scale=1;offsetX=offsetY=0;renderCamera()};
+viewport.addEventListener('wheel',e=>{e.preventDefault();zoomBy(e.deltaY<0?.06:-.06)},{passive:false});
+viewport.addEventListener('pointerdown',e=>{if(e.target.closest('button'))return;drag={x:e.clientX,y:e.clientY,ox:offsetX,oy:offsetY};viewport.setPointerCapture(e.pointerId)});
+viewport.addEventListener('pointermove',e=>{if(!drag)return;offsetX=drag.ox+(e.clientX-drag.x);offsetY=drag.oy+(e.clientY-drag.y);renderCamera()});
+['pointerup','pointercancel','lostpointercapture'].forEach(ev=>viewport.addEventListener(ev,()=>drag=null));
+
+// Dialog helpers and home interiors.
+const overlay=$('#overlay'), dialogContent=$('#dialogContent');
+function openDialog(html){dialogContent.innerHTML=html;overlay.classList.add('open');overlay.setAttribute('aria-hidden','false');document.body.classList.add('dialog-open')}
+function closeDialog(){overlay.classList.remove('open');overlay.setAttribute('aria-hidden','true');document.body.classList.remove('dialog-open')}
+$('#closeDialog').onclick=closeDialog;overlay.addEventListener('click',e=>{if(e.target===overlay)closeDialog()});document.addEventListener('keydown',e=>{if(e.key==='Escape')closeDialog()});
+function openHouse(i){const h=houses[i];openDialog(`<div class="interior-screen"><div class="interior-top"><span>✦ ${h[0].toUpperCase()}</span><span>PARTICIPANT HOME · ${String(i+1).padStart(2,'0')}</span></div><div class="room room-home"><div class="room-window"><i></i><b>✧</b></div><div class="shelf"><i>▱</i><i>▱</i><i>▱</i></div><div class="fireplace"><div class="mantel"><span>♡</span><span>✦</span><span>♡</span></div><div class="firebox"><i class="logs"></i></div><div class="hearth"></div></div><div class="armchair"><i></i></div><div class="rug"></div><div class="cactus-tree"><b>✦</b><i></i><i></i><i></i><span>THE CACTUS TREE</span></div><div class="gift gift-one">✧</div><div class="gift gift-two">✦</div><div class="cat">♟</div></div><div class="interior-copy"><p class="eyebrow">A PLACE TO FEEL AT HOME</p><h2>Come in, stay a while.</h2><p>The hearth is quiet for now, the snow is falling outside, and a little cactus-shaped Christmas tree is waiting to be decorated. Look around and discover your own cosy corner.</p><div class="interior-actions"><button class="gold-btn" id="roomTask">Open today’s task →</button><button class="outline-btn" id="roomBack">Back to the village</button></div></div></div>`);
+ $('#roomTask').onclick=()=>{closeDialog();showPage('calendar');openDay(1)};$('#roomBack').onclick=closeDialog;
+ // Light the selected home's windows only after the visitor enters it.
+ const homeButton=$(`[data-house="${i}"]`);homeButton.classList.add('visited');
+}
+function openTeacherHouse(){openDialog(`<div class="interior-screen"><div class="interior-top"><span>✦ THE TEACHER’S HOUSE</span><span>PRIVATE STUDY</span></div><div class="room room-teacher"><div class="room-window"><i></i><b>✧</b></div><div class="teacher-library">BOOKS · BOOKS · BOOKS</div><div class="teacher-desk"><i></i><b>✎</b></div><div class="teacher-fireplace"><div class="firebox"><i class="flame"></i><i class="flame f2"></i></div></div><div class="teacher-tree">✦</div><div class="teacher-pet dog">♟<small>Buddy</small></div><div class="teacher-pet cat">♟<small>Whiskers</small></div><div class="teacher-rug"></div></div><div class="interior-copy"><p class="eyebrow">A LITTLE DIFFERENT FROM THE OTHERS</p><h2>The teacher’s cosy study.</h2><p>A quiet place for planning the adventure, keeping books, preparing surprises and watching over the village. A cat and a dog have made themselves at home here.</p><button class="outline-btn" id="teacherBack">Back to the village</button></div></div>`);$('#teacherBack').onclick=closeDialog}
+$('#teacherHouse').onclick=openTeacherHouse;
+
+// Nineteen-day calendar. Days 1–3 are loaded from the original project source
+// (all six CEFR levels); later days remain clearly marked as forthcoming.
+const ADVENTURE = window.ADVENTURE_DAYS || {};
+const LEVELS = ['A1','A2','B1','B2','C1','C2'];
+let selectedLevel = localStorage.getItem('rescueLevel') || 'A1';
+const completed=new Set(JSON.parse(localStorage.getItem('rescueCompleted')||'[]'));
+const chapterFor = (n, level=selectedLevel) => ADVENTURE[n]?.[level] || null;
+const chapterTitle = n => chapterFor(n,'A1')?.title || (n===1?'A Letter by the Fireplace':n===2?'Footprints in the Snow':n===3?'The Cactus Christmas Tree':'A new chapter awaits');
+function escapeHTML(v){return String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+function renderCalendar(){
+ const board=$('#calendarBoard');board.innerHTML='';
+ for(let n=1;n<=19;n++){
+  const d=chapterFor(n,'A1');const unlocked=n===1||completed.has(n-1);const card=document.createElement('button');
+  card.className=`day-card ${completed.has(n)?'done':''} ${unlocked?'unlocked':'locked'}`;card.disabled=!unlocked;
+  card.innerHTML=`${unlocked&&!completed.has(n)?'<span class="today-tag">TODAY · START HERE</span>':''}<span class="day-num">DAY ${String(n).padStart(2,'0')}</span><span class="day-art">${n===1?'✉':n===2?'❄':n===3?'🌵':'✦'}</span><strong>${escapeHTML(d?.title||'A new chapter awaits')}</strong><small>${completed.has(n)?'✓ COMPLETED':unlocked?'OPEN CHAPTER':'LOCKED · COMPLETE THE DAY BEFORE'}</small>`;
+  card.onclick=()=>openDay(n);board.appendChild(card);
+ }
+ $('#progressText').textContent=`${completed.size} / 19 completed`;
+ $('#progressBar').style.width=(completed.size/19*100)+'%';
+ const shelf=$('#rewardShelf');shelf.innerHTML=completed.size?[...completed].sort((a,b)=>a-b).map(n=>`<span class="reward-token" title="Day ${n}">${n===1?'❄':n===2?'🧤':n===3?'🌵':'✦'}</span>`).join(''):'<span class="empty-reward">Your first surprise is waiting…</span>';
+}
+function renderQuestion(day, level){
+ const d=chapterFor(day,level);if(!d)return;
+ selectedLevel=level;localStorage.setItem('rescueLevel',level);
+ const levels=LEVELS.map(l=>`<button class="level-chip ${l===level?'selected':''}" data-level="${l}">${l}</button>`).join('');
+ const opts=d.options.map((o,i)=>`<label class="answer-option"><input type="radio" name="answer" value="${i}"><span>${escapeHTML(o)}</span></label>`).join('');
+ const existing=$('#taskInteractive');if(!existing)return;
+ existing.innerHTML=`<div class="level-row"><span>YOUR ENGLISH LEVEL</span><div class="level-options">${levels}</div></div><div class="task-card"><span class="eyebrow">${escapeHTML(d.taskTitle)}</span><p class="task-story">${escapeHTML(d.story)}</p><p class="task-instructions">${escapeHTML(d.instructions)}</p><strong class="task-question">${escapeHTML(d.question)}</strong><div class="answer-list">${opts}</div><div class="task-feedback" id="taskFeedback" aria-live="polite"></div><button class="gold-btn" id="checkAnswer">Check my answer</button></div>`;
+ $$('.level-chip',existing).forEach(b=>b.onclick=()=>renderQuestion(day,b.dataset.level));
+ $('#checkAnswer',existing).onclick=()=>{
+  const chosen=$('input[name="answer"]:checked',existing);const feedback=$('#taskFeedback',existing);
+  if(!chosen){feedback.textContent='Choose an answer first.';feedback.className='task-feedback neutral';return;}
+  if(Number(chosen.value)===d.correctIndex){feedback.textContent=d.correctFeedback;feedback.className='task-feedback correct';const btn=$('#checkAnswer',existing);btn.textContent='Complete chapter & collect reward';btn.onclick=()=>{completed.add(day);localStorage.setItem('rescueCompleted',JSON.stringify([...completed]));renderCalendar();openDay(day,true)};}
+  else{feedback.textContent=d.tryAgainFeedback;feedback.className='task-feedback retry';}
+ };
+}
+function openDay(n,justCompleted=false){
+ const d=chapterFor(n,selectedLevel);
+ if(!d){openDialog(`<div class="chapter-dialog"><p class="eyebrow">DAY ${String(n).padStart(2,'0')} · COMING SOON</p><div class="chapter-icon">✧</div><h2 id="dialogTitle">A new chapter is on its way</h2><p>The next part of the Christmas Rescue will appear here as its original story and six level-specific English activities are added.</p><button class="gold-btn" id="chapterClose">Back to calendar</button></div>`);$('#chapterClose').onclick=closeDialog;return;}
+ if(justCompleted){openDialog(`<div class="chapter-dialog"><p class="eyebrow">CHAPTER COMPLETED</p><div class="chapter-icon">🎁</div><h2 id="dialogTitle">A little reward is yours!</h2><p>${escapeHTML(d.reward)} has been added to your reward shelf. The next day is now unlocked.</p><button class="gold-btn" id="chapterClose">Lovely! Back to calendar</button></div>`);$('#chapterClose').onclick=closeDialog;return;}
+ openDialog(`<div class="chapter-dialog"><p class="eyebrow">DAY ${String(n).padStart(2,'0')} · ${escapeHTML(d.location.toUpperCase())}</p><div class="chapter-icon">${n===1?'✉':n===2?'❄':'🌵'}</div><h2 id="dialogTitle">${escapeHTML(d.title)}</h2><p>${escapeHTML(d.subtitle)}</p><div id="taskInteractive"></div><div class="reward-preview"><span>✧ CHAPTER REWARD</span><b>${escapeHTML(d.reward)}</b></div><button class="outline-btn" id="chapterClose">Close chapter</button></div>`);
+ $('#chapterClose').onclick=closeDialog;renderQuestion(n,selectedLevel);
+}
+renderCalendar();
+
+// User-supplied soundtrack: local file is played in this browser session; no upload to a server.
+const audio=$('#player'), fileInput=$('#musicFile'), playButton=$('#musicToggle');let hasMusic=false;
+fileInput.addEventListener('change',()=>{const f=fileInput.files?.[0];if(!f)return;if(audio.dataset.objectUrl)URL.revokeObjectURL(audio.dataset.objectUrl);const url=URL.createObjectURL(f);audio.src=url;audio.dataset.objectUrl=url;audio.volume=Number($('#volume').value);hasMusic=true;audio.play().then(()=>playButton.textContent='Ⅱ').catch(()=>playButton.textContent='▶');});
+playButton.onclick=()=>{if(!hasMusic){fileInput.click();return}if(audio.paused){audio.play().then(()=>playButton.textContent='Ⅱ').catch(()=>{});}else{audio.pause();playButton.textContent='▶'}};
+$('#volume').addEventListener('input',e=>audio.volume=Number(e.target.value));
