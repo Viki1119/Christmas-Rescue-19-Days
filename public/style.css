@@ -2,3 +2,99 @@
 @media(max-width:900px){.calendar-content{grid-template-columns:1fr}.reward-panel{display:grid;grid-template-columns:auto 1fr;column-gap:15px}.reward-panel .reward-art{grid-row:span 3}.reward-panel .glass-btn{grid-column:1/-1;justify-self:start}.calendar-board{grid-template-columns:repeat(4,minmax(0,1fr))}.scene-heading{top:8%}.house-pin{width:clamp(58px,9vw,95px);height:clamp(62px,10vw,100px)}}
 @media(max-width:620px){.topbar{height:auto;min-height:64px;padding:9px 12px;flex-wrap:wrap;gap:8px}.brand{font-size:9px}.brand-mark{width:30px;height:30px}.topbar nav{order:3;width:100%;justify-content:center}.nav{flex:1;padding:8px;font-size:9px}.top-right{margin-left:auto}.tiny-btn{padding:8px;font-size:9px}.admin-trigger{display:none}.village-scene{height:calc(100svh - 150px);min-height:620px;background-position:center;background-size:auto 100%;}.village-scene:after{background:linear-gradient(180deg,#101a2bdb 0%,#101a2b88 30%,transparent 65%),linear-gradient(0deg,#111c30b5,transparent 25%)}.scene-heading{left:18px;right:18px;top:5%;max-width:none}.scene-heading h1{font-size:42px;margin:10px 0}.scene-heading p{font-size:10px;margin:6px 0}.scene-actions{margin-top:12px}.gold-btn,.glass-btn{padding:10px 13px;font-size:9px}.house-pin{width:66px;height:72px}.house-pin .pin-label{font-size:6px}.house-pin .number{width:16px;height:16px;font-size:7px}.teacher-house{top:auto;bottom:9%;right:4%;padding:7px}.teacher-house span{font-size:22px}.teacher-house small{font-size:6px}.scene-bottom{font-size:6px;letter-spacing:.1em;bottom:9px}.scene-bottom span:nth-child(2){display:none}.village-legend{height:auto;min-height:44px;gap:12px;flex-wrap:wrap;padding:10px 14px;font-size:8px}.legend-note{width:100%;margin:0}.calendar-page{padding:35px 14px}.calendar-heading h1{font-size:43px}.calendar-board{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.day-card{min-height:126px;padding:10px}.day-card strong{font-size:12px}.reward-panel{display:block}.modal{padding:8px}.modal-body{padding:25px 18px}.modal-body h2{font-size:27px}.room-scene{height:250px}.furniture{font-size:32px}footer{height:auto;min-height:40px;padding:10px;gap:8px;flex-wrap:wrap;font-size:6px}footer span:nth-child(2){display:none}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+
+
+/* Version 4 · guest access, magical realm, room uploads and festive calendar */
+.volume-control{display:flex;align-items:center;gap:5px;color:#f2d49a;font-size:12px;padding:0 5px}
+.volume-control input{width:66px;accent-color:#e7c47f;cursor:pointer}
+.house-pin .number{display:none}
+.house-pin .pin-label{top:100%;max-width:120px;overflow:hidden;text-overflow:ellipsis}
+.house-pin svg{filter:drop-shadow(0 8px 9px #0b132777)}
+.village-scene:before{content:"";position:absolute;z-index:1;inset:0;pointer-events:none;background:radial-gradient(ellipse at 51% 45%,transparent 25%,#09172b30 100%),linear-gradient(180deg,#111d3040,transparent 35%,#101a2b24)}
+.village-scene:after{z-index:1}
+.house-hotspots{z-index:4}
+.teacher-house{z-index:5}
+.guest-note{font-size:9px;color:#c2cbd2;line-height:1.6;margin-top:12px}
+.room-scene{isolation:isolate;background:linear-gradient(180deg,#263b51 0 49%,#765d4a 50% 100%)}
+.room-scene:before{border-color:#78533b;background:linear-gradient(#8db7d0 0 60%,#dce8e7 60%);box-shadow:inset 0 0 0 3px #e7d6b7,0 0 25px #b7d9ef66}
+.room-scene:after{content:"❄";font-size:22px;left:17%;top:24%;text-shadow:0 0 10px white}
+.room-fireplace{background:linear-gradient(90deg,#75523d,#b08b6b,#75523d);border-color:#684833;box-shadow:inset 0 0 0 5px #d4b995,0 8px 18px #1b172055}
+.room-fireplace:after{left:20%;right:20%;bottom:12%;height:50%;background:radial-gradient(ellipse at 50% 100%,#17243b 0,#101a2b 72%);border-radius:50% 50% 0 0;box-shadow:inset 0 0 16px #8ac8d966}
+.room-portal-hit{position:absolute;z-index:5;right:13%;bottom:18%;width:18%;height:28%;border:1px solid #a9d6e6aa;border-radius:50% 50% 15% 15%;background:radial-gradient(ellipse,#8ed9ec66,#233d5c55 60%,transparent 72%);color:#d9f5ff;font-size:23px;text-shadow:0 0 13px #9beaff;cursor:pointer;animation:portalGlow 3s ease-in-out infinite}
+.room-portal-hit small{display:block;font:700 6px 'DM Sans';letter-spacing:.1em;color:#d9eaf0}
+@keyframes portalGlow{50%{filter:brightness(1.45);box-shadow:0 0 25px #8dddf077}}
+.pet-cat{z-index:5;border:0;background:transparent;cursor:pointer;transition:transform .25s}
+.cat-bounce{animation:catBounce .55s ease}
+@keyframes catBounce{0%,100%{transform:translateY(0)}45%{transform:translateY(-13px) rotate(-8deg)}}
+.pet-actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:8px 0 12px}
+.room-tool{border:1px solid #e7c98b66;border-radius:20px;background:#e7c98b14;color:#f3e5cb;padding:8px 12px;font-size:9px;cursor:pointer}
+#petMessage{font-size:9px;color:#d4c7a9}
+.room-toolbar #uploadDecor{border-color:#e7c98b;background:#e7c98b18;color:#f5dca7}
+.furniture.image-item{padding:0;border:0;background:transparent;line-height:0;max-width:34%;max-height:42%;overflow:visible}
+.furniture.image-item img{display:block;width:100%;height:auto;max-height:130px;object-fit:contain;pointer-events:none;filter:drop-shadow(0 4px 4px #0005)}
+.calendar-page{background:radial-gradient(ellipse at 50% -5%,#b84243 0,#7d2834 38%,#451e2b 100%)}
+.calendar-heading .eyebrow{color:#ffdfad}
+.calendar-page .progress{background:#ffffff2b}
+.calendar-page .progress i{background:linear-gradient(90deg,#f6c779,#fff0c4)}
+.day-card{background:linear-gradient(145deg,#9e3d45,#6d2735);border-color:#f5c7a14f;box-shadow:0 8px 18px #280d1944}
+.day-card:hover:not(:disabled){border-color:#ffe1a7;background:linear-gradient(145deg,#b64d50,#7a2b3c)}
+.day-card:disabled{background:linear-gradient(145deg,#63313b,#45232f);opacity:.67}
+.day-card.done{background:linear-gradient(145deg,#476c5a,#294c42);border-color:#b4d3a9}
+.day-card.today{border-color:#ffe0a1;box-shadow:0 0 0 1px #ffe0a177,0 8px 22px #f1b66a33}
+.day-card .day-no,.today-tag{color:#ffe0a1}
+.reward-panel{background:linear-gradient(150deg,#9e4148,#572638);border-color:#f4d59a66}
+.reward-panel p{color:#f0d9d2}
+.realm-scene{position:relative;overflow:hidden;padding:30px clamp(18px,4vw,38px);min-height:580px;background:radial-gradient(ellipse at 50% 20%,#63548a,#252543 55%,#131d35);color:#f8edda}
+.realm-scene h2{font-size:clamp(32px,5vw,48px);margin:8px 0}
+.realm-scene>p{max-width:600px;color:#d4d4e4;font-size:12px;line-height:1.7}
+.realm-stars{position:absolute;right:8%;top:24px;color:#ffe8b2;letter-spacing:12px;animation:starTwinkle 3s ease-in-out infinite}
+@keyframes starTwinkle{50%{opacity:.45}}
+.realm-landscape{height:260px;position:relative;margin:18px 0;border-radius:18px;overflow:hidden;background:linear-gradient(#30345b 0%,#5b557b 58%,#354d50 59%,#172d37 100%);box-shadow:inset 0 0 55px #11172c88}
+.realm-moon{position:absolute;right:14%;top:18px;width:62px;height:62px;border-radius:50%;background:#f4d5a0;box-shadow:0 0 45px #f6dca977}
+.realm-pine{position:absolute;bottom:18px;color:#183d43;font-size:110px;line-height:1;text-shadow:0 0 12px #72a58b55}
+.realm-pine.p1{left:7%}.realm-pine.p2{right:8%;font-size:145px}
+.giant-cactus{position:absolute;left:50%;bottom:12px;transform:translateX(-50%);width:75px;height:190px;border-radius:40px 40px 18px 18px;background:linear-gradient(90deg,#27664e,#75a76d 48%,#245c48);box-shadow:0 0 30px #78b67a55;border:3px solid #a4c58b}
+.giant-cactus:before,.giant-cactus:after{content:"";position:absolute;background:linear-gradient(90deg,#245e49,#6fa36c,#245e49);border:3px solid #a4c58b}
+.giant-cactus:before{width:38px;height:82px;left:-34px;top:58px;border-radius:25px 8px 8px 25px}
+.giant-cactus:after{width:38px;height:68px;right:-34px;top:82px;border-radius:8px 25px 25px 8px}
+.giant-cactus i,.giant-cactus b{position:absolute;width:2px;height:10px;background:#f4e8bb;left:20px;top:35px;box-shadow:15px 18px #f4e8bb,32px 48px #f4e8bb,10px 90px #f4e8bb,38px 115px #f4e8bb}
+.giant-cactus b{left:48px;top:70px}
+.giant-cactus span{position:absolute;top:-28px;left:27px;color:#ffe5a1;font-size:24px;text-shadow:0 0 15px #ffe5a1}
+.realm-lantern{position:absolute;bottom:36px;color:#ffd98c;font-size:32px;text-shadow:0 0 20px #ffdb8a}
+.realm-lantern.l1{left:31%}.realm-lantern.l2{right:27%;opacity:.5}
+.realm-elf{position:absolute;bottom:12px;left:18%;font-size:43px;filter:drop-shadow(0 5px 5px #1118)}
+.realm-actions{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0}
+.realm-action{border:1px solid #c3b6e177;background:#ffffff12;color:#f4e9d5;border-radius:20px;padding:9px 13px;font-size:9px;cursor:pointer}
+.realm-action:hover{background:#ffffff25}
+.realm-feedback{min-height:35px;color:#f3dba8!important}
+.teacher-room{height:210px;position:relative;margin:18px 0;border-radius:15px;overflow:hidden;background:linear-gradient(#344c64 0 55%,#8d7056 56%);border:8px solid #795a43;box-shadow:inset 0 0 40px #18253c}
+.teacher-fire{position:absolute;right:12%;bottom:13%;width:24%;height:52%;border:9px solid #b28b66;background:#17243b;border-radius:30px 30px 0 0;color:#9bd8ec;text-align:center;padding-top:30px;font-size:30px;box-shadow:0 0 22px #9bd8ec44}
+.teacher-pets{position:absolute;left:18%;bottom:16%;display:flex;gap:25px}
+.teacher-pets button{border:0;background:transparent;font-size:40px;cursor:pointer;transition:transform .2s}
+.teacher-pets button:hover{transform:translateY(-7px)}
+.teacher-shelf{position:absolute;left:8%;top:13%;color:#f6d9a0;font-size:22px}
+.guest-note{color:#d2c5ad}
+@media(max-width:620px){.volume-control{display:none}.realm-scene{padding:22px 14px}.realm-landscape{height:210px}.giant-cactus{transform:translateX(-50%) scale(.82);transform-origin:bottom}.teacher-room{height:180px}}
+
+.intro-divider{display:flex;align-items:center;justify-content:center;gap:13px;width:min(280px,70vw);margin:0 auto 17px;color:#f3d49a;font-size:13px}.intro-divider span{height:1px;flex:1;background:linear-gradient(90deg,transparent,#eacb8c,transparent)}
+
+.shared-tree-modal{text-align:center}
+.shared-tree-art{height:275px;max-width:330px;margin:18px auto;position:relative;overflow:hidden;background:radial-gradient(ellipse at 50% 40%,#425d63,#1d3542 70%);border-radius:16px;border:1px solid #e9ce9455}
+.tree-star{position:absolute;z-index:4;top:9px;left:calc(50% - 12px);font-size:27px;color:#ffe6a2;text-shadow:0 0 18px #ffe6a2}
+.tree-layer{position:absolute;left:50%;transform:translateX(-50%);width:0;height:0;border-left:90px solid transparent;border-right:90px solid transparent;filter:drop-shadow(0 7px 4px #081b1b77)}
+.tree-layer.one{top:38px;border-bottom:100px solid #38795e}
+.tree-layer.two{top:93px;border-left-width:112px;border-right-width:112px;border-bottom:112px solid #286449}
+.tree-layer.three{top:154px;border-left-width:133px;border-right-width:133px;border-bottom:100px solid #1e513f}
+.tree-trunk{position:absolute;bottom:9px;left:calc(50% - 15px);width:30px;height:55px;background:#80583d;border-radius:4px}
+.tree-ornaments{position:absolute;inset:0;z-index:5}
+.tree-ornaments span{position:absolute;font-size:22px;filter:drop-shadow(0 0 6px #ffe6a2)}
+.tree-picker{display:flex;justify-content:center;gap:8px;flex-wrap:wrap}
+.tree-picker button{width:39px;height:39px;border-radius:50%;border:1px solid #e8cf9b66;background:#ffffff12;font-size:20px;cursor:pointer}
+
+/* Version 5: local-save and read-only admin additions */
+.interior-bottom .form-actions{display:flex;flex-wrap:wrap;gap:9px;align-items:center}
+.interior-bottom .form-actions button{min-height:42px}
+.admin-summary{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:18px 0;padding:14px;border:1px solid rgba(240,220,180,.18);border-radius:14px;background:rgba(255,255,255,.045)}
+.admin-summary span{display:flex;flex-direction:column;gap:4px;color:#d8d1c3;font-size:12px;text-transform:uppercase;letter-spacing:.08em}
+.admin-summary b{font-family:Fraunces,serif;font-size:25px;color:#f0d59a;letter-spacing:0}
+@media(max-width:600px){.interior-bottom .form-actions{width:100%}.interior-bottom .form-actions button{flex:1 1 100%}.admin-summary{gap:6px;padding:10px}.admin-summary b{font-size:21px}}
