@@ -11,5 +11,5 @@ not_found_handling = "single-page-application"
 [[d1_databases]]
 binding = "DB"
 database_name = "christmas-rescue-db"
-database_id = "REPLACE_WITH_YOUR_D1_DATABASE_ID"
+database_id = "30936146-a768-46a8-bf19-ac0d15d66a95"
 migrations_dir = "migrations"
