@@ -1,29 +1,35 @@
-# Cloudflare D1 — mandatory data protection rules
+# Cloudflare D1 — data protection rules
 
-This project is a continuation of the existing Cloudflare Workers + D1 application. Treat the currently connected D1 database as production data.
+The connected D1 database `christmas-rescue-db` is production data.
 
-## Non-negotiable rules
+## Protected infrastructure
 
-- NEVER delete, clear, truncate, drop, replace, recreate, or reset the existing D1 database.
-- NEVER change or remove the existing Worker `DB` binding or point it at a new database.
-- NEVER overwrite, remove, or regenerate participant houses, owners, access codes, progress, rewards, furniture, or any other existing records.
-- NEVER rewrite or reorder an already-applied migration. Schema changes, if ever approved, must be additive, backward-compatible migrations only.
-- Do not run `wrangler d1 execute` with destructive SQL, `wrangler d1 migrations apply` against an unverified database, or any deployment using the placeholder database ID in `wrangler.toml`.
-- Do not expose `ADMIN_KEY` or any other secret in browser code, source control, screenshots, or chat.
+- Do not delete, drop, truncate, recreate, replace or reset the D1 database.
+- Do not change or remove the Worker `DB` binding or point it at another database.
+- Do not rewrite or reorder an already-applied migration. This release adds no migration.
+- Do not expose `ADMIN_KEY` in browser code, source control, screenshots or chat.
+- Do not run a deploy if `wrangler.toml` contains a placeholder database ID.
 
-## Required procedure before any live update
+## Before a live deployment
 
-1. Open the Cloudflare dashboard and identify the exact existing D1 database `christmas-rescue-db` and the Worker currently using it.
-2. Verify that the Worker binding is still named `DB` and points to that exact existing database. Do not change it.
-3. Create a fresh D1 backup/export using the Cloudflare-supported dashboard export or the currently installed Wrangler version's documented D1 export command. Store it outside the project repository.
-4. Verify that the export exists, has non-zero size, and can be inspected/restored to a separate temporary database. Never test restoration over the live database.
-5. Record the existing table names, columns, row counts, and representative participant progress before the update.
-6. Review the exact code diff and SQL diff. If a change needs a destructive operation or cannot be proven backward-compatible, STOP and ask the project owner for explicit approval.
-7. Deploy only after the backup and compatibility checks pass.
-8. After deployment, verify the same D1 database is still bound and confirm all previous houses, participants, access credentials, progress, rewards, and room settings remain intact.
+1. Verify that Worker `christmas-rescue-19-days` still has binding `DB` connected to `christmas-rescue-db`.
+2. Verify the current production branch and inspect the code diff.
+3. Keep a current D1 backup outside the repository and verify that it contains the expected 15 house records. Never test restoration over the live database.
+4. Confirm that the release does not add or apply a migration.
+5. Deploy only after the backup and binding checks pass.
+6. After deployment, confirm the same 15 house records, residents, access codes and learning progress remain available.
 
-## Current preview build status
+## Explicit teacher actions in v6
 
-The v5 preview in this archive does not include a D1 migration and does not change `worker.js`, `wrangler.toml`, or the existing D1 schema. It adds browser-local progress export/import only. Those JSON save files are not a D1 backup and do not replace the required Cloudflare database backup.
+The teacher dashboard is protected by the existing server-side `ADMIN_KEY`. Reset and transfer operations are not available to participants.
 
-A live D1 backup has NOT been performed by generating this archive: this workspace has no authenticated access to the user's Cloudflare account or live database. Do not treat the ZIP as proof of a live backup or deploy it until the required Cloudflare checks have been completed.
+- **Reset one house:** requires the admin key again and an explicit confirmation checkbox. It clears only the selected house's owner, level, room furniture and learning progress. The house ID/name remain, and the old access code is rotated so the previous code no longer works.
+- **Transfer one resident:** requires the admin key again and an explicit confirmation checkbox. It moves the selected resident, level, room furniture and learning progress into a currently empty house. The source house becomes empty and its old access code is rotated. The destination keeps its own house code.
+- These actions are intentional record changes requested for the teacher interface. They are not database resets and do not delete the other 14 house records. Verify the backup before using them.
+
+## v6 database compatibility
+
+- Existing `houses` table is used as-is.
+- No SQL migration is added, modified or executed.
+- The D1 binding remains `DB` and the database ID in `wrangler.toml` is the existing verified ID.
+- Participant room furniture and progress use existing JSON columns. Uploaded images and cactus-tree ornaments are browser-local and are not stored in D1.

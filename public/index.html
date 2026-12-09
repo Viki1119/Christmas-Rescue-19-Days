@@ -11,27 +11,27 @@
 <body>
 <div class="grain"></div><div class="snow" id="snow"></div>
 <header class="topbar">
-  <a class="brand" href="#village"><span class="brand-mark">✦</span><span>THE CHRISTMAS <b>RESCUE</b><small>19 DAYS TO SAVE CHRISTMAS</small></span></a>
+  <a class="brand" href="#village"><span class="brand-mark">✦</span><span>THE CHRISTMAS <b>RESCUE</b><small>10 DAYS TO SAVE CHRISTMAS</small></span></a>
   <nav><button class="nav active" data-page="village">The village</button><button class="nav" data-page="calendar">Advent calendar</button></nav>
-  <div class="top-right"><button class="tiny-btn" id="musicPick">♫ Music</button><input id="musicFile" type="file" accept="audio/*" hidden><button class="tiny-btn" id="musicToggle" title="Play or pause">▶</button><button class="tiny-btn admin-trigger" id="adminOpen">✧ Teacher</button><audio id="player" loop></audio></div>
+  <div class="top-right"><button class="tiny-btn" id="musicPick">♫ Music</button><input id="musicFile" type="file" accept="audio/*" hidden><button class="tiny-btn" id="musicToggle" title="Play or pause">▶</button><label class="volume-control" title="Music volume">♪ <input id="musicVolume" type="range" min="0" max="1" step="0.05" value="0.35" aria-label="Music volume"></label><button class="tiny-btn" id="sharedTreeOpen">✧ Shared tree</button><audio id="player" loop></audio></div>
 </header>
 <main>
 <section class="page active" id="villagePage" data-page-panel="village">
   <div class="village-scene">
-    <div class="scene-vignette"></div><div class="scene-heading"><span class="eyebrow">A PLACE WHERE WINTER MAGIC LIVES</span><h1>Welcome to<br><em>Christmas Village.</em></h1><p>Fifteen little homes. One extraordinary rescue.</p><div class="scene-actions"><button class="gold-btn" id="joinBtn">Enter your house <span>→</span></button><button class="glass-btn" id="calendarBtn">Open the advent calendar</button></div></div>
+    <div class="scene-vignette"></div><div class="sky-stars" id="skyStars"></div><div class="village-road"></div><div class="village-car car-one">🚙</div><div class="village-car car-two">🚗</div><div class="chimney-smoke smoke-one"></div><div class="chimney-smoke smoke-two"></div><div class="scene-heading"><span class="eyebrow">A PLACE WHERE WINTER MAGIC LIVES</span><h1>Welcome to<br><em>Christmas Village.</em></h1><p>Fifteen little homes. Ten winter days. One extraordinary rescue.</p><div class="scene-actions"><button class="gold-btn" id="joinBtn">Enter your house <span>→</span></button><button class="glass-btn" id="calendarBtn">Open the advent calendar</button></div></div>
     <div class="scene-bottom"><span>✦ THE NORTHLIGHT VALLEY</span><span id="villageStatus">15 homes are waiting to be filled</span><span>EST. IN WINTER</span></div>
     <div class="house-hotspots" id="houseGrid" aria-label="The fifteen houses"></div>
     <button class="teacher-house" id="teacherHouse"><span>⌂</span><small>TEACHER’S HOUSE</small></button>
   </div>
-  <section class="village-legend"><div><span class="legend-dot empty"></span> Available home</div><div><span class="legend-dot occupied"></span> A home with a resident</div><div class="legend-note">Choose a cottage to see its details. Your teacher gives you the private house code.</div></section>
+  <section class="village-legend"><div><span class="legend-dot empty"></span> Available home</div><div><span class="legend-dot occupied"></span> A home with a resident</div><div class="legend-note">Choose a cottage and enter the private access code provided by your teacher.</div></section>
 </section>
 <section class="page calendar-page" id="calendarPage" data-page-panel="calendar">
- <div class="calendar-heading"><span class="eyebrow">THE STORY UNFOLDS ONE DAY AT A TIME</span><h1>Nineteen days.<br><em>One Christmas to save.</em></h1><p>Follow the clues, talk to the villagers and complete creative English missions.</p><div class="progress-wrap"><span id="progressText">0 / 19 chapters completed</span><div class="progress"><i id="progressBar"></i></div></div></div>
+ <div class="calendar-heading"><span class="eyebrow">THE STORY UNFOLDS ONE DAY AT A TIME</span><h1>Ten winter days.<br><em>One Christmas to save.</em></h1><p>December 8–17 · Follow the clues, talk to the villagers and complete creative English missions.</p><div class="progress-wrap"><span id="progressText">0 / 19 chapters completed</span><div class="progress"><i id="progressBar"></i></div></div></div>
  <div class="calendar-content"><div class="calendar-board" id="calendarBoard"></div><aside class="reward-panel"><div class="reward-art">🎁</div><span class="eyebrow">YOUR TREASURE SHELF</span><h2>Little things<br>with big magic.</h2><p>Collect decorations and keepsakes as you help the village.</p><div class="reward-shelf" id="rewardShelf">Your first treasure is waiting…</div><button class="glass-btn" id="backVillage">← Back to the village</button></aside></div>
 </section>
 </main>
-<footer><span>✦ THE CHRISTMAS RESCUE</span><span>AN ILLUSTRATED WINTER ADVENTURE</span><span>MADE WITH A LITTLE MAGIC</span></footer>
+<footer><span>✦ THE CHRISTMAS RESCUE</span><span>A TEN-DAY ILLUSTRATED WINTER ADVENTURE</span><span>MADE WITH A LITTLE MAGIC</span></footer>
 <div class="modal" id="modal" aria-hidden="true"><div class="modal-card"><button class="modal-close" id="modalClose">×</button><div id="modalContent"></div></div></div>
-<div class="curtain-intro" id="curtainIntro" aria-hidden="true"><div class="curtain-title"><span>YOU ARE INVITED TO</span><h1>Christmas Village</h1><p>A little magic is waiting behind the curtain.</p><button class="gold-btn" id="openCurtain">Open the story ✦</button></div><div class="curtain left"></div><div class="curtain right"></div><div class="curtain-rope">✦</div></div>
+<div class="curtain-intro" id="curtainIntro" aria-hidden="true"><div class="curtain-title"><span>YOU ARE INVITED TO</span><h1>Christmas Village</h1><div class="intro-divider" aria-hidden="true"><span></span>✦<span></span></div><p>A little magic is waiting behind the curtain. Come inside, explore the village and help save Christmas.</p><button class="gold-btn" id="openCurtain">Open the story ✦</button></div><div class="curtain left"></div><div class="curtain right"></div><div class="curtain-rope">✦</div></div>
 <script src="/adventure-data.js"></script><script src="/app.js"></script>
 </body></html>

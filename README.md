@@ -1,50 +1,48 @@
-# THE CHRISTMAS RESCUE — Version 4 preview
+# THE CHRISTMAS RESCUE — Version 6
 
-A continuation of the supplied Cloudflare Workers + D1 project. This version keeps the existing project structure, Worker endpoints, D1 migration and original Day 1–3 learning content.
+A Cloudflare Workers + D1 Christmas learning village. This update preserves the existing `houses` table and uses the existing `DB` binding and `ADMIN_KEY` secret.
 
-## Version 4 changes
+## Version 6
 
-- Participant preview access no longer requires registration, passwords, private house codes or an API key.
-- A participant can choose any of the 15 houses, enter a display name and CEFR level, and open the room.
-- Guest house selection, progress, rewards and room layout are saved in the current browser's local storage.
-- Existing Cloudflare Worker and D1 code remain in place. The database and `ADMIN_KEY` secret are not deleted or changed.
-- House numbers are drawn on the front facade of each house illustration; the 15 house icons have architectural variations.
-- The participant room has a dark, unlit fireplace portal into an interactive Magical Realm preview, featuring the giant cactus tree, lanterns and an elf.
-- The Magical Realm includes a level-adjusted English word mini-game.
-- The room supports adding and dragging decorations, plus local image uploads (PNG/JPEG/WEBP/GIF). PNG transparency is preserved.
-- The cat has pet/feed interactions and simple reactions.
-- The teacher's house is directly explorable in preview mode and includes a cat and a dog.
-- The shared Christmas tree has a local preview decoration panel.
-- The 19-day calendar has a red Christmas palette. Days 1–3 remain playable; days 4–19 are marked as coming soon.
-- Music volume control has been added. Music files are selected by the visitor and stay in the current browser.
-- The opening curtain has a symmetrical decorative divider.
+- Illustrated 2D winter village, cozy fireplace interior, market artwork, snow, twinkling stars, moving cars and chimney-smoke effects.
+- The opening curtain appears on every fresh site visit; the gold divider is centered symmetrically.
+- Participant access now uses the existing house access codes and Worker API instead of the old public local-preview house picker.
+- House interiors open in a full-screen room view. Residents can move and remove decorations, interact with a walking cat, save their room and export a local backup.
+- Ten-day Advent story, dated December 8–17. The original Days 1–3 content is retained; Days 4–10 add level-specific A1–C2 challenges.
+- Correct-answer positions are shuffled each time a challenge opens.
+- Each chapter includes a short story dialogue and a winter homework task for the next meeting.
+- Mini-games: level-based word scramble and snowflake memory match.
+- Christmas Cactus tree and a small ornament workshop. Ornaments are currently stored in the participant's browser, not shared between devices.
+- Teacher administration remains protected by the existing server-side `ADMIN_KEY`.
+- Admin can reset one selected house or transfer one resident and their progress to an empty house. Each action requires re-entering the admin password and ticking a confirmation checkbox. Reset/transfer revokes the old access code. The 15 house rows and house IDs remain in place.
 
-## Important preview-mode limits
+## Data safety
 
-Guest mode is intentionally local to the current browser. A guest's house choice, uploaded pictures, room layout, shared-tree preview decorations and progress are not synchronized to other devices or participants. Clearing browser site data can remove this local preview data.
+- No migration was added or changed.
+- The D1 database is not created, dropped, truncated, cleared or replaced by this package.
+- The Worker binding remains `DB` and the database name remains `christmas-rescue-db`.
+- `wrangler.toml` contains the already-verified database ID `30936146-a768-46a8-bf19-ac0d15d66a95`.
+- The new admin actions affect only the explicitly selected house. Reset clears that house's resident, level, room furniture and learning progress, and rotates its access code. Transfer moves the selected resident, level, room furniture and learning progress to an empty destination, then clears the source and rotates the source access code.
+- Uploaded room images and cactus ornaments remain browser-local. Standard room decorations and learning progress are saved through the existing D1 API.
+- Never put `ADMIN_KEY` in public files or share it in chat.
 
-Image uploads are kept as browser-local data URLs, with a 1.2 MB per-image limit in this preview. This is not a shared server upload system. A later storage implementation will be needed for cross-device images and shared participant rooms.
+## Important limitations
 
-The teacher house preview is open so the interface can be tested. The separate administrative dashboard remains protected by the existing Cloudflare Worker `ADMIN_KEY`. Never place the secret in public source code or share it in chat.
+- The cactus ornaments and uploaded images are local to the browser; they are not yet synchronized across participants/devices.
+- The 10-day view displays December 8–17. Previously stored progress for days 11–19 is not deleted; it is simply not shown in this 10-day calendar.
+- The winter homework is a reminder/task prompt. It is not yet a teacher-reviewed submission workflow.
+- The generated visual assets are based on the user's supplied reference images. Interactive houses remain SVG illustrations over the village artwork.
 
-## Run locally
+## Deploy safely
 
-1. Extract the ZIP.
-2. Open the project folder containing `wrangler.toml` in VS Code.
-3. For a quick static preview, serve the `public` folder using a local static server. The front end calls `/api/state` opportunistically; if the API is unavailable, it falls back to local guest mode.
-4. For a full Worker/D1 development session, use the existing Cloudflare setup and a correctly configured D1 binding.
+1. Keep the existing Cloudflare D1 database and `DB` binding unchanged.
+2. Keep the existing Cloudflare `ADMIN_KEY` secret unchanged.
+3. Replace the corresponding project files with the files in the v6 update package.
+4. Review the changed files before committing to the configured production branch (`main`).
+5. Deploy the Worker using the existing Cloudflare build pipeline. Do not run D1 migrations for this release; there is no new migration.
+6. After deployment, test a participant login with an existing house code, save room decorations, complete a chapter, and check that progress remains after refresh.
+7. Test reset/transfer only after confirming the D1 backup is safely stored. These admin actions intentionally alter the selected house record.
 
-## Cloudflare deployment caution
+## Local preview
 
-`wrangler.toml` in the supplied project contains `REPLACE_WITH_YOUR_D1_DATABASE_ID`. Do not run a Wrangler deployment with that placeholder. The existing Cloudflare dashboard binding may already be configured independently; verify it in Cloudflare before changing deployment settings. This version does not modify the D1 schema or require new secrets.
-
-## Version 5 additions
-
-- Participants can export their current browser-local save to a JSON file and import it again for the same house.
-- Import validates the save format, house number, CEFR level, chapter numbers and local decoration data before applying it.
-- The admin house register now clearly identifies itself as read-only and shows house/occupancy totals. No participant records can be edited from this view.
-- `DATA-SAFETY.md` contains the mandatory Cloudflare D1 backup, verification and non-destructive update procedure.
-
-## Data protection status
-
-This release makes no database changes and adds no migrations. `worker.js`, `wrangler.toml`, and `migrations/0001_init.sql` are preserved from the supplied v3 source. The live Cloudflare D1 database has not been accessed or backed up from this workspace. The JSON export feature backs up only local preview progress; it is not a D1 database backup.
+A static preview can be served from the `public` folder, but participant login and persistence require the Cloudflare Worker API and the connected D1 database.
