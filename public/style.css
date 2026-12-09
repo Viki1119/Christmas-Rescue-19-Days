@@ -97,3 +97,34 @@
 
 .car-three{top:72%;animation:driveRight 39s linear infinite;animation-delay:-24s;transform:scale(.72)}
 @media(max-width:650px){.car-three{top:70%}}
+
+/* Version 6.2 — village layout, paths, lots and small daily steps */
+.village-orbit{overflow:visible}
+.village-roads{position:absolute;inset:0;width:100%;height:100%;z-index:0;pointer-events:none;filter:drop-shadow(0 5px 3px #050b1488)}
+.village-house-pins{z-index:3}
+.village-house-pins .house-pin.image-house{width:clamp(92px,9.3vw,132px);height:clamp(90px,10.5vw,132px)}
+.house-pin.image-house .house-lot{position:absolute;z-index:0;left:30%;top:27%;width:40%;height:36%;background:#7c8790;opacity:.22;border:1px solid #aeb6bb66;border-radius:3px;box-shadow:0 0 0 2px #101c3155}
+.house-pin.image-house.occupied .house-lot{background:#ffd75f;opacity:.88;border-color:#ffe69b;box-shadow:0 0 13px 8px #ffd65b77,0 0 26px 12px #ffc94b44}
+.house-pin.image-house .house-art{z-index:1}
+.house-pin.image-house .window-glow{z-index:2}
+.house-pin.image-house .house-smoke{left:69%}
+.house-pin.image-house .house-smoke.bluebird-smoke{left:22%;right:auto}
+.house-pin.image-house .pin-label{z-index:4}
+.house-pin.image-house .pin-label b{display:inline-flex;align-items:center;justify-content:center;min-width:15px;height:15px;margin-right:2px;border-radius:50%;background:#e8c77e;color:#26354a;font-size:8px}
+.village-trees img{width:clamp(72px,8vw,122px);height:clamp(120px,16vw,205px)}
+.village-trees img:nth-child(1){left:1%;top:34%}
+.village-trees img:nth-child(2){left:18%;top:2%;width:clamp(65px,7vw,100px)}
+.village-trees img:nth-child(3){right:2%;top:30%}
+.village-trees img:nth-child(4){left:42%;bottom:-2%;width:clamp(65px,7vw,100px)}
+.village-trees img:nth-child(5){right:17%;top:0;width:clamp(70px,7.5vw,110px)}
+.village-trees img:nth-child(6){left:2%;bottom:2%}
+.village-trees img:nth-child(7){left:34%;top:20%}
+.village-trees img:nth-child(8){right:3%;bottom:0}
+.village-trees img:nth-child(9){left:63%;bottom:-1%}
+.village-trees img:nth-child(10){right:34%;top:3%}
+.task-box blockquote{margin:12px 0;padding:16px 18px;border-left:3px solid var(--gold);background:#f4e5c51a;border-radius:0 12px 12px 0;color:#f7e7c8;line-height:1.7}
+.snow-catch-area{position:relative;display:grid;grid-template-columns:repeat(4,1fr);gap:12px;min-height:180px;padding:18px;border-radius:18px;background:linear-gradient(#172b43,#263e58);overflow:hidden}
+.catch-flake{font-size:27px;color:#e9f5ff;background:#ffffff12;border:1px solid #ffffff24;border-radius:50%;min-height:54px;cursor:pointer;animation:flakeBob 2.2s ease-in-out infinite alternate;animation-delay:calc(var(--i)*-.2s)}
+.catch-flake:disabled{opacity:.35;cursor:default}
+@keyframes flakeBob{from{transform:translateY(-4px) rotate(-8deg)}to{transform:translateY(7px) rotate(8deg)}}
+@media(max-width:700px){.village-roads{opacity:.75}.village-house-pins .house-pin.image-house{width:clamp(58px,15vw,88px);height:clamp(60px,16vw,94px)}.village-trees img{width:clamp(48px,12vw,76px);height:clamp(82px,20vw,125px)}.house-pin.image-house .pin-label{font-size:6px}}
