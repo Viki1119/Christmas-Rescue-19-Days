@@ -1,0 +1,16 @@
+city-night-background.webp
+magic-village-background.webp
+central-cactus.webp
+central-christmas-tree.webp
+home-interior.webp
+fireplace-portal.webp
+stocking-letter.webp
+house-01.webp ... house-15.webp
+bakery.webp
+toy-workshop.webp
+word-library.webp
+clock-tower.webp
+ice-pavilion.webp
+clouds.webp (optional)
+chimney-smoke.webp (optional)
+snow-layer.webp (optional)

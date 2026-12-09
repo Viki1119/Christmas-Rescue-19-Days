@@ -102,19 +102,75 @@ function publicHouse(h) {
   };
 }
 
+function safeJson(value, fallback) {
+  try { return JSON.parse(value || ''); } catch { return fallback; }
+}
+
+function inventoryRecord(h) {
+  const raw = safeJson(h.inventory_json, []);
+  if (Array.isArray(raw)) return { rewards: raw, answers: {}, homework: {}, treeItems: [], personalTreeItems: [], messages: [] };
+  return {
+    rewards: Array.isArray(raw?.rewards) ? raw.rewards : [],
+    answers: raw?.answers && typeof raw.answers === 'object' && !Array.isArray(raw.answers) ? raw.answers : {},
+    homework: raw?.homework && typeof raw.homework === 'object' && !Array.isArray(raw.homework) ? raw.homework : {},
+    treeItems: Array.isArray(raw?.treeItems) ? raw.treeItems : [],
+    personalTreeItems: Array.isArray(raw?.personalTreeItems) ? raw.personalTreeItems : [],
+    messages: Array.isArray(raw?.messages) ? raw.messages : []
+  };
+}
+
 function publicProgress(h) {
-  let completed = [];
-  let inventory = [];
+  const completed = safeJson(h.completed_json, []);
+  const record = inventoryRecord(h);
+  return {
+    completed: Array.isArray(completed) ? completed : [],
+    inventory: record.rewards,
+    answers: record.answers,
+    homework: record.homework,
+    treeItems: record.treeItems,
+    personalTreeItems: record.personalTreeItems,
+    messages: record.messages
+  };
+}
 
-  try {
-    completed = JSON.parse(h.completed_json || '[]');
-  } catch {}
+function publicTreeItems(houses) {
+  const result = [];
+  for (const h of houses || []) {
+    const record = inventoryRecord(h);
+    for (const item of record.treeItems) {
+      result.push({
+        id: String(item.id || `${h.id}-${result.length}`),
+        name: String(item.name || 'Village ornament').slice(0, 40),
+        shape: ['star','bell','round','snowflake','gift'].includes(item.shape) ? item.shape : 'round',
+        color: /^#[0-9a-f]{6}$/i.test(String(item.color || '')) ? item.color : '#e8bd68',
+        x: Math.max(4, Math.min(96, Number(item.x) || 50)),
+        y: Math.max(5, Math.min(94, Number(item.y) || 50)),
+        houseId: h.id,
+        resident: String(h.owner_name || '').slice(0, 32)
+      });
+    }
+  }
+  return result.slice(0, 300);
+}
 
-  try {
-    inventory = JSON.parse(h.inventory_json || '[]');
-  } catch {}
-
-  return { completed, inventory };
+function publicMessages(houses) {
+  const result = [];
+  for (const h of houses || []) {
+    const record = inventoryRecord(h);
+    for (const message of record.messages) {
+      if (!message || typeof message !== 'object') continue;
+      result.push({
+        id: String(message.id || `${h.id}-${result.length}`).slice(0, 48),
+        fromHouse: h.id,
+        fromName: String(h.owner_name || 'Village resident').slice(0, 32),
+        toHouse: Math.max(1, Math.min(15, Number(message.toHouse) || 1)),
+        kind: message.kind === 'challenge' ? 'challenge' : 'note',
+        text: String(message.text || '').slice(0, 500),
+        createdAt: String(message.createdAt || '').slice(0, 40)
+      });
+    }
+  }
+  return result.slice(-300);
 }
 
 export default {
@@ -133,12 +189,14 @@ export default {
 
       if (method === 'GET' && path === '/api/state') {
         const r = await env.DB
-          .prepare(
-            'SELECT id,name,CASE WHEN owner_name IS NULL THEN 0 ELSE 1 END AS occupied,owner_name,level FROM houses ORDER BY id'
-          )
+          .prepare('SELECT id,name,owner_name,level,inventory_json FROM houses ORDER BY id')
           .all();
-
-        return json({ houses: r.results || [] });
+        const rows = r.results || [];
+        const houses = rows.map(h => ({
+          id: h.id, name: h.name, occupied: h.owner_name ? 1 : 0,
+          owner_name: h.owner_name, level: h.level
+        }));
+        return json({ houses, sharedTreeItems: publicTreeItems(rows), messages: publicMessages(rows) });
       }
 
       if (method === 'POST' && path === '/api/admin/initialize') {
@@ -157,6 +215,21 @@ export default {
 
         const houses = await ensureHouses(env);
         return json({ houses });
+      }
+
+      if (method === 'GET' && path === '/api/admin/submissions') {
+        if (!await requireAdmin(request, env)) return fail('Incorrect administrator key.', 401);
+        const r = await env.DB.prepare(
+          'SELECT id,name,owner_name,level,completed_json,inventory_json FROM houses WHERE owner_name IS NOT NULL ORDER BY id'
+        ).all();
+        const submissions = (r.results || []).map(h => {
+          const record = inventoryRecord(h);
+          return {
+            houseId: h.id, houseName: h.name, resident: h.owner_name, level: h.level,
+            completed: safeJson(h.completed_json, []), answers: record.answers, homework: record.homework
+          };
+        });
+        return json({ submissions });
       }
 
       // ADMIN HOUSE ACTIONS
@@ -558,36 +631,64 @@ export default {
         const body = await readBody(request);
 
         const completed = [
-          ...new Set(
-            (Array.isArray(body.completed) ? body.completed : [])
-              .map(Number)
-              .filter(n => n >= 1 && n <= 19)
-          )
+          ...new Set((Array.isArray(body.completed) ? body.completed : [])
+            .map(Number).filter(n => Number.isInteger(n) && n >= 1 && n <= 19))
         ].slice(0, 19);
 
-        const inventory = (
-          Array.isArray(body.inventory) ? body.inventory : []
-        )
-          .map(x => String(x).slice(0, 12))
-          .slice(0, 40);
-
+        const previous = inventoryRecord(h);
+        const rewards = (Array.isArray(body.inventory) ? body.inventory : previous.rewards)
+          .filter(x => typeof x === 'string').map(x => x.slice(0, 60)).slice(0, 80);
+        const cleanObject = (value, maxKeys, maxLength) => {
+          const out = {};
+          if (!value || typeof value !== 'object' || Array.isArray(value)) return out;
+          for (const [key, val] of Object.entries(value).slice(0, maxKeys)) {
+            if (typeof val === 'string') out[String(key).slice(0, 32)] = val.slice(0, maxLength);
+            else if (typeof val === 'number' || typeof val === 'boolean') out[String(key).slice(0, 32)] = val;
+            else if (val && typeof val === 'object' && !Array.isArray(val)) {
+              const entry = {};
+              for (const [k, v] of Object.entries(val).slice(0, 8)) {
+                if (typeof v === 'string') entry[String(k).slice(0, 24)] = v.slice(0, maxLength);
+                else if (typeof v === 'number' || typeof v === 'boolean') entry[String(k).slice(0, 24)] = v;
+              }
+              out[String(key).slice(0, 32)] = entry;
+            }
+          }
+          return out;
+        };
+        const answers = body.answers === undefined ? previous.answers : cleanObject(body.answers, 20, 700);
+        const homework = body.homework === undefined ? previous.homework : cleanObject(body.homework, 20, 1600);
+        const personalSource = Array.isArray(body.personalTreeItems) ? body.personalTreeItems : previous.personalTreeItems;
+        const personalTreeItems = personalSource.slice(0, 80).map((item, index) => ({
+          id: String(item.id || `p-${h.id}-${index}`).slice(0, 48), name: String(item.name || 'Personal ornament').slice(0, 40),
+          shape: ['star','bell','round','snowflake','gift'].includes(item.shape) ? item.shape : 'round',
+          color: /^#[0-9a-f]{6}$/i.test(String(item.color || '')) ? item.color : '#e8bd68',
+          x: Math.max(4, Math.min(96, Number(item.x) || 50)), y: Math.max(5, Math.min(94, Number(item.y) || 50))
+        }));
+        const messageSource = Array.isArray(body.messages) ? body.messages : previous.messages;
+        const messages = messageSource.slice(-30).map((item, index) => ({
+          id: String(item.id || `m-${h.id}-${index}`).slice(0, 48),
+          toHouse: Math.max(1, Math.min(15, Number(item.toHouse) || 1)),
+          kind: item.kind === 'challenge' ? 'challenge' : 'note',
+          text: String(item.text || '').slice(0, 500), createdAt: String(item.createdAt || '').slice(0, 40)
+        }));
+        const treeSource = Array.isArray(body.treeItems) ? body.treeItems : previous.treeItems;
+        const treeItems = treeSource.slice(0, 80).map((item, index) => ({
+          id: String(item.id || `${h.id}-${index}`).slice(0, 48),
+          name: String(item.name || 'Village ornament').slice(0, 40),
+          shape: ['star','bell','round','snowflake','gift'].includes(item.shape) ? item.shape : 'round',
+          color: /^#[0-9a-f]{6}$/i.test(String(item.color || '')) ? item.color : '#e8bd68',
+          x: Math.max(4, Math.min(96, Number(item.x) || 50)),
+          y: Math.max(5, Math.min(94, Number(item.y) || 50))
+        }));
+        const record = JSON.stringify({ rewards, answers, homework, treeItems, personalTreeItems, messages });
         const result = await env.DB
           .prepare(`
             UPDATE houses
-            SET
-              completed_json=?,
-              inventory_json=?,
-              updated_at=CURRENT_TIMESTAMP
+            SET completed_json=?,inventory_json=?,updated_at=CURRENT_TIMESTAMP
             WHERE id=? AND code=? AND owner_name IS NOT NULL
           `)
-          .bind(
-            JSON.stringify(completed),
-            JSON.stringify(inventory),
-            h.id,
-            h.code
-          )
+          .bind(JSON.stringify(completed), record, h.id, h.code)
           .run();
-
         if (Number(result?.meta?.changes || 0) !== 1) {
           return fail('Your house session changed. Please sign in again before saving progress.', 401);
         }
