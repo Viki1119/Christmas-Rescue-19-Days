@@ -128,3 +128,20 @@
 .catch-flake:disabled{opacity:.35;cursor:default}
 @keyframes flakeBob{from{transform:translateY(-4px) rotate(-8deg)}to{transform:translateY(7px) rotate(8deg)}}
 @media(max-width:700px){.village-roads{opacity:.75}.village-house-pins .house-pin.image-house{width:clamp(58px,15vw,88px);height:clamp(60px,16vw,94px)}.village-trees img{width:clamp(48px,12vw,76px);height:clamp(82px,20vw,125px)}.house-pin.image-house .pin-label{font-size:6px}}
+
+
+/* Version 6.3 — snow-covered village, clear horizon, numbered homes and music control */
+.village-scene{position:relative;overflow:hidden;background:linear-gradient(180deg,#071426 0%,#10243b 48%,#c9d8e4 48.2%,#e9f0f5 100%)}
+.village-scene:after{content:"";position:absolute;z-index:1;left:0;right:0;bottom:0;height:51%;pointer-events:none;background:radial-gradient(ellipse at 12% 28%,#fff 0 4%,transparent 19%),radial-gradient(ellipse at 78% 18%,#fff 0 5%,transparent 22%),linear-gradient(180deg,#dce8ef 0%,#f5f8fa 100%);opacity:.9}
+.sky-moon{z-index:0}.cloud{z-index:1}.scene-heading{z-index:4}.village-orbit{z-index:2;inset:20% 0 5% 0!important}.village-roads{opacity:1;filter:drop-shadow(0 2px 2px #52657955)}
+.village-roads path:first-child{stroke-width:22}.village-roads path:nth-child(2){stroke-width:14}
+.village-house-pins{z-index:4}.village-house-pins .house-pin.image-house{width:clamp(82px,8.6vw,122px);height:clamp(82px,9vw,120px)}
+.village-house-pins .house-pin.image-house .pin-label{font-size:clamp(7px,.65vw,9px);background:#14263bd9;border:1px solid #f5e4c277}
+.village-trees{z-index:3}.village-trees img{filter:drop-shadow(0 9px 5px #63788a66);-webkit-mask-image:linear-gradient(to bottom,black 0 78%,#000b 100%);mask-image:linear-gradient(to bottom,black 0 78%,#000b 100%)}
+.village-trees img:nth-child(1){left:1%;top:42%}.village-trees img:nth-child(2){left:19%;top:16%}.village-trees img:nth-child(3){right:1%;top:42%}.village-trees img:nth-child(4){left:43%;bottom:0}.village-trees img:nth-child(5){right:17%;top:13%}.village-trees img:nth-child(6){left:3%;bottom:0}.village-trees img:nth-child(7){left:34%;top:37%}.village-trees img:nth-child(8){right:3%;bottom:0}.village-trees img:nth-child(9){left:64%;bottom:0}.village-trees img:nth-child(10){right:35%;top:17%}
+.street{z-index:5;height:10%;background:linear-gradient(180deg,#b9c9d7,#849bad 55%,#667f94)}.scene-bottom{z-index:6}
+.music-volume{display:flex;align-items:center;gap:7px;color:#f7e7c8;font-size:11px;padding:6px 10px;border:1px solid #ffffff35;border-radius:20px;background:#10243bcc}.music-volume input{width:90px;accent-color:#e8bd68}
+.day-card{background:linear-gradient(145deg,#b52d38,#781b2a);border-color:#f2b0a6;color:#fff4e9}.day-card .day-symbol{background:#8e1e2c;color:#fff5e9}.day-card.done{background:linear-gradient(145deg,#d6a34e,#9b6929);border-color:#ffe2a1}.day-card.done .day-symbol{background:#f5d88d;color:#713d27}.day-card.locked{filter:saturate(.55);opacity:.72}
+@media(max-width:700px){.village-orbit{inset:24% 0 4% 0!important}.village-scene:after{height:49%}.music-volume input{width:65px}}
+
+.day-card.past:not(.done){background:linear-gradient(145deg,#96303a,#68202b);border-color:#d77a78}.day-card.past:not(.done) .day-symbol{background:#6e1d2a}
