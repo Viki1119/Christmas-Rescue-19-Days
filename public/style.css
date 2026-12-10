@@ -145,3 +145,48 @@
 @media(max-width:700px){.village-orbit{inset:24% 0 4% 0!important}.village-scene:after{height:49%}.music-volume input{width:65px}}
 
 .day-card.past:not(.done){background:linear-gradient(145deg,#96303a,#68202b);border-color:#d77a78}.day-card.past:not(.done) .day-symbol{background:#6e1d2a}
+
+
+/* Christmas workshop and stocking customizer */
+.workshop-page{padding-bottom:54px}
+.workshop-scene{position:relative;min-height:290px;margin:22px auto 34px;max-width:1100px;border:1px solid rgba(255,255,255,.12);border-radius:28px;overflow:hidden;background:radial-gradient(ellipse at 50% 100%,#68412f 0,#30283a 44%,#101b31 100%);display:flex;align-items:end;justify-content:center;padding:35px 20px 0}
+.workshop-moon{position:absolute;width:150px;right:8%;top:12px;opacity:.9}
+.workshop-stars{position:absolute;width:240px;left:5%;top:8px;opacity:.85}
+.workshop-fireplace{position:relative;width:min(540px,72%);z-index:1}
+.fireplace-mantel{height:54px;background:linear-gradient(#b77c50,#75462f);border:7px solid #d3a477;border-radius:8px 8px 0 0;box-shadow:0 8px 24px #090d18;display:flex;align-items:center;justify-content:center;color:#ffe8b6;letter-spacing:.16em;font-size:11px}
+.fireplace-opening{height:175px;background:radial-gradient(ellipse at 50% 90%,#ffb34e 0,#8b3c2b 26%,#211b25 70%);border:16px solid #a96d43;border-top:0;display:flex;align-items:flex-start;justify-content:center;overflow:visible}
+.fireplace-opening img{width:112px;height:155px;object-fit:contain;filter:drop-shadow(0 8px 7px #160e0a);transform:translateY(-8px)}
+.fire-glow{position:absolute;width:170px;height:100px;bottom:26px;background:#ffb13e;filter:blur(35px);opacity:.3}
+.workshop-cocoa{position:absolute;width:145px;right:13%;bottom:6px;z-index:2}
+.sock-studio{display:grid;grid-template-columns:minmax(300px,1fr) minmax(300px,.9fr);gap:22px;max-width:1100px;margin:auto}
+.sock-preview-card,.tool-card{background:rgba(255,255,255,.055);border:1px solid rgba(255,255,255,.12);border-radius:22px;padding:22px}
+.sock-preview-head{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.sock-preview-head h2{margin:5px 0 0;font-family:Fraunces,serif}
+.sock-preview-wrap{position:relative;min-height:360px;display:flex;align-items:center;justify-content:center;background:radial-gradient(ellipse,#293c50,#172438 70%);border-radius:18px;margin:18px 0;overflow:hidden}
+.sock-svg-host{width:min(310px,75%);height:345px;display:flex;align-items:center;justify-content:center}
+.sock-svg-host svg{height:100%;width:100%;overflow:visible;filter:drop-shadow(0 12px 9px #080d17)}
+.sock-sticker-layer{position:absolute;inset:0;pointer-events:none}
+.sock-sticker{position:absolute;font-size:25px;filter:drop-shadow(0 2px 2px #0008);transform:translate(-50%,-50%)}
+.sock-save-row{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.sock-save-row #sockSavedNote{font-size:12px;color:#c7d6cb}
+.sock-tools{display:flex;flex-direction:column;gap:14px}
+.tool-card h3{margin:5px 0 14px}
+.sock-parts,.sock-decorations,.preset-colors{display:flex;flex-wrap:wrap;gap:8px}
+.sock-parts button,.sock-decorations button,.saved-sock{border:1px solid #ffffff26;border-radius:999px;background:#ffffff0b;color:#f8eee0;padding:9px 13px;cursor:pointer}
+.sock-parts button.selected{background:#8d2935;border-color:#f2b4a9}
+.color-label{display:block;margin:18px 0 8px;font-size:13px;font-weight:700}
+#sockColor{width:100%;height:42px;border:0;background:transparent;cursor:pointer}
+.preset-colors{margin-top:10px}
+.preset-colors button{width:29px;height:29px;border-radius:50%;background:var(--swatch);border:2px solid #ffffffa8;cursor:pointer}
+.pattern-toggle{display:flex;gap:9px;align-items:center;margin-top:16px;font-size:13px}
+.pattern-toggle input{accent-color:#c43d49;width:17px;height:17px}
+.tool-hint{font-size:12px;color:#bdc8d4;line-height:1.6}
+.saved-designs #sockSavedList{display:flex;flex-wrap:wrap;gap:8px;font-size:13px;color:#bdc8d4}
+.saved-sock{border-radius:12px}
+.saved-sock span{font-size:19px}
+.workshop-gallery{max-width:1100px;margin:34px auto 0;padding:22px;border-radius:22px;background:#ffffff08;border:1px solid #ffffff18}
+.workshop-gallery h2{font-family:Fraunces,serif;margin:5px 0 14px}
+.ornament-shelf{display:flex;align-items:center;justify-content:space-around;gap:12px;flex-wrap:wrap}
+.ornament-shelf img{width:88px;height:105px;object-fit:contain;filter:drop-shadow(0 5px 5px #0005)}
+.workshop-footer{max-width:1100px;margin:22px auto}
+@media(max-width:760px){.sock-studio{grid-template-columns:1fr}.workshop-scene{min-height:230px}.workshop-cocoa{width:90px;right:2%}.workshop-moon{width:100px}.workshop-fireplace{width:80%}.sock-preview-wrap{min-height:320px}.sock-svg-host{height:300px}.sock-preview-head{align-items:flex-start;flex-direction:column}}

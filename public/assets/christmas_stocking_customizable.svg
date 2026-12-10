@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 900" role="img" aria-labelledby="title desc">
+  <title id="title">Customizable Christmas stocking</title>
+  <desc id="desc">Layered stocking illustration. Change the CSS variables to recolor each part; enable a pattern layer to decorate the body.</desc>
+  <defs>
+    <style>
+      :root {
+        --sock-body: #8bc43f;
+        --sock-cuff: #c9252d;
+        --sock-loop: #8bc43f;
+        --sock-heel: #6d9828;
+        --sock-toe: #6d9828;
+        --sock-stitch: #b51f2a;
+        --sock-shade: #477d2d;
+        --sock-highlight: #b5df65;
+        --pattern-color: #477d2d;
+      }
+      .color-body { fill: var(--sock-body); }
+      .color-cuff { fill: var(--sock-cuff); }
+      .color-loop { fill: var(--sock-loop); }
+      .color-heel { fill: var(--sock-heel); }
+      .color-toe { fill: var(--sock-toe); }
+      .stitch { fill: none; stroke: var(--sock-stitch); stroke-width: 10; stroke-dasharray: 19 17; stroke-linecap: butt; }
+      .pattern { fill: var(--pattern-color); opacity: .78; }
+    </style>
+    <clipPath id="bodyClip">
+      <path d="M105 345 C175 363 300 386 452 405 C440 475 420 566 420 638 C420 694 471 738 520 803 C557 852 546 890 500 897 C438 907 354 865 278 816 L78 678 C25 642 8 595 25 532 L91 350 Z"/>
+    </clipPath>
+  </defs>
+
+  <!-- Hanging loop -->
+  <g id="loop">
+    <path class="color-loop" d="M105 112 C73 87 30 53 30 31 C30 12 48 3 65 13 C92 29 112 76 132 126 L108 145 C91 110 71 66 56 51 C48 43 42 49 48 59 C59 77 91 99 119 119 Z"/>
+    <path d="M105 112 C73 87 30 53 30 31 C30 12 48 3 65 13 C92 29 112 76 132 126" fill="none" stroke="#6c9e31" stroke-width="4" opacity=".35"/>
+  </g>
+
+  <!-- Main stocking body -->
+  <g id="body">
+    <path class="color-body" d="M105 345 C175 363 300 386 452 405 C440 475 420 566 420 638 C420 694 471 738 520 803 C557 852 546 890 500 897 C438 907 354 865 278 816 L78 678 C25 642 8 595 25 532 L91 350 Z"/>
+    <path d="M105 345 C175 363 300 386 452 405" fill="none" stroke="var(--sock-highlight)" stroke-width="12" opacity=".38"/>
+    <path d="M91 350 C65 445 40 520 25 573" fill="none" stroke="var(--sock-highlight)" stroke-width="8" opacity=".24"/>
+  </g>
+
+  <!-- Optional body pattern: set display="inline" to show, or replace symbols with your own -->
+  <g id="pattern-layer" clip-path="url(#bodyClip)" style="display:none">
+    <g class="pattern">
+      <path d="M210 475 l13 25 27 4 -20 19 5 27 -25 -13 -24 13 5 -27 -20 -19 27 -4z" transform="translate(0 0) scale(.72)"/>
+      <path d="M360 600 l10 20 22 3 -16 15 4 22 -20 -10 -20 10 4 -22 -16 -15 22 -3z"/>
+      <circle cx="155" cy="610" r="9"/><circle cx="330" cy="470" r="7"/><circle cx="420" cy="760" r="8"/>
+    </g>
+  </g>
+
+  <!-- Heel patch -->
+  <g id="heel">
+    <path class="color-heel" d="M25 532 C65 548 104 572 124 617 C147 669 136 731 110 771 C61 737 18 695 8 642 C1 602 8 562 25 532 Z"/>
+    <path class="stitch" d="M27 548 C68 570 96 600 108 641 C120 681 111 724 91 753"/>
+  </g>
+
+  <!-- Toe patch -->
+  <g id="toe">
+    <path class="color-toe" d="M388 846 C431 785 486 757 538 750 C560 787 565 833 546 866 C527 900 485 907 439 890 C418 881 400 864 388 846 Z"/>
+    <path class="stitch" d="M407 855 C440 808 484 781 533 772"/>
+  </g>
+
+  <!-- Cuff, drawn last so it sits above the body -->
+  <g id="cuff">
+    <path class="color-cuff" d="M107 115 C198 113 339 144 477 177 C526 189 558 204 559 227 C562 292 534 389 507 430 C494 449 475 453 445 449 C319 432 184 404 91 374 C62 364 51 346 54 311 C59 245 78 159 107 115 Z"/>
+    <path d="M142 150 C252 187 388 218 522 239 C465 246 333 225 245 195 C205 181 170 163 142 150 Z" fill="#8e1722" opacity=".7"/>
+    <path d="M107 115 C198 113 339 144 477 177 C526 189 558 204 559 227" fill="none" stroke="#f15a5e" stroke-width="5" opacity=".25"/>
+  </g>
+</svg>

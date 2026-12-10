@@ -60,8 +60,38 @@ async function api(path,options={}){const headers={'Content-Type':'application/j
 function showModal(html,cls=''){modalContent.innerHTML=html;modal.classList.add('open');modal.setAttribute('aria-hidden','false');const card=modal.querySelector('.modal-card');if(card)card.className='modal-card '+cls}
 function closeModal(){modal.classList.remove('open');modal.setAttribute('aria-hidden','true');const card=modal.querySelector('.modal-card');if(card)card.className='modal-card';if(catTimer){clearInterval(catTimer);catTimer=null}}
 $('#modalClose').onclick=closeModal;modal.addEventListener('click',e=>{if(e.target===modal)closeModal()});document.addEventListener('keydown',e=>{if(e.key==='Escape')closeModal()});
-function showPage(p){$$('[data-page-panel]').forEach(x=>x.classList.toggle('active',x.dataset.pagePanel===p));$$('.nav').forEach(x=>x.classList.toggle('active',x.dataset.page===p));window.scrollTo({top:0,behavior:'smooth'});if(p==='calendar')renderCalendar();if(p==='tree')renderTree();if(p==='village'&&audio.src&&!audio.paused)audio.play().catch(()=>{});else if(p!=='village'&&!audio.paused)audio.pause()}
-$$('.nav').forEach(b=>b.onclick=()=>showPage(b.dataset.page));$('#calendarBtn').onclick=()=>showPage('calendar');$('#backVillage').onclick=()=>showPage('village');$('#treeBack').onclick=()=>showPage('village');
+function showPage(p){$$('[data-page-panel]').forEach(x=>x.classList.toggle('active',x.dataset.pagePanel===p));$$('.nav').forEach(x=>x.classList.toggle('active',x.dataset.page===p));window.scrollTo({top:0,behavior:'smooth'});if(p==='calendar')renderCalendar();if(p==='tree')renderTree();if((p==='village'||p==='workshop')&&audio.src&&!audio.paused)audio.play().catch(()=>{});else if(p!=='village'&&p!=='workshop'&&!audio.paused)audio.pause()}
+$$('.nav').forEach(b=>b.onclick=()=>showPage(b.dataset.page));
+// Christmas workshop: an interactive, locally saved stocking designer.
+let sockSvg=null,sockPart='body',sockColors={},sockStickers=[];
+const sockPartVars={body:'--sock-body',cuff:'--sock-cuff',loop:'--sock-loop',heel:'--sock-heel',toe:'--sock-toe',stitch:'--sock-stitch'};
+const sockHost=$('#sockSvgHost'),sockStickerLayer=$('#sockStickerLayer');
+function paintSock(){
+  if(!sockSvg)return;
+  Object.entries(sockColors).forEach(([part,color])=>sockSvg.style.setProperty(sockPartVars[part],color));
+  const pattern=sockSvg.querySelector('#pattern-layer');if(pattern)pattern.style.display=$('#sockPattern').checked?'inline':'none';
+  sockStickerLayer.innerHTML=sockStickers.map((x,i)=>`<span class="sock-sticker" style="left:${x.x}%;top:${x.y}%">${x.symbol}</span>`).join('');
+}
+function renderSockSaved(){
+  const host=$('#sockSavedList');if(!host)return;
+  let list=[];try{list=JSON.parse(localStorage.getItem('christmas_sock_designs')||'[]')}catch(e){}
+  host.innerHTML=list.length?list.map((x,i)=>`<button class="saved-sock" data-sock-load="${i}"><span>🧦</span> ${$esc(x.name||'My stocking '+(i+1))}</button>`).join(''):'Your saved designs will appear here.';
+  host.querySelectorAll('[data-sock-load]').forEach(b=>b.onclick=()=>{const item=list[Number(b.dataset.sockLoad)];sockColors=item.colors||{};sockStickers=item.stickers||[];$('#sockPattern').checked=!!item.pattern;paintSock();$('#sockSavedNote').textContent='Design loaded.'});
+}
+fetch('/assets/christmas_stocking_customizable.svg').then(r=>r.text()).then(markup=>{
+  sockHost.innerHTML=markup;sockSvg=sockHost.querySelector('svg');if(sockSvg){sockSvg.setAttribute('class','custom-stocking');paintSock()}
+}).catch(()=>{sockHost.innerHTML='<p>The stocking template could not be loaded. Please refresh the page.</p>'});
+$('#sockParts')?.querySelectorAll('[data-part]').forEach(b=>b.onclick=()=>{$('#sockParts').querySelectorAll('button').forEach(x=>x.classList.remove('selected'));b.classList.add('selected');sockPart=b.dataset.part;$('#sockColor').value=sockColors[sockPart]||({body:'#8bc43f',cuff:'#c9252d',loop:'#8bc43f',heel:'#6d9828',toe:'#6d9828',stitch:'#b51f2a'}[sockPart])});
+$('#sockColor')?.addEventListener('input',e=>{sockColors[sockPart]=e.target.value;paintSock()});
+$$('.preset-colors [data-color]').forEach(b=>b.onclick=()=>{$('#sockColor').value=b.dataset.color;sockColors[sockPart]=b.dataset.color;paintSock()});
+$$('[data-sticker]').forEach(b=>b.onclick=()=>{sockStickers.push({symbol:b.dataset.sticker,x:25+Math.random()*42,y:38+Math.random()*43});paintSock()});
+$('#sockPattern')?.addEventListener('change',paintSock);
+$('#sockReset')?.addEventListener('click',()=>{sockColors={};sockStickers=[];$('#sockPattern').checked=false;paintSock();$('#sockSavedNote').textContent='Your stocking is ready for a fresh design.'});
+$('#sockSave')?.addEventListener('click',()=>{if(!sockSvg)return;let list=[];try{list=JSON.parse(localStorage.getItem('christmas_sock_designs')||'[]')}catch(e){};list.unshift({name:'My stocking '+(list.length+1),colors:sockColors,stickers:sockStickers,pattern:$('#sockPattern').checked});localStorage.setItem('christmas_sock_designs',JSON.stringify(list.slice(0,12)));renderSockSaved();$('#sockSavedNote').textContent='Saved on this device.'});
+$('#sockDownload')?.addEventListener('click',()=>{if(!sockSvg)return;const clone=sockSvg.cloneNode(true);Object.entries(sockColors).forEach(([part,color])=>clone.style.setProperty(sockPartVars[part],color));const pat=clone.querySelector('#pattern-layer');if(pat)pat.style.display=$('#sockPattern').checked?'inline':'none';const blob=new Blob([new XMLSerializer().serializeToString(clone)],{type:'image/svg+xml'});const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download='my-christmas-stocking.svg';a.click();URL.revokeObjectURL(url)});
+$('#workshopBack')?.addEventListener('click',()=>showPage('village'));
+renderSockSaved();
+$('#calendarBtn').onclick=()=>showPage('calendar');$('#workshopBtn')?.addEventListener('click',()=>showPage('workshop'));$('#backVillage').onclick=()=>showPage('village');$('#treeBack').onclick=()=>showPage('village');
 function houseSVG(i,occupied){const [wall,roof]=COLORS[i];return `<svg viewBox="0 0 120 112" aria-hidden="true"><ellipse cx="60" cy="105" rx="48" ry="6" fill="#07101d" opacity=".45"/><path d="M17 48 60 24 103 48V99H17Z" fill="${wall}" stroke="#d9c9ad" stroke-width="2"/><path d="M9 49 60 7 111 49 102 57 60 22 18 57Z" fill="${roof}" stroke="#eadfc9" stroke-width="2"/><path d="M83 29V11H96V39" fill="${roof}" stroke="#d9c9ad" stroke-width="2"/><path d="M90 8q-8-10 0-15m4 14q-4-9 4-14" fill="none" stroke="#dce8ed" stroke-width="2" opacity=".65" class="smoke"/><g fill="${occupied?'#ffd978':'#536579'}" stroke="#e9dfca" stroke-width="2"><rect x="29" y="60" width="16" height="19" rx="2"/><rect x="75" y="60" width="16" height="19" rx="2"/></g><path d="M37 60V79M29 69.5H45M83 60V79M75 69.5H91" stroke="#e9dfca" stroke-width="1.5"/><path d="M49 99V74Q60 61 71 74V99" fill="#624738" stroke="#d9c9ad" stroke-width="2"/><text x="60" y="94" text-anchor="middle" font-size="8" font-weight="900" fill="#f5d89e">${String(i+1).padStart(2,'0')}</text><image href="/assets/house-${String(i+1).padStart(2,'0')}.webp" x="0" y="0" width="120" height="112" preserveAspectRatio="xMidYMid meet"/></svg>`}
 function renderHouses(state=[]){
   const grid=$('#houseGrid'),pinLayer=$('#villageHousePins');
