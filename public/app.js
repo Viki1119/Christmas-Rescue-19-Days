@@ -1,9 +1,9 @@
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 const LEVELS=['A1','A2','B1','B2','C1','C2'];
 const HOUSE_NAMES=['The Lantern House','The Gingerbread Home','The Pinecone Cottage','The Snowflake House','The Holly Cottage','The Red Sled House','The Bell Tower Home','The Bluebird Cottage','The Candlelight House','The Toymaker’s Home','The Starry Cottage','The Reindeer Lodge','The Cocoa House','The Wishing Well Home','The Northlight Cottage'];
-const POSITIONS=[[10,34],[28,30],[47,35],[67,30],[87,35],
-[8,57],[28,54],[48,59],[68,54],[89,58],
-[12,79],[32,76],[53,81],[73,76],[91,80]];
+const POSITIONS=[[10,31],[28,28],[47,32],[67,28],[87,32],
+[8,53],[28,50],[48,54],[68,50],[89,53],
+[12,70],[32,68],[53,71],[73,68],[91,70]];
 const COLORS=[['#d35f51','#753b3c'],['#d7a36e','#8c5340'],['#a9b68a','#526b50'],['#a9c8d2','#526f84'],['#c68d79','#8e4845'],['#d6a15e','#9a473e'],['#b8b7a4','#65746c'],['#9bbbc9','#4d718a'],['#dfbd80','#93603d'],['#c49e80','#81534c'],['#b3a5c9','#655678'],['#a6b98d','#5b7753'],['#c98c79','#844a46'],['#b4c5c0','#5d7778'],['#c7a9a0','#76565d']];
 const modal=$('#modal'),modalContent=$('#modalContent');
 let activeHouse=null,houseData=null,currentLevel=sessionStorage.getItem('rescue_level')||'A1',houseCode=sessionStorage.getItem('rescue_house_code')||'',furniture=[],completed=[],inventory=[],answers={},homework={},treeItems=[],personalTreeItems=[],sharedTreeItems=[],sharedMessages=[],treeMode='shared',messages=[],guestName=sessionStorage.getItem('rescue_guest_name')||'',adminKey=sessionStorage.getItem('rescueAdminKey')||'',villageState=[],catTimer=null;
@@ -62,6 +62,7 @@ function closeModal(){modal.classList.remove('open');modal.setAttribute('aria-hi
 $('#modalClose').onclick=closeModal;modal.addEventListener('click',e=>{if(e.target===modal)closeModal()});document.addEventListener('keydown',e=>{if(e.key==='Escape')closeModal()});
 function showPage(p){$$('[data-page-panel]').forEach(x=>x.classList.toggle('active',x.dataset.pagePanel===p));$$('.nav').forEach(x=>x.classList.toggle('active',x.dataset.page===p));window.scrollTo({top:0,behavior:'smooth'});if(p==='calendar')renderCalendar();if(p==='tree')renderTree();if((p==='village'||p==='workshop')&&audio.src&&!audio.paused)audio.play().catch(()=>{});else if(p!=='village'&&p!=='workshop'&&!audio.paused)audio.pause()}
 $$('.nav').forEach(b=>b.onclick=()=>showPage(b.dataset.page));
+$$('[data-map-go]').forEach(b=>b.onclick=()=>showPage(b.dataset.mapGo));
 // Christmas workshop: an interactive, locally saved stocking designer.
 let sockSvg=null,sockPart='body',sockColors={},sockStickers=[];
 const sockPartVars={body:'--sock-body',cuff:'--sock-cuff',loop:'--sock-loop',heel:'--sock-heel',toe:'--sock-toe',stitch:'--sock-stitch'};
@@ -198,7 +199,7 @@ function showIntro(){
 const audio=$('#player'),musicPicker=$('#musicFile'),volumeControl=$('#musicVolume');let chosenMusicUrl=null;
 audio.volume=Number(volumeControl.value);
 $('#musicToggle').onclick=()=>{if(!audio.src){musicPicker.click();return}if(audio.paused){audio.play().catch(()=>{});$('#musicToggle').textContent='Pause music'}else{audio.pause();$('#musicToggle').textContent='Play music'}};
-volumeControl.oninput=()=>{audio.volume=Number(volumeControl.value)};
+volumeControl.oninput=()=>{audio.volume=Number(volumeControl.value);const out=$('#musicVolumeValue');if(out)out.textContent=Math.round(audio.volume*100)+'%'};
 musicPicker.onchange=()=>{const file=musicPicker.files&&musicPicker.files[0];if(!file)return;if(chosenMusicUrl)URL.revokeObjectURL(chosenMusicUrl);chosenMusicUrl=URL.createObjectURL(file);audio.src=chosenMusicUrl;audio.volume=Number(volumeControl.value);audio.play().then(()=>$('#musicToggle').textContent='Pause music').catch(()=>$('#musicToggle').textContent='Play music')};
 for(let i=0;i<65;i++){const f=document.createElement('i');f.className='flake';f.style.left=Math.random()*100+'%';f.style.animationDuration=8+Math.random()*15+'s';f.style.animationDelay=-Math.random()*18+'s';f.style.opacity=.25+Math.random()*.7;f.style.setProperty('--drift',(Math.random()*90-45)+'px');f.style.width=f.style.height=2+Math.random()*4+'px';$('#snow').appendChild(f)}
 function createSkyStars(){const sky=$('#skyStars');if(sky.childElementCount)return;for(let i=0;i<70;i++){const s=document.createElement('i');s.className='sky-star';s.style.left=Math.random()*100+'%';s.style.top=Math.random()*65+'%';s.style.animationDelay=Math.random()*4+'s';sky.appendChild(s)}}

@@ -57,8 +57,8 @@
 
   <!-- Toe patch -->
   <g id="toe">
-    <path class="color-toe" d="M388 846 C431 785 486 757 538 750 C560 787 565 833 546 866 C527 900 485 907 439 890 C418 881 400 864 388 846 Z"/>
-    <path class="stitch" d="M407 855 C440 808 484 781 533 772"/>
+    <path class="color-toe" d="M365 850 C414 777 486 735 548 740 C574 786 576 840 551 875 C527 910 478 916 429 895 C402 884 380 868 365 850 Z"/>
+    <path class="stitch" d="M390 858 C431 801 487 766 542 762"/>
   </g>
 
   <!-- Cuff, drawn last so it sits above the body -->
