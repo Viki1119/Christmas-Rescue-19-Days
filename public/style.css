@@ -8,7 +8,7 @@
 
 .central-tree{transform:translate(-50%,-50%) scale(var(--growth,1));transition:transform 1s ease,filter 1s ease}.house-pin .smoke{animation:smoke 3.4s ease-out infinite}.home-modal{width:100%;height:100vh;max-height:100vh;border-radius:0}.home-fullscreen{min-height:100vh;padding:24px clamp(18px,4vw,55px)}#modal:has(.home-modal){padding:0}
 
-.village-scene{background:radial-gradient(ellipse at 50% 78%,#40546a 0%,#25384f 35%,#15243a 70%,#0b1526 100%)}.central-art{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;opacity:0;z-index:3;pointer-events:none;transition:opacity .7s}.central-tree.has-cactus-art:not(.tree-awake) .cactus-art-img,.central-tree.has-tree-art.tree-awake .tree-art-img{opacity:1}.central-tree.has-cactus-art:not(.tree-awake) .plant-body,.central-tree.has-cactus-art:not(.tree-awake) .plant-top,.central-tree.has-cactus-art:not(.tree-awake) .plant-base,.central-tree.has-tree-art.tree-awake .plant-body,.central-tree.has-tree-art.tree-awake .plant-top,.central-tree.has-tree-art.tree-awake .plant-base{opacity:0}.room-scene{background-image:linear-gradient(#263c5277,#634c4277),url('/assets/home-interior.webp');background-size:cover;background-position:center}.portal-glow.active{background-image:radial-gradient(ellipse,#c7d9f6aa,#7a9ec8aa 25%,#192d48cc 70%),url('/assets/fireplace-portal.webp');background-size:cover;background-position:center}.falling-letter{background:#f5e9cf url('/assets/stocking-letter.webp') center/contain no-repeat}.bakery .building-art{background-image:url('/assets/bakery.webp');background-size:cover;background-position:center}.toyshop .building-art{background-image:url('/assets/toy-workshop.webp');background-size:cover;background-position:center}.library .building-art{background-image:url('/assets/word-library.webp');background-size:cover;background-position:center}.clocktower .building-art{background-image:url('/assets/clock-tower.webp');background-size:cover;background-position:center}.rink .building-art{background-image:url('/assets/ice-pavilion.webp');background-size:cover;background-position:center}
+.village-scene{background:radial-gradient(ellipse at 50% 78%,#40546a 0%,#25384f 35%,#15243a 70%,#0b1526 100%)}.central-art{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;opacity:0;z-index:3;pointer-events:none;transition:opacity .7s}.central-tree.has-cactus-art:not(.tree-awake) .cactus-art-img,.central-tree.has-tree-art.tree-awake .tree-art-img{opacity:1}.central-tree.has-cactus-art:not(.tree-awake) .plant-body,.central-tree.has-cactus-art:not(.tree-awake) .plant-top,.central-tree.has-cactus-art:not(.tree-awake) .plant-base,.central-tree.has-tree-art.tree-awake .plant-body,.central-tree.has-tree-art.tree-awake .plant-top,.central-tree.has-tree-art.tree-awake .plant-base{opacity:0}.room-scene{background-image:linear-gradient(#263c5277,#634c4277),url('/assets/student-room-composite.jpg');background-size:cover;background-position:center}.portal-glow.active{background-image:radial-gradient(ellipse,#c7d9f6aa,#7a9ec8aa 25%,#192d48cc 70%),url('/assets/fireplace-art.webp');background-size:cover;background-position:center}.falling-letter{background:#f5e9cf url('/assets/stocking-letter.png') center/contain no-repeat}.bakery .building-art{background-image:url('/assets/market-art.webp');background-size:cover;background-position:center}.toyshop .building-art{background-image:url('/assets/cozy-room-art.webp');background-size:cover;background-position:center}.library .building-art{background-image:url('/assets/cozy-home-interior.webp');background-size:cover;background-position:center}.clocktower .building-art{background-image:url('/assets/winter-town-art.webp');background-size:cover;background-position:center}.rink .building-art{background-image:url('/assets/snow-square-art.webp');background-size:cover;background-position:center}
 
 
 /* Version 6.1 — supplied illustrated village assets */
@@ -190,3 +190,58 @@
 .ornament-shelf img{width:88px;height:105px;object-fit:contain;filter:drop-shadow(0 5px 5px #0005)}
 .workshop-footer{max-width:1100px;margin:22px auto}
 @media(max-width:760px){.sock-studio{grid-template-columns:1fr}.workshop-scene{min-height:230px}.workshop-cocoa{width:90px;right:2%}.workshop-moon{width:100px}.workshop-fireplace{width:80%}.sock-preview-wrap{min-height:320px}.sock-svg-host{height:300px}.sock-preview-head{align-items:flex-start;flex-direction:column}}
+
+
+/* 2026 supplied artwork integration — original cactus, tree and room illustrations */
+.central-tree{width:clamp(230px,25vw,370px);height:clamp(390px,62vh,610px)}
+.central-tree .central-art{object-fit:contain;inset:0;width:100%;height:100%;filter:drop-shadow(0 18px 22px #07101c99)}
+.central-tree .tree-status{bottom:-3%;font-size:clamp(8px,.7vw,11px);padding:5px 10px;background:#0b1928bd;border:1px solid #e7c98b55;border-radius:20px}
+.central-tree.tree-awake .tree-art-img{animation:rescue-tree-arrive 1.5s ease both}
+.central-tree:not(.tree-awake) .cactus-art-img{animation:cactus-settle .9s ease both}
+@keyframes rescue-tree-arrive{0%{opacity:0;transform:scale(.76) translateY(24px);filter:brightness(2.2) drop-shadow(0 0 28px #fff)}55%{opacity:1;filter:brightness(1.45) drop-shadow(0 0 34px #ffe8a8)}100%{opacity:1;transform:scale(1) translateY(0);filter:drop-shadow(0 18px 22px #07101c99)}}
+@keyframes cactus-settle{from{opacity:0;transform:scale(.92)}to{opacity:1;transform:scale(1)}}
+.tree-stage{background:radial-gradient(ellipse at 50% 78%,#647e89 0%,#2d4a60 48%,#14263c 100%)}
+.tree-stage:after{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(circle at 50% 35%,#fff2,transparent 42%),linear-gradient(180deg,#09172722,transparent 55%,#08152244)}
+.tree-stage-art{position:absolute;z-index:2;left:50%;bottom:0;transform:translateX(-50%);width:min(58%,520px);height:94%;object-fit:contain;filter:drop-shadow(0 18px 25px #06101c99)}
+.big-tree{width:min(58vw,520px);height:92%;bottom:4%;z-index:2}
+.big-tree.visible{display:block;animation:rescue-tree-arrive 1.5s ease both}
+.cactus-placeholder{width:min(58vw,520px);height:92%;bottom:4%;z-index:2}
+.cactus-placeholder.visible{display:block;animation:cactus-settle .8s ease both}
+.tree-ornaments{z-index:4}
+.tree-controls{position:relative;z-index:5}
+.modal-card.home-modal{width:min(98vw,1600px);max-height:98vh;overflow:auto;border-radius:18px;background:#14243a}
+.home-fullscreen{padding:clamp(12px,2vw,28px)}
+.home-top{padding:0 4px}
+.room-scene.illustrated-room{height:min(76vh,calc(100vw * .5625));min-height:0;aspect-ratio:16/9;margin:12px 0;border:0;border-radius:12px;background:#1b2a3b;box-shadow:0 18px 45px #0007}
+.room-art{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;display:block}
+.fireplace-hotspot{position:absolute;left:39%;top:43%;width:23%;height:33%;border:0;background:transparent;cursor:pointer;z-index:3}
+.fireplace-hotspot:focus-visible{outline:3px solid #f2d28b;outline-offset:3px;border-radius:12px}
+.portal-glow{position:absolute;inset:15%;opacity:0;pointer-events:none;border-radius:50%;background:radial-gradient(ellipse,#dff7ffdd,#b7d9ff77 34%,transparent 72%);transition:opacity .5s}
+.portal-glow.active{opacity:1;animation:portalPulse 2s ease-in-out infinite}
+.room-stock{position:absolute;left:48%;top:37%;width:5%;height:12%;pointer-events:none}
+.teacher-fullscreen-modal{width:min(98vw,1600px);max-height:98vh;padding:clamp(12px,2vw,28px);background:linear-gradient(145deg,#243951,#14243a)}
+.teacher-home-full{display:flex;flex-direction:column;gap:12px}
+.teacher-home-head{display:flex;justify-content:space-between;align-items:center;gap:18px}
+.teacher-home-head h2{font-size:clamp(24px,3vw,38px);margin:5px 0}
+.teacher-home-head p{margin:0;color:#d0d8dc;font-size:13px}
+.teacher-room-stage{position:relative;width:100%;height:min(76vh,calc(100vw * .5625));aspect-ratio:16/9;overflow:hidden;border-radius:12px;background:#1a2b3d;box-shadow:0 18px 45px #0007}
+.teacher-room-art{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
+.teacher-pet{position:absolute;object-fit:contain;filter:drop-shadow(0 5px 7px #17120c55);pointer-events:none}
+.teacher-cat-art{left:6%;bottom:2%;width:12%;height:35%}
+.teacher-dog-art{right:5%;bottom:1%;width:13%;height:42%}
+.teacher-room-actions{display:flex;justify-content:flex-end}
+@media(max-width:700px){
+ .central-tree{width:clamp(190px,48vw,290px);height:clamp(330px,52vh,460px)}
+ .modal-card.home-modal,.modal-card.teacher-fullscreen-modal{width:100vw;max-height:100dvh;border-radius:0}
+ .home-fullscreen,.teacher-fullscreen-modal{padding:10px}
+ .room-scene.illustrated-room,.teacher-room-stage{height:auto;min-height:0;width:100%;aspect-ratio:16/9}
+ .home-top h2{font-size:20px}
+ .teacher-home-head{align-items:flex-start}
+ .teacher-home-head h2{font-size:22px}
+ .teacher-home-head p{font-size:11px}
+ .teacher-pet{opacity:.92}
+}
+
+.story-topline{display:flex;align-items:center;justify-content:space-between;gap:14px}
+.skip-story-btn{flex:0 0 auto;border:1px solid #e8c98788;background:#ffffff0b;color:#f2d69a;border-radius:999px;padding:9px 14px;font-size:10px;font-weight:800;letter-spacing:.14em;cursor:pointer;transition:background .2s,border-color .2s}
+.skip-story-btn:hover{background:#e8c98720;border-color:#f2d69a}

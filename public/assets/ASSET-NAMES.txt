@@ -6,3 +6,13 @@ Version 6.1 supplied transparent artwork:
 - car-right.png and car-right-2.png — cars travelling right
 
 Earlier planned asset names may still be referenced by other existing pages; this release only replaces the first-location visuals above.
+
+
+Version 6.2 supplied original artwork integration:
+- cactus-christmas-tree.png — exact supplied `Cactus Christmas tree.png`, used before Day 5.
+- main-christmas-tree.png — exact supplied `main Christmas tree.png`, used after Day 5.
+- student-room-composite.jpg — aligned composite of the supplied student room layers.
+- teacher-room-composite.jpg — aligned composite of the supplied teacher room layers.
+- teacher-cat.png and teacher-dog.png — supplied teacher room pets.
+- original/ — supplied original illustration files retained with their original filenames.
+- stocking-letter.png — supplied Santa letter stocking artwork used for the story letter.

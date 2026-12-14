@@ -46,3 +46,22 @@ A Cloudflare Workers + D1 Christmas learning village. This update preserves the 
 ## Local preview
 
 A static preview can be served from the `public` folder, but participant login and persistence require the Cloudflare Worker API and the connected D1 database.
+
+
+## Version 6.2 — original illustration integration
+
+- Replaced the village's CSS cactus/tree placeholders with the exact supplied `Cactus Christmas tree.png` and `main Christmas tree.png` artwork. The original file names are mapped explicitly to the correct story states.
+- Replaced the large student room placeholder scene with an aligned 16:9 composition made from the supplied wall, fireplace/bookshelf, chair/rug/lamp, table/knitting and fire artwork.
+- Replaced the teacher-house placeholder panel with a large illustrated room composed from the supplied teacher interior layers, with the supplied cat and dog artwork.
+- Increased the room views to use almost the full available screen while preserving the illustrations' 16:9 proportions.
+- Removed the village-map shortcut to the Advent calendar; the calendar entry remains available from the resident's home.
+- Retained the original supplied image files under `public/assets/original/` for future edits.
+
+### Safety and deployment note
+
+This update does not modify `worker.js`, `wrangler.toml`, `migrations/0001_init.sql`, the D1 binding, the database ID, or the existing authentication/API implementation. No database migration is included or required for these visual changes. Existing server-side behavior remains dependent on the already-connected Cloudflare Worker and D1 database.
+
+
+### Scope of this visual update
+
+This package integrates the supplied central tree and room artwork, updates the story skip control and repairs static artwork paths. It is not a complete implementation of every feature in the larger specification. In particular, this release does not add a 24-window Advent calendar, a fully synchronized multi-user race engine, drag/resize ornament editing on the shared tree, an archive of former residents, or map pan/zoom controls. The existing Worker endpoints and D1 schema do not currently expose all of those workflows. They would need a separately designed, backward-compatible server extension before being described as complete.
