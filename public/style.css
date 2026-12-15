@@ -129,3 +129,44 @@
 .big-tree .tree-layer,.big-tree .tree-trunk,.cactus-placeholder .cactus-arm,.cactus-placeholder .cactus-spines{opacity:0}
 
 .teacher-room{background-image:linear-gradient(#17243a22,#17243a44),url('/assets/teacher-room-background.webp');background-size:cover;background-position:center}
+
+/* Recovery patch: restore the scattered village layout and visible story access. */
+.village-orbit{inset:4% 1% 8% 27%;overflow:visible}
+.village-house-pins .house-pin.image-house{z-index:4}
+.village-roads{position:absolute;inset:0;z-index:1;pointer-events:none;overflow:hidden}
+.village-roads .road{position:absolute;display:block;background:#aeb9c4;opacity:.72;box-shadow:0 0 0 2px #526579,0 7px 14px #07111e66}
+.village-roads .road:after{content:"";position:absolute;inset:4px 0;border-top:1px dashed #f7e6c0aa}
+.village-roads .road-one{left:-5%;right:-4%;top:62%;height:22px;transform:rotate(-3deg);border-radius:50%}
+.village-roads .road-two{left:34%;top:12%;width:19px;height:100%;transform:rotate(13deg);border-radius:50%}
+.village-roads .road-three{left:7%;right:3%;top:37%;height:14px;transform:rotate(5deg);border-radius:50%}
+.village-house-pins{z-index:4}
+.teacher-home-pin{left:50%;bottom:2%;z-index:6}
+.music-controls{display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+.music-volume-label{font-size:10px;color:#e9dfca}
+#musicVolume{width:76px;accent-color:#e6c47f}
+.music-upload{cursor:pointer}
+.room-footer{display:flex;align-items:center;justify-content:center;gap:9px;flex-wrap:wrap}
+.room-footer p{flex-basis:100%;text-align:center}
+.room-footer button{min-width:150px}
+.magical-realm{min-height:min(850px,90vh);padding:18px 22px;position:relative;isolation:isolate;background:linear-gradient(180deg,#101f39 0%,#304d68 48%,#d4e0e6 49%,#e9e5d8 100%);}
+.realm-horizon{position:absolute;left:0;right:0;top:47%;height:2px;background:#f4e9cf;box-shadow:0 0 28px #f4e9cf;z-index:0}
+.realm-settlement{position:absolute;inset:17% 1% 9%;z-index:1;overflow:hidden}
+.realm-house{position:absolute;width:clamp(48px,7.5vw,104px);height:clamp(50px,8vw,110px);object-fit:contain;transform:translate(-50%,-50%);filter:drop-shadow(0 6px 7px #07132366) drop-shadow(0 0 8px #d7e8ff66)}
+.realm-teacher-house{position:absolute;left:50%;bottom:-2%;width:clamp(75px,10vw,130px);height:100px;object-fit:contain;transform:translateX(-50%);z-index:3}
+.realm-tree-art,.realm-cactus-art{position:absolute;left:50%;top:50%;width:clamp(150px,24vw,310px);height:clamp(220px,38vh,390px);object-fit:contain;transform:translate(-50%,-50%);filter:drop-shadow(0 10px 14px #08132377)}
+.realm-tree-art{opacity:.34;mix-blend-mode:screen}
+.realm-cactus-art{opacity:1}
+.realm-road{position:absolute;z-index:1;pointer-events:none;background:#d6d1c2;box-shadow:0 0 0 2px #a7b2b7,0 6px 14px #10243a44}
+.realm-road-a{left:-4%;right:-4%;top:72%;height:20px;transform:rotate(-3deg);border-radius:50%}
+.realm-road-b{left:48%;top:40%;height:70%;width:18px;transform:rotate(8deg);border-radius:50%}
+.realm-road-c{left:8%;right:8%;top:42%;height:13px;transform:rotate(5deg);border-radius:50%}
+.realm-title{z-index:5;text-shadow:0 2px 9px #09172c;max-width:800px}
+.realm-title h2{margin-top:0}
+.realm-title p{max-width:720px;margin:auto}
+.realm-bottom{z-index:5;background:#10223bd9;border:1px solid #e8d5a766;border-radius:16px;padding:12px 16px;max-width:780px}
+.realm-bottom p{margin:4px 0 12px}
+@media(max-width:1000px){.village-orbit{inset:8% 0 12% 18%}.realm-settlement{inset:22% 0 12%}}
+@media(max-width:650px){.village-orbit{inset:25% 0 14% 0}.village-roads .road-one{top:67%}.village-roads .road-three{top:47%}.music-controls{gap:4px}.music-controls .tiny-btn{padding:7px 8px;font-size:9px}#musicVolume{width:55px}.realm-settlement{inset:28% 0 18%}.realm-house{width:clamp(38px,10vw,62px);height:clamp(42px,11vw,68px)}.realm-tree-art,.realm-cactus-art{width:clamp(120px,42vw,190px);height:clamp(180px,35vh,260px)}.realm-bottom{padding:9px}.room-footer button{min-width:130px}}
+
+.house-pin.image-house .house-number{position:absolute;z-index:5;left:50%;bottom:21%;transform:translateX(-50%);min-width:17px;padding:1px 4px;border-radius:5px;background:#16263bdb;border:1px solid #f1d89c;color:#ffe8b6;font-size:clamp(8px,.8vw,11px);font-weight:800;line-height:1.2;text-align:center;text-shadow:0 1px 2px #000;box-shadow:0 1px 4px #0008;pointer-events:none}
+@media(max-width:650px){.house-pin.image-house .house-number{bottom:20%;font-size:8px;min-width:15px;padding:1px 3px}}
