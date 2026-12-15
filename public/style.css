@@ -294,3 +294,42 @@
 .big-tree,.cactus-placeholder{width:min(50vw,600px)!important;height:min(68vh,760px)!important;max-height:760px!important}
 .workshop-gallery .ornament-shelf img{width:clamp(58px,7vw,92px);height:clamp(88px,11vw,145px);object-fit:contain}
 @media(max-width:700px){.village-orbit{inset:24% 0 13% 0!important}.village-house-pins .house-pin.image-house{width:clamp(58px,15vw,88px)!important;height:clamp(60px,16vw,94px)!important}.tree-stage{min-height:480px}.big-tree,.cactus-placeholder{width:78vw!important;height:58vh!important}}
+
+/* v10: restore the complete village and enchanted settlement homes. */
+.village-scene{position:relative;overflow:hidden;background:linear-gradient(180deg,#071426 0%,#10243b 45.5%,#cbd9e3 45.7%,#eaf1f5 100%)!important}
+.village-scene:after{height:54%!important;z-index:1!important}
+.village-orbit{inset:36% 0 12% 0!important;z-index:2!important;overflow:visible!important}
+.village-roads{inset:0!important;width:100%!important;height:100%!important;z-index:1!important;opacity:.95!important}
+.village-house-pins{inset:0!important;z-index:5!important;pointer-events:none!important}
+.village-house-pins .house-pin.image-house{pointer-events:auto!important;width:clamp(104px,10.2vw,148px)!important;height:clamp(94px,10.8vw,142px)!important;transform:translate(-50%,-50%)!important}
+.village-house-pins .house-pin.image-house:hover{transform:translate(-50%,-55%) scale(1.08)!important}
+.village-house-pins .house-pin.image-house .house-art{width:100%!important;height:82%!important;object-fit:contain!important}
+.village-house-pins .house-pin.image-house .pin-label{font-size:clamp(7px,.68vw,10px)!important;max-width:100%!important}
+.village-trees{z-index:4!important;pointer-events:none!important}
+.village-trees img{width:clamp(42px,5.2vw,76px)!important;height:clamp(72px,9vw,126px)!important;object-fit:contain!important}
+.teacher-home-pin{left:50%!important;top:5%!important;bottom:auto!important;z-index:6!important;width:clamp(76px,7.5vw,108px)!important}
+.teacher-home-pin img{height:clamp(52px,6vw,76px)!important}
+.street{height:10%!important;bottom:0!important;top:auto!important;z-index:7!important}
+.scene-bottom{z-index:8!important}
+/* All fifteen original house illustrations appear in the enchanted settlement too. */
+.enchanted-settlement{height:clamp(460px,58vw,650px)!important;background:linear-gradient(180deg,#101d36 0 39%,#263e4d 39.2%,#d9e5e9 39.5%,#f2f6f7 100%)!important}
+.realm-roads{inset:38% 0 0!important;width:100%!important;height:62%!important;z-index:1!important}
+.realm-homes{inset:38% 2.5% 7%!important;display:grid!important;grid-template-columns:repeat(5,minmax(0,1fr))!important;grid-template-rows:repeat(3,minmax(0,1fr))!important;align-items:end!important;justify-items:center!important;gap:0 1%!important;z-index:3!important}
+.realm-homes img{display:block!important;width:clamp(74px,10.2vw,142px)!important;height:100%!important;max-height:160px!important;min-width:0!important;object-fit:contain!important;filter:drop-shadow(0 8px 7px #172b3b66)!important}
+.realm-cactus,.realm-tree{height:27%!important;width:clamp(70px,9vw,118px)!important;bottom:4%!important;z-index:4!important;opacity:.95!important}
+.realm-cactus{left:43%!important}.realm-tree{left:53%!important}
+.realm-caption{z-index:5!important;color:#263b50!important;text-shadow:0 1px 3px #fff8!important}
+/* Keep the toy workshop shelf visible and correctly sized on wide and narrow screens. */
+.workshop-gallery{display:block!important;position:relative!important;overflow:visible!important;max-width:1160px!important;margin:28px auto!important;padding:24px!important}
+.workshop-gallery .ornament-shelf{display:flex!important;flex-wrap:wrap!important;align-items:center!important;justify-content:flex-start!important;gap:clamp(10px,2vw,22px)!important;min-height:150px!important}
+.workshop-gallery .ornament-shelf img{display:block!important;flex:0 0 auto!important;width:clamp(58px,7vw,96px)!important;height:clamp(88px,11vw,150px)!important;object-fit:contain!important}
+@media(max-width:700px){
+ .village-orbit{inset:39% 0 13% 0!important}
+ .village-house-pins .house-pin.image-house{width:clamp(58px,17vw,94px)!important;height:clamp(60px,18vw,100px)!important}
+ .village-house-pins .house-pin.image-house .pin-label{font-size:6px!important}
+ .village-trees img{width:clamp(30px,8vw,48px)!important;height:clamp(52px,13vw,78px)!important}
+ .teacher-home-pin{top:3%!important}
+ .realm-homes{inset:40% 1% 8%!important;grid-template-columns:repeat(5,minmax(0,1fr))!important}
+ .realm-homes img{width:100%!important;max-height:105px!important}
+ .realm-cactus,.realm-tree{height:20%!important;width:16%!important}
+}
