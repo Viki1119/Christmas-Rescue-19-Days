@@ -8,7 +8,7 @@
 
 .central-tree{transform:translate(-50%,-50%) scale(var(--growth,1));transition:transform 1s ease,filter 1s ease}.house-pin .smoke{animation:smoke 3.4s ease-out infinite}.home-modal{width:100%;height:100vh;max-height:100vh;border-radius:0}.home-fullscreen{min-height:100vh;padding:24px clamp(18px,4vw,55px)}#modal:has(.home-modal){padding:0}
 
-.village-scene{background:radial-gradient(ellipse at 50% 78%,#40546a 0%,#25384f 35%,#15243a 70%,#0b1526 100%)}.central-art{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;opacity:0;z-index:3;pointer-events:none;transition:opacity .7s}.central-tree.has-cactus-art:not(.tree-awake) .cactus-art-img,.central-tree.has-tree-art.tree-awake .tree-art-img{opacity:1}.central-tree.has-cactus-art:not(.tree-awake) .plant-body,.central-tree.has-cactus-art:not(.tree-awake) .plant-top,.central-tree.has-cactus-art:not(.tree-awake) .plant-base,.central-tree.has-tree-art.tree-awake .plant-body,.central-tree.has-tree-art.tree-awake .plant-top,.central-tree.has-tree-art.tree-awake .plant-base{opacity:0}.room-scene{background-image:linear-gradient(#263c5277,#634c4277),url('/assets/student-room-background.jpeg');background-size:cover;background-position:center}.portal-glow.active{background-image:radial-gradient(ellipse,#c7d9f6aa,#7a9ec8aa 25%,#192d48cc 70%),url('/assets/fireplace-art.webp');background-size:cover;background-position:center}.falling-letter{background:#f5e9cf url('/assets/santa-letter-stocking.png') center/contain no-repeat}.bakery .building-art{background-image:url('/assets/market-art.webp');background-size:cover;background-position:center}.toyshop .building-art{background-image:url('/assets/cozy-room-art.webp');background-size:cover;background-position:center}.library .building-art{background-image:url('/assets/winter-town-art.webp');background-size:cover;background-position:center}.clocktower .building-art{background-image:url('/assets/snow-square-art.webp');background-size:cover;background-position:center}.rink .building-art{background-image:url('/assets/fireplace-art.webp');background-size:cover;background-position:center}
+.village-scene{background:radial-gradient(ellipse at 50% 78%,#40546a 0%,#25384f 35%,#15243a 70%,#0b1526 100%)}.central-art{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;opacity:0;z-index:3;pointer-events:none;transition:opacity .7s}.central-tree.has-cactus-art:not(.tree-awake) .cactus-art-img,.central-tree.has-tree-art.tree-awake .tree-art-img{opacity:1}.central-tree.has-cactus-art:not(.tree-awake) .plant-body,.central-tree.has-cactus-art:not(.tree-awake) .plant-top,.central-tree.has-cactus-art:not(.tree-awake) .plant-base,.central-tree.has-tree-art.tree-awake .plant-body,.central-tree.has-tree-art.tree-awake .plant-top,.central-tree.has-tree-art.tree-awake .plant-base{opacity:0}.room-scene{background-image:linear-gradient(#263c5277,#634c4277),url('/assets/home-interior.webp');background-size:cover;background-position:center}.portal-glow.active{background-image:radial-gradient(ellipse,#c7d9f6aa,#7a9ec8aa 25%,#192d48cc 70%),url('/assets/fireplace-portal.webp');background-size:cover;background-position:center}.falling-letter{background:#f5e9cf url('/assets/stocking-letter.webp') center/contain no-repeat}.bakery .building-art{background-image:url('/assets/bakery.webp');background-size:cover;background-position:center}.toyshop .building-art{background-image:url('/assets/toy-workshop.webp');background-size:cover;background-position:center}.library .building-art{background-image:url('/assets/word-library.webp');background-size:cover;background-position:center}.clocktower .building-art{background-image:url('/assets/clock-tower.webp');background-size:cover;background-position:center}.rink .building-art{background-image:url('/assets/ice-pavilion.webp');background-size:cover;background-position:center}
 
 
 /* Version 6.1 — supplied illustrated village assets */
@@ -98,67 +98,34 @@
 .car-three{top:72%;animation:driveRight 39s linear infinite;animation-delay:-24s;transform:scale(.72)}
 @media(max-width:650px){.car-three{top:70%}}
 
+/* 24-day update: illustrated interiors, magical portal and village circulation */
+.room-scene{background-image:linear-gradient(180deg,#101b2a22,#101b2a44),url('/assets/student-room-background.webp');background-size:cover;background-position:center 54%;border:2px solid #d7c49a55;border-radius:18px;overflow:hidden}
+.room-scene:before{content:'';position:absolute;inset:auto 0 0;height:20%;background:linear-gradient(transparent,#111b29aa);pointer-events:none}
+.fireplace{filter:drop-shadow(0 12px 20px #0008)}
+.fireplace-opening{cursor:pointer}
+.novel-controls{display:flex;gap:9px;justify-content:flex-end;flex-wrap:wrap;margin:12px 0}
+.novel-controls button{font-size:10px;letter-spacing:.08em}
+.novel-scene-text{padding:16px 18px;margin:12px 0;border:1px solid #d6c08b66;border-radius:12px;background:linear-gradient(135deg,#1b3047,#263b50);color:#f8e8c9;line-height:1.65}
+.story-skipped{display:none!important}
+.modal-card.realm-modal{width:min(1100px,96vw);max-width:none;max-height:94vh;overflow:auto;background:#101c2e}
+.magical-realm{position:relative;min-height:min(790px,88vh);padding:28px 30px 24px;overflow:hidden;border-radius:18px;background:radial-gradient(ellipse at 50% 75%,#49677b 0,#1d354c 44%,#0b1628 100%);color:#fff;display:flex;flex-direction:column;justify-content:space-between}
+.realm-sky{position:absolute;inset:0;background:radial-gradient(circle at 20% 20%,#fff9 0 1px,transparent 2px),radial-gradient(circle at 75% 15%,#fff9 0 1px,transparent 2px),radial-gradient(circle at 55% 34%,#fff8 0 1px,transparent 2px);background-size:130px 110px,170px 140px,210px 160px;pointer-events:none}
+.realm-title,.realm-bottom{position:relative;z-index:2;text-align:center;max-width:760px;margin:0 auto}
+.realm-title h2{font:600 clamp(34px,5vw,62px) Fraunces,serif;color:#f4dca9;margin:8px 0}
+.realm-title p,.realm-bottom p{color:#e2e9ee;line-height:1.65}
+.realm-plants{position:relative;z-index:1;flex:1;min-height:310px;display:flex;align-items:center;justify-content:center;gap:4%;padding:10px}
+.realm-plants img{height:clamp(250px,46vh,470px);width:42%;object-fit:contain;filter:drop-shadow(0 15px 22px #0008)}
+.realm-cactus{animation:realmFloat 5s ease-in-out infinite}.realm-tree{opacity:.32;filter:drop-shadow(0 15px 22px #0008) grayscale(.5)}
+.realm-bottom{padding:12px 18px;background:#0b1728a8;border:1px solid #d9c28b55;border-radius:16px}
+.realm-bottom button{margin:7px}
+@keyframes realmFloat{50%{transform:translateY(-8px)}}
+/* Soft winding lanes beneath houses: houses remain clickable above the roads. */
+.village-scene:after{content:'';position:absolute;z-index:1;pointer-events:none;inset:48% -8% 2%;background:repeating-linear-gradient(164deg,transparent 0 72px,#c6d3dc1c 73px 76px,#172a4055 77px 108px,transparent 109px 172px);opacity:.72;mask-image:linear-gradient(transparent,#000 16%,#000 85%,transparent)}
+.village-orbit{z-index:3}.village-house-pins{z-index:5}.street{z-index:2}
+.village-house-pins .house-pin.image-house{filter:drop-shadow(0 8px 7px #08132188)}
+.tree-stage{background:radial-gradient(ellipse at 50% 80%,#365d50,#172d3c 65%,#0e1a2a)}
+.big-tree{background-image:url('/assets/central-christmas-tree.webp');background-size:contain;background-position:center bottom;background-repeat:no-repeat}
+.cactus-placeholder{background-image:url('/assets/central-cactus.webp');background-size:contain;background-position:center bottom;background-repeat:no-repeat}
+.big-tree .tree-layer,.big-tree .tree-trunk,.cactus-placeholder .cactus-arm,.cactus-placeholder .cactus-spines{opacity:0}
 
-/* THE CHRISTMAS RESCUE — full-screen 2D rooms and visual novel */
-.modal-card.home-modal,.modal-card.teacher-home-modal{width:min(96vw,1600px);max-width:1600px;max-height:96vh;overflow:auto}
-.home-fullscreen,.teacher-home-fullscreen{padding:clamp(12px,2vw,30px)}
-.home-top h2{font-size:clamp(22px,2.2vw,34px)}
-.room-scene.illustrated-student-room{height:min(74vh,850px);min-height:420px;margin:14px 0;border:0;border-radius:16px;background:#17283b url('/assets/student-room-background.jpeg') center center/cover no-repeat;box-shadow:0 18px 55px #0008}
-.room-scene.illustrated-student-room>.room-fireplace-hotspot{position:absolute;z-index:3;left:39%;top:38%;width:22%;height:37%;border:0;background:transparent;border-radius:20px;cursor:pointer}
-.room-fireplace-hotspot:focus-visible{outline:3px solid #f2d58f;outline-offset:4px}
-.room-stocking-photo{position:absolute;z-index:4;left:54%;top:37%;width:5.5%;height:16%;object-fit:contain;filter:drop-shadow(0 6px 8px #0008);pointer-events:none}
-.room-cat-sprite{position:absolute;z-index:5;left:8%;bottom:4%;width:12%;height:25%;border:0;background:transparent;padding:0;cursor:pointer}
-.room-cat-sprite img{width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 8px 8px #0009)}
-.room-scene.illustrated-student-room .portal-glow{position:absolute;z-index:2;left:39%;top:39%;width:22%;height:34%;border-radius:50%;opacity:0;pointer-events:none;transition:opacity .35s;background:radial-gradient(ellipse,#d9f2ff99,#91c4e655 42%,transparent 72%)}
-.room-scene.illustrated-student-room .portal-glow.active{opacity:1}
-.room-footer{display:flex;align-items:center;justify-content:flex-end;flex-wrap:wrap;gap:10px}
-.room-footer p{margin-right:auto}
-.modal-card.teacher-home-modal{width:min(96vw,1600px)}
-.teacher-room-illustrated{position:relative;width:100%;height:min(76vh,860px);min-height:420px;border-radius:16px;overflow:hidden;background:#17283b url('/assets/teacher-room-background.jpeg') center/cover no-repeat;box-shadow:0 18px 55px #0008}
-.teacher-cat-sprite,.teacher-dog-sprite{position:absolute;bottom:3%;height:25%;width:15%;object-fit:contain;filter:drop-shadow(0 8px 8px #0008)}
-.teacher-cat-sprite{left:9%}.teacher-dog-sprite{right:8%}
-.big-tree{width:min(78vw,760px);height:90%;bottom:3%}
-.tree-photo{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;object-position:center bottom}
-.tree-layer,.tree-trunk,.tree-star{display:none!important}
-.cactus-placeholder{width:min(65vw,600px);height:94%;bottom:2%}
-.cactus-photo{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;object-position:center bottom}
-.central-tree .central-art{object-fit:contain}
-.modal-card.novel-modal-card{width:min(96vw,1500px);max-width:1500px;max-height:96vh;overflow:auto;background:#111d30;border:1px solid #f0d69b55}
-.visual-novel{padding:clamp(14px,2vw,30px)}
-.novel-top{display:flex;align-items:flex-start;justify-content:space-between;gap:16px;margin-bottom:16px}
-.novel-top h2{font-family:Fraunces,serif;font-size:clamp(25px,3vw,42px);margin:4px 0;color:#f4dfb1}
-.novel-top-actions{display:flex;gap:8px;flex-wrap:wrap}
-.novel-skip{border-color:#d9b66b88;color:#ffe3a5}
-.novel-scene{position:relative;min-height:min(61vh,650px);display:grid;grid-template-columns:minmax(230px,36%) 1fr;align-items:end;gap:clamp(12px,3vw,36px);padding:clamp(16px,3vw,38px);border-radius:18px;overflow:hidden;background:radial-gradient(ellipse at 20% 20%,#35506d 0,#1c304b 45%,#101b2e 100%);border:1px solid #ffffff20}
-.novel-scene-caption{position:absolute;left:24px;right:24px;top:18px;color:#e8d5aa;font-size:clamp(12px,1.1vw,16px);line-height:1.6}
-.novel-character{align-self:end;display:flex;flex-direction:column;align-items:center;gap:8px;min-width:0}
-.novel-character img{width:100%;height:min(48vh,470px);object-fit:contain;object-position:center bottom;filter:drop-shadow(0 12px 14px #0008)}
-.novel-character span{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:#f3d9a2;font-weight:800}
-.novel-character[data-emotion="worried"] img,.novel-character[data-emotion="concerned"] img,.novel-character[data-emotion="upset"] img{filter:drop-shadow(0 12px 14px #0008) saturate(.85)}
-.novel-dialogue{align-self:end;padding:clamp(18px,2.5vw,32px);margin-bottom:4%;border:1px solid #f0d59a66;border-radius:16px;background:linear-gradient(145deg,#1d304bfa,#0e1b2dfa);box-shadow:0 18px 40px #0006}
-.dialogue-speaker{display:block;margin-bottom:10px;color:#f2d18e;font-weight:800;font-size:12px;letter-spacing:.14em;text-transform:uppercase}
-.novel-dialogue p{font-family:Fraunces,serif;font-size:clamp(17px,2vw,27px);line-height:1.55;color:#fff6e8;margin:0}
-.novel-footer{display:flex;align-items:center;justify-content:space-between;gap:14px;padding-top:16px}
-.novel-progress{font-size:11px;color:#aebdca;letter-spacing:.12em;text-transform:uppercase}
-.novel-choice{margin-top:16px;padding:18px;border:1px solid #e9c98755;border-radius:14px;background:#1a2b43}
-.novel-choice h3{font-family:Fraunces,serif;color:#f4dfb1;font-size:22px;margin:6px 0 12px}
-.novel-choice-list{display:flex;gap:10px;flex-wrap:wrap}
-.novel-choice-option{flex:1 1 220px;padding:12px 14px;text-align:left;border-radius:10px;border:1px solid #ffffff30;background:#0f1d30;color:#f5eee2}
-.novel-choice-option.chosen{border-color:#f0ce83;background:#51452f}
-.novel-choice-note{font-size:11px;color:#b8d7b7;margin:8px 0 0}
-.novel-summary{padding:34px}
-.novel-summary h2{font-family:Fraunces,serif;font-size:34px;color:#f4dfb1}
-.novel-summary p{font-size:16px;line-height:1.8;color:#e5e9ed}
-.novel-summary-card{width:min(92vw,700px)}
-@media(max-width:720px){
- .novel-top{display:block}.novel-top-actions{margin-top:10px}
- .novel-scene{grid-template-columns:1fr;min-height:68vh;padding:16px}
- .novel-character img{height:34vh}
- .novel-dialogue{margin-bottom:0}
- .room-scene.illustrated-student-room,.teacher-room-illustrated{min-height:380px;height:58vh}
- .room-stocking-photo{width:8%;height:14%}
-}
-
-/* Use the uploaded 2D art only; hide the old CSS-drawn plant shapes. */
-.central-tree .plant-top,.central-tree .plant-body,.central-tree .plant-base{display:none!important}
-.cactus-placeholder:before,.cactus-placeholder .cactus-arm,.cactus-placeholder .cactus-spines{display:none!important}
+.teacher-room{background-image:linear-gradient(#17243a22,#17243a44),url('/assets/teacher-room-background.webp');background-size:cover;background-position:center}

@@ -6,12 +6,3 @@ Version 6.1 supplied transparent artwork:
 - car-right.png and car-right-2.png — cars travelling right
 
 Earlier planned asset names may still be referenced by other existing pages; this release only replaces the first-location visuals above.
-
-
-ADDED IN THE 24-DAY VISUAL NOVEL UPDATE
-- central-cactus.png: supplied original 2D cactus image used in the village and tree scene.
-- central-christmas-tree.png: supplied original 2D Christmas tree image used after the tree is restored.
-- student-room-background.jpeg: supplied full 2D student-room background.
-- teacher-room-background.jpeg: supplied full 2D teacher-room background.
-- character-*.png/jpeg: supplied character portraits and emotion variants for the visual novel and room pets.
-- santa-letter-stocking.png: supplied stocking artwork used in the student room.
