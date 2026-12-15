@@ -98,75 +98,142 @@
 .car-three{top:72%;animation:driveRight 39s linear infinite;animation-delay:-24s;transform:scale(.72)}
 @media(max-width:650px){.car-three{top:70%}}
 
-/* 24-day update: illustrated interiors, magical portal and village circulation */
-.room-scene{background-image:linear-gradient(180deg,#101b2a22,#101b2a44),url('/assets/student-room-background.webp');background-size:cover;background-position:center 54%;border:2px solid #d7c49a55;border-radius:18px;overflow:hidden}
-.room-scene:before{content:'';position:absolute;inset:auto 0 0;height:20%;background:linear-gradient(transparent,#111b29aa);pointer-events:none}
-.fireplace{filter:drop-shadow(0 12px 20px #0008)}
+/* Version 6.2 — village layout, paths, lots and small daily steps */
+.village-orbit{overflow:visible}
+.village-roads{position:absolute;inset:0;width:100%;height:100%;z-index:0;pointer-events:none;filter:drop-shadow(0 5px 3px #050b1488)}
+.village-house-pins{z-index:3}
+.village-house-pins .house-pin.image-house{width:clamp(92px,9.3vw,132px);height:clamp(90px,10.5vw,132px)}
+.house-pin.image-house .house-lot{position:absolute;z-index:0;left:30%;top:27%;width:40%;height:36%;background:#7c8790;opacity:.22;border:1px solid #aeb6bb66;border-radius:3px;box-shadow:0 0 0 2px #101c3155}
+.house-pin.image-house.occupied .house-lot{background:#ffd75f;opacity:.88;border-color:#ffe69b;box-shadow:0 0 13px 8px #ffd65b77,0 0 26px 12px #ffc94b44}
+.house-pin.image-house .house-art{z-index:1}
+.house-pin.image-house .window-glow{z-index:2}
+.house-pin.image-house .house-smoke{left:69%}
+.house-pin.image-house .house-smoke.bluebird-smoke{left:22%;right:auto}
+.house-pin.image-house .pin-label{z-index:4}
+.house-pin.image-house .pin-label b{display:inline-flex;align-items:center;justify-content:center;min-width:15px;height:15px;margin-right:2px;border-radius:50%;background:#e8c77e;color:#26354a;font-size:8px}
+.village-trees img{width:clamp(72px,8vw,122px);height:clamp(120px,16vw,205px)}
+.village-trees img:nth-child(1){left:1%;top:34%}
+.village-trees img:nth-child(2){left:18%;top:2%;width:clamp(65px,7vw,100px)}
+.village-trees img:nth-child(3){right:2%;top:30%}
+.village-trees img:nth-child(4){left:42%;bottom:-2%;width:clamp(65px,7vw,100px)}
+.village-trees img:nth-child(5){right:17%;top:0;width:clamp(70px,7.5vw,110px)}
+.village-trees img:nth-child(6){left:2%;bottom:2%}
+.village-trees img:nth-child(7){left:34%;top:20%}
+.village-trees img:nth-child(8){right:3%;bottom:0}
+.village-trees img:nth-child(9){left:63%;bottom:-1%}
+.village-trees img:nth-child(10){right:34%;top:3%}
+.task-box blockquote{margin:12px 0;padding:16px 18px;border-left:3px solid var(--gold);background:#f4e5c51a;border-radius:0 12px 12px 0;color:#f7e7c8;line-height:1.7}
+.snow-catch-area{position:relative;display:grid;grid-template-columns:repeat(4,1fr);gap:12px;min-height:180px;padding:18px;border-radius:18px;background:linear-gradient(#172b43,#263e58);overflow:hidden}
+.catch-flake{font-size:27px;color:#e9f5ff;background:#ffffff12;border:1px solid #ffffff24;border-radius:50%;min-height:54px;cursor:pointer;animation:flakeBob 2.2s ease-in-out infinite alternate;animation-delay:calc(var(--i)*-.2s)}
+.catch-flake:disabled{opacity:.35;cursor:default}
+@keyframes flakeBob{from{transform:translateY(-4px) rotate(-8deg)}to{transform:translateY(7px) rotate(8deg)}}
+@media(max-width:700px){.village-roads{opacity:.75}.village-house-pins .house-pin.image-house{width:clamp(58px,15vw,88px);height:clamp(60px,16vw,94px)}.village-trees img{width:clamp(48px,12vw,76px);height:clamp(82px,20vw,125px)}.house-pin.image-house .pin-label{font-size:6px}}
+
+
+/* Version 6.3 — snow-covered village, clear horizon, numbered homes and music control */
+.village-scene{position:relative;overflow:hidden;background:linear-gradient(180deg,#071426 0%,#10243b 48%,#c9d8e4 48.2%,#e9f0f5 100%)}
+.village-scene:after{content:"";position:absolute;z-index:1;left:0;right:0;bottom:0;height:51%;pointer-events:none;background:radial-gradient(ellipse at 12% 28%,#fff 0 4%,transparent 19%),radial-gradient(ellipse at 78% 18%,#fff 0 5%,transparent 22%),linear-gradient(180deg,#dce8ef 0%,#f5f8fa 100%);opacity:.9}
+.sky-moon{z-index:0}.cloud{z-index:1}.scene-heading{z-index:4}.village-orbit{z-index:2;inset:20% 0 5% 0!important}.village-roads{opacity:1;filter:drop-shadow(0 2px 2px #52657955)}
+.village-roads path:first-child{stroke-width:22}.village-roads path:nth-child(2){stroke-width:14}
+.village-house-pins{z-index:4}.village-house-pins .house-pin.image-house{width:clamp(82px,8.6vw,122px);height:clamp(82px,9vw,120px)}
+.village-house-pins .house-pin.image-house .pin-label{font-size:clamp(7px,.65vw,9px);background:#14263bd9;border:1px solid #f5e4c277}
+.village-trees{z-index:3}.village-trees img{filter:drop-shadow(0 9px 5px #63788a66);-webkit-mask-image:linear-gradient(to bottom,black 0 78%,#000b 100%);mask-image:linear-gradient(to bottom,black 0 78%,#000b 100%)}
+.village-trees img:nth-child(1){left:1%;top:42%}.village-trees img:nth-child(2){left:19%;top:16%}.village-trees img:nth-child(3){right:1%;top:42%}.village-trees img:nth-child(4){left:43%;bottom:0}.village-trees img:nth-child(5){right:17%;top:13%}.village-trees img:nth-child(6){left:3%;bottom:0}.village-trees img:nth-child(7){left:34%;top:37%}.village-trees img:nth-child(8){right:3%;bottom:0}.village-trees img:nth-child(9){left:64%;bottom:0}.village-trees img:nth-child(10){right:35%;top:17%}
+.street{z-index:5;height:10%;background:linear-gradient(180deg,#b9c9d7,#849bad 55%,#667f94)}.scene-bottom{z-index:6}
+.music-volume{display:flex;align-items:center;gap:7px;color:#f7e7c8;font-size:11px;padding:6px 10px;border:1px solid #ffffff35;border-radius:20px;background:#10243bcc}.music-volume input{width:90px;accent-color:#e8bd68}
+.day-card{background:linear-gradient(145deg,#b52d38,#781b2a);border-color:#f2b0a6;color:#fff4e9}.day-card .day-symbol{background:#8e1e2c;color:#fff5e9}.day-card.done{background:linear-gradient(145deg,#d6a34e,#9b6929);border-color:#ffe2a1}.day-card.done .day-symbol{background:#f5d88d;color:#713d27}.day-card.locked{filter:saturate(.55);opacity:.72}
+@media(max-width:700px){.village-orbit{inset:24% 0 4% 0!important}.village-scene:after{height:49%}.music-volume input{width:65px}}
+
+.day-card.past:not(.done){background:linear-gradient(145deg,#96303a,#68202b);border-color:#d77a78}.day-card.past:not(.done) .day-symbol{background:#6e1d2a}
+
+
+/* Christmas workshop and stocking customizer */
+.workshop-page{padding-bottom:54px}
+.workshop-scene{position:relative;min-height:290px;margin:22px auto 34px;max-width:1100px;border:1px solid rgba(255,255,255,.12);border-radius:28px;overflow:hidden;background:radial-gradient(ellipse at 50% 100%,#68412f 0,#30283a 44%,#101b31 100%);display:flex;align-items:end;justify-content:center;padding:35px 20px 0}
+.workshop-moon{position:absolute;width:150px;right:8%;top:12px;opacity:.9}
+.workshop-stars{position:absolute;width:240px;left:5%;top:8px;opacity:.85}
+.workshop-fireplace{position:relative;width:min(540px,72%);z-index:1}
+.fireplace-mantel{height:54px;background:linear-gradient(#b77c50,#75462f);border:7px solid #d3a477;border-radius:8px 8px 0 0;box-shadow:0 8px 24px #090d18;display:flex;align-items:center;justify-content:center;color:#ffe8b6;letter-spacing:.16em;font-size:11px}
+.fireplace-opening{height:175px;background:radial-gradient(ellipse at 50% 90%,#ffb34e 0,#8b3c2b 26%,#211b25 70%);border:16px solid #a96d43;border-top:0;display:flex;align-items:flex-start;justify-content:center;overflow:visible}
+.fireplace-opening img{width:112px;height:155px;object-fit:contain;filter:drop-shadow(0 8px 7px #160e0a);transform:translateY(-8px)}
+.fire-glow{position:absolute;width:170px;height:100px;bottom:26px;background:#ffb13e;filter:blur(35px);opacity:.3}
+.workshop-cocoa{position:absolute;width:145px;right:13%;bottom:6px;z-index:2}
+.sock-studio{display:grid;grid-template-columns:minmax(300px,1fr) minmax(300px,.9fr);gap:22px;max-width:1100px;margin:auto}
+.sock-preview-card,.tool-card{background:rgba(255,255,255,.055);border:1px solid rgba(255,255,255,.12);border-radius:22px;padding:22px}
+.sock-preview-head{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.sock-preview-head h2{margin:5px 0 0;font-family:Fraunces,serif}
+.sock-preview-wrap{position:relative;min-height:360px;display:flex;align-items:center;justify-content:center;background:radial-gradient(ellipse,#293c50,#172438 70%);border-radius:18px;margin:18px 0;overflow:hidden}
+.sock-svg-host{width:min(310px,75%);height:345px;display:flex;align-items:center;justify-content:center}
+.sock-svg-host svg{height:100%;width:100%;overflow:visible;filter:drop-shadow(0 12px 9px #080d17)}
+.sock-sticker-layer{position:absolute;inset:0;pointer-events:none}
+.sock-sticker{position:absolute;font-size:25px;filter:drop-shadow(0 2px 2px #0008);transform:translate(-50%,-50%)}
+.sock-save-row{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.sock-save-row #sockSavedNote{font-size:12px;color:#c7d6cb}
+.sock-tools{display:flex;flex-direction:column;gap:14px}
+.tool-card h3{margin:5px 0 14px}
+.sock-parts,.sock-decorations,.preset-colors{display:flex;flex-wrap:wrap;gap:8px}
+.sock-parts button,.sock-decorations button,.saved-sock{border:1px solid #ffffff26;border-radius:999px;background:#ffffff0b;color:#f8eee0;padding:9px 13px;cursor:pointer}
+.sock-parts button.selected{background:#8d2935;border-color:#f2b4a9}
+.color-label{display:block;margin:18px 0 8px;font-size:13px;font-weight:700}
+#sockColor{width:100%;height:42px;border:0;background:transparent;cursor:pointer}
+.preset-colors{margin-top:10px}
+.preset-colors button{width:29px;height:29px;border-radius:50%;background:var(--swatch);border:2px solid #ffffffa8;cursor:pointer}
+.pattern-toggle{display:flex;gap:9px;align-items:center;margin-top:16px;font-size:13px}
+.pattern-toggle input{accent-color:#c43d49;width:17px;height:17px}
+.tool-hint{font-size:12px;color:#bdc8d4;line-height:1.6}
+.saved-designs #sockSavedList{display:flex;flex-wrap:wrap;gap:8px;font-size:13px;color:#bdc8d4}
+.saved-sock{border-radius:12px}
+.saved-sock span{font-size:19px}
+.workshop-gallery{max-width:1100px;margin:34px auto 0;padding:22px;border-radius:22px;background:#ffffff08;border:1px solid #ffffff18}
+.workshop-gallery h2{font-family:Fraunces,serif;margin:5px 0 14px}
+.ornament-shelf{display:flex;align-items:center;justify-content:space-around;gap:12px;flex-wrap:wrap}
+.ornament-shelf img{width:88px;height:105px;object-fit:contain;filter:drop-shadow(0 5px 5px #0005)}
+.workshop-footer{max-width:1100px;margin:22px auto}
+@media(max-width:760px){.sock-studio{grid-template-columns:1fr}.workshop-scene{min-height:230px}.workshop-cocoa{width:90px;right:2%}.workshop-moon{width:100px}.workshop-fireplace{width:80%}.sock-preview-wrap{min-height:320px}.sock-svg-host{height:300px}.sock-preview-head{align-items:flex-start;flex-direction:column}}
+
+/* v7: personal 24-window advent, winter market and accessible village */
+.scene-heading{display:none!important}
+.market-page{padding-bottom:4rem}
+.market-wallet{display:flex;align-items:center;gap:12px;max-width:520px;margin:0 auto 28px;padding:16px 22px;border:1px solid rgba(232,189,104,.38);border-radius:18px;background:rgba(15,31,48,.82);color:#f7e8c5}
+.market-wallet>span{font-size:28px;color:#8ddcf0}.market-wallet strong{font:700 1.1rem 'DM Sans',sans-serif}.market-wallet small{margin-left:auto;color:#b8c6d4}
+.market-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:18px;max-width:1100px;margin:0 auto 28px}
+.market-item{position:relative;display:flex;flex-direction:column;align-items:center;gap:10px;min-height:260px;padding:22px;border:1px solid rgba(232,189,104,.25);border-radius:20px;background:linear-gradient(155deg,rgba(33,59,79,.96),rgba(12,26,43,.98));box-shadow:0 14px 32px rgba(0,0,0,.18);text-align:center;color:#f7ebd3}
+.market-art{display:grid;place-items:center;width:94px;height:94px;border-radius:50%;background:radial-gradient(circle,#fff3cf,#c68d46 72%,#744c31);font-size:48px;box-shadow:0 0 28px rgba(247,207,126,.2)}
+.market-item h3{margin:0;font:600 1.2rem Fraunces,serif}.market-item p{margin:0;color:#c5d0d9;font-size:.9rem;min-height:38px}
+.market-item button{margin-top:auto;width:100%}.market-item.owned{border-color:#9fc8a5}.market-item.owned button{background:#446c58}
+.market-note{color:#c4d1dc;text-align:center;margin:18px}
+.race-game #raceAnswer{width:100%;padding:14px;border-radius:12px;border:1px solid #b9a47d;background:#fffaf0;color:#28394b;font-size:1rem}
+.race-game #racePrompt{min-height:60px;font:600 1.25rem Fraunces,serif;color:#f8e9ca}
+.race-game .progress-track{height:10px;margin:14px 0}
+@media(max-width:700px){.market-wallet{margin:0 12px 22px;flex-wrap:wrap}.market-wallet small{width:100%;margin-left:40px}.market-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;padding:0 10px}.market-item{padding:14px;min-height:230px}.market-art{width:72px;height:72px;font-size:38px}}
+
+.advent-options{display:grid;gap:10px;margin-top:18px}
+.advent-option{width:100%;text-align:left;padding:14px 16px;white-space:normal}
+.advent-option.selected{border-color:#e8bd68;background:rgba(232,189,104,.18);box-shadow:0 0 0 1px rgba(232,189,104,.3)}
+.advent-option:disabled{opacity:.82;cursor:default}
+.tree-ornament{touch-action:none;user-select:none}
+.admin-open-house{white-space:nowrap;font-size:.75rem;padding:8px 10px}
+
 .fireplace-opening{cursor:pointer}
-.novel-controls{display:flex;gap:9px;justify-content:flex-end;flex-wrap:wrap;margin:12px 0}
-.novel-controls button{font-size:10px;letter-spacing:.08em}
-.novel-scene-text{padding:16px 18px;margin:12px 0;border:1px solid #d6c08b66;border-radius:12px;background:linear-gradient(135deg,#1b3047,#263b50);color:#f8e8c9;line-height:1.65}
-.story-skipped{display:none!important}
-.modal-card.realm-modal{width:min(1100px,96vw);max-width:none;max-height:94vh;overflow:auto;background:#101c2e}
-.magical-realm{position:relative;min-height:min(790px,88vh);padding:28px 30px 24px;overflow:hidden;border-radius:18px;background:radial-gradient(ellipse at 50% 75%,#49677b 0,#1d354c 44%,#0b1628 100%);color:#fff;display:flex;flex-direction:column;justify-content:space-between}
-.realm-sky{position:absolute;inset:0;background:radial-gradient(circle at 20% 20%,#fff9 0 1px,transparent 2px),radial-gradient(circle at 75% 15%,#fff9 0 1px,transparent 2px),radial-gradient(circle at 55% 34%,#fff8 0 1px,transparent 2px);background-size:130px 110px,170px 140px,210px 160px;pointer-events:none}
-.realm-title,.realm-bottom{position:relative;z-index:2;text-align:center;max-width:760px;margin:0 auto}
-.realm-title h2{font:600 clamp(34px,5vw,62px) Fraunces,serif;color:#f4dca9;margin:8px 0}
-.realm-title p,.realm-bottom p{color:#e2e9ee;line-height:1.65}
-.realm-plants{position:relative;z-index:1;flex:1;min-height:310px;display:flex;align-items:center;justify-content:center;gap:4%;padding:10px}
-.realm-plants img{height:clamp(250px,46vh,470px);width:42%;object-fit:contain;filter:drop-shadow(0 15px 22px #0008)}
-.realm-cactus{animation:realmFloat 5s ease-in-out infinite}.realm-tree{opacity:.32;filter:drop-shadow(0 15px 22px #0008) grayscale(.5)}
-.realm-bottom{padding:12px 18px;background:#0b1728a8;border:1px solid #d9c28b55;border-radius:16px}
-.realm-bottom button{margin:7px}
-@keyframes realmFloat{50%{transform:translateY(-8px)}}
-/* Soft winding lanes beneath houses: houses remain clickable above the roads. */
-.village-scene:after{content:'';position:absolute;z-index:1;pointer-events:none;inset:48% -8% 2%;background:repeating-linear-gradient(164deg,transparent 0 72px,#c6d3dc1c 73px 76px,#172a4055 77px 108px,transparent 109px 172px);opacity:.72;mask-image:linear-gradient(transparent,#000 16%,#000 85%,transparent)}
-.village-orbit{z-index:3}.village-house-pins{z-index:5}.street{z-index:2}
-.village-house-pins .house-pin.image-house{filter:drop-shadow(0 8px 7px #08132188)}
-.tree-stage{background:radial-gradient(ellipse at 50% 80%,#365d50,#172d3c 65%,#0e1a2a)}
-.big-tree{background-image:url('/assets/central-christmas-tree.webp');background-size:contain;background-position:center bottom;background-repeat:no-repeat}
-.cactus-placeholder{background-image:url('/assets/central-cactus.webp');background-size:contain;background-position:center bottom;background-repeat:no-repeat}
-.big-tree .tree-layer,.big-tree .tree-trunk,.cactus-placeholder .cactus-arm,.cactus-placeholder .cactus-spines{opacity:0}
 
-.teacher-room{background-image:linear-gradient(#17243a22,#17243a44),url('/assets/teacher-room-background.webp');background-size:cover;background-position:center}
-
-/* Recovery patch: restore the scattered village layout and visible story access. */
-.village-orbit{inset:4% 1% 8% 27%;overflow:visible}
-.village-house-pins .house-pin.image-house{z-index:4}
-.village-roads{position:absolute;inset:0;z-index:1;pointer-events:none;overflow:hidden}
-.village-roads .road{position:absolute;display:block;background:#aeb9c4;opacity:.72;box-shadow:0 0 0 2px #526579,0 7px 14px #07111e66}
-.village-roads .road:after{content:"";position:absolute;inset:4px 0;border-top:1px dashed #f7e6c0aa}
-.village-roads .road-one{left:-5%;right:-4%;top:62%;height:22px;transform:rotate(-3deg);border-radius:50%}
-.village-roads .road-two{left:34%;top:12%;width:19px;height:100%;transform:rotate(13deg);border-radius:50%}
-.village-roads .road-three{left:7%;right:3%;top:37%;height:14px;transform:rotate(5deg);border-radius:50%}
-.village-house-pins{z-index:4}
-.teacher-home-pin{left:50%;bottom:2%;z-index:6}
-.music-controls{display:flex;align-items:center;gap:7px;flex-wrap:wrap}
-.music-volume-label{font-size:10px;color:#e9dfca}
-#musicVolume{width:76px;accent-color:#e6c47f}
-.music-upload{cursor:pointer}
-.room-footer{display:flex;align-items:center;justify-content:center;gap:9px;flex-wrap:wrap}
-.room-footer p{flex-basis:100%;text-align:center}
-.room-footer button{min-width:150px}
-.magical-realm{min-height:min(850px,90vh);padding:18px 22px;position:relative;isolation:isolate;background:linear-gradient(180deg,#101f39 0%,#304d68 48%,#d4e0e6 49%,#e9e5d8 100%);}
-.realm-horizon{position:absolute;left:0;right:0;top:47%;height:2px;background:#f4e9cf;box-shadow:0 0 28px #f4e9cf;z-index:0}
-.realm-settlement{position:absolute;inset:17% 1% 9%;z-index:1;overflow:hidden}
-.realm-house{position:absolute;width:clamp(48px,7.5vw,104px);height:clamp(50px,8vw,110px);object-fit:contain;transform:translate(-50%,-50%);filter:drop-shadow(0 6px 7px #07132366) drop-shadow(0 0 8px #d7e8ff66)}
-.realm-teacher-house{position:absolute;left:50%;bottom:-2%;width:clamp(75px,10vw,130px);height:100px;object-fit:contain;transform:translateX(-50%);z-index:3}
-.realm-tree-art,.realm-cactus-art{position:absolute;left:50%;top:50%;width:clamp(150px,24vw,310px);height:clamp(220px,38vh,390px);object-fit:contain;transform:translate(-50%,-50%);filter:drop-shadow(0 10px 14px #08132377)}
-.realm-tree-art{opacity:.34;mix-blend-mode:screen}
-.realm-cactus-art{opacity:1}
-.realm-road{position:absolute;z-index:1;pointer-events:none;background:#d6d1c2;box-shadow:0 0 0 2px #a7b2b7,0 6px 14px #10243a44}
-.realm-road-a{left:-4%;right:-4%;top:72%;height:20px;transform:rotate(-3deg);border-radius:50%}
-.realm-road-b{left:48%;top:40%;height:70%;width:18px;transform:rotate(8deg);border-radius:50%}
-.realm-road-c{left:8%;right:8%;top:42%;height:13px;transform:rotate(5deg);border-radius:50%}
-.realm-title{z-index:5;text-shadow:0 2px 9px #09172c;max-width:800px}
-.realm-title h2{margin-top:0}
-.realm-title p{max-width:720px;margin:auto}
-.realm-bottom{z-index:5;background:#10223bd9;border:1px solid #e8d5a766;border-radius:16px;padding:12px 16px;max-width:780px}
-.realm-bottom p{margin:4px 0 12px}
-@media(max-width:1000px){.village-orbit{inset:8% 0 12% 18%}.realm-settlement{inset:22% 0 12%}}
-@media(max-width:650px){.village-orbit{inset:25% 0 14% 0}.village-roads .road-one{top:67%}.village-roads .road-three{top:47%}.music-controls{gap:4px}.music-controls .tiny-btn{padding:7px 8px;font-size:9px}#musicVolume{width:55px}.realm-settlement{inset:28% 0 18%}.realm-house{width:clamp(38px,10vw,62px);height:clamp(42px,11vw,68px)}.realm-tree-art,.realm-cactus-art{width:clamp(120px,42vw,190px);height:clamp(180px,35vh,260px)}.realm-bottom{padding:9px}.room-footer button{min-width:130px}}
-
-.house-pin.image-house .house-number{position:absolute;z-index:5;left:50%;bottom:21%;transform:translateX(-50%);min-width:17px;padding:1px 4px;border-radius:5px;background:#16263bdb;border:1px solid #f1d89c;color:#ffe8b6;font-size:clamp(8px,.8vw,11px);font-weight:800;line-height:1.2;text-align:center;text-shadow:0 1px 2px #000;box-shadow:0 1px 4px #0008;pointer-events:none}
-@media(max-width:650px){.house-pin.image-house .house-number{bottom:20%;font-size:8px;min-width:15px;padding:1px 3px}}
+/* Final village restoration: three descending rows, clear snow horizon and a separate lower traffic road. */
+.village-scene{height:clamp(690px,86vh,900px);min-height:690px;background:linear-gradient(180deg,#071426 0%,#10243b 39%,#e8f0f5 39.2%,#f7fbfd 100%);}
+.village-scene:after{height:61%;background:linear-gradient(180deg,#dce8ef 0%,#f8fbfd 78%,#e6eef3 100%);opacity:1;z-index:1}
+.village-orbit{inset:12% 0 15% 0!important;z-index:3}
+.village-roads{position:absolute;inset:0;width:100%;height:100%;opacity:1;filter:drop-shadow(0 3px 2px #52657944)}
+.village-roads path:first-child{stroke-width:30}.village-roads path:nth-child(2){stroke-width:21}
+.village-house-pins{z-index:5;inset:0;}
+.village-house-pins .house-pin.image-house{width:clamp(88px,9.4vw,132px);height:clamp(90px,10vw,138px)}
+.village-trees{z-index:4;inset:0}
+.village-trees img{width:clamp(66px,7vw,106px);height:clamp(110px,13vw,178px);}
+.village-trees img:nth-child(1){left:19%;top:9%}.village-trees img:nth-child(2){left:39%;top:9%}.village-trees img:nth-child(3){left:59%;right:auto;top:9%}.village-trees img:nth-child(4){left:79%;right:auto;top:9%}.village-trees img:nth-child(5){left:19%;right:auto;top:38%}.village-trees img:nth-child(6){left:39%;bottom:auto;top:38%}.village-trees img:nth-child(7){left:59%;top:38%}.village-trees img:nth-child(8){left:79%;right:auto;top:38%}.village-trees img:nth-child(9){left:19%;right:auto;bottom:2%}.village-trees img:nth-child(10){left:79%;right:auto;bottom:2%}
+.street{z-index:7;height:10%;bottom:0;top:auto;border-top:5px solid #d4e1e9;box-shadow:0 -8px 0 #fff9;background:repeating-linear-gradient(90deg,transparent 0 48px,#e8d9a9 48px 78px,transparent 78px 126px),linear-gradient(180deg,#8da1b2,#40566c 55%,#25394d)}
+.car{z-index:8}.scene-bottom{z-index:9;bottom:10%;}
+.town-sign{display:none!important}.scene-heading,.scene-bottom span:last-child{display:none!important}
+.houses-section{padding-top:22px}
+.day-card{background:linear-gradient(145deg,#bd303b,#791d2b);border-color:#efb0a7;color:#fff4e9}
+.day-card .day-symbol{background:#8e1e2c;color:#fff5e9}
+.central-art{object-fit:contain;filter:drop-shadow(0 10px 9px #06101b66)}
+.cactus-art-img,.tree-art-img{width:100%;height:100%;}
+.room-footer #roomCalendar{min-width:210px}
+@media(max-width:700px){.village-scene{height:700px;min-height:700px}.village-orbit{inset:13% 0 15% 0!important}.village-house-pins .house-pin.image-house{width:clamp(58px,17vw,84px);height:clamp(65px,18vw,90px)}.village-trees img{width:45px;height:84px}.street{height:11%}}
