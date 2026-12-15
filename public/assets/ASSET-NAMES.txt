@@ -8,11 +8,10 @@ Version 6.1 supplied transparent artwork:
 Earlier planned asset names may still be referenced by other existing pages; this release only replaces the first-location visuals above.
 
 
-Version 6.2 supplied original artwork integration:
-- cactus-christmas-tree.png — exact supplied `Cactus Christmas tree.png`, used before Day 5.
-- main-christmas-tree.png — exact supplied `main Christmas tree.png`, used after Day 5.
-- student-room-composite.jpg — aligned composite of the supplied student room layers.
-- teacher-room-composite.jpg — aligned composite of the supplied teacher room layers.
-- teacher-cat.png and teacher-dog.png — supplied teacher room pets.
-- original/ — supplied original illustration files retained with their original filenames.
-- stocking-letter.png — supplied Santa letter stocking artwork used for the story letter.
+ADDED IN THE 24-DAY VISUAL NOVEL UPDATE
+- central-cactus.png: supplied original 2D cactus image used in the village and tree scene.
+- central-christmas-tree.png: supplied original 2D Christmas tree image used after the tree is restored.
+- student-room-background.jpeg: supplied full 2D student-room background.
+- teacher-room-background.jpeg: supplied full 2D teacher-room background.
+- character-*.png/jpeg: supplied character portraits and emotion variants for the visual novel and room pets.
+- santa-letter-stocking.png: supplied stocking artwork used in the student room.
