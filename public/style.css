@@ -450,3 +450,79 @@
 .novel-recap-panel{position:absolute;z-index:6;right:clamp(12px,3vw,40px);top:84px;width:min(420px,calc(100% - 24px));padding:18px;border-radius:14px;background:#14233bf5;border:1px solid #f1d59a66;box-shadow:0 14px 40px #000a}
 .novel-recap-panel p{font-size:13px;line-height:1.7;color:#dfe5ea}
 @media(max-width:700px){.novel-portrait{left:50%;transform:translate(-50%,14px);height:40vh;max-width:80vw}.novel-portrait.in{transform:translateX(-50%);animation:none}.novel-tools .glass-btn{padding:8px 10px;font-size:9px}.novel-box{min-height:170px}}
+
+/* ===== v14: lit windows + smoke only in occupied homes ===== */
+.vh-lightbox{position:absolute;left:21%;right:21%;top:40%;bottom:23%;border-radius:5px;background:#16223a;z-index:0;pointer-events:none}
+.vh.occupied .vh-lightbox{background:linear-gradient(180deg,#ffe08a,#ffc24d);box-shadow:0 0 22px 6px #ffc54f99;animation:vhFlicker 5s ease-in-out infinite}
+@keyframes vhFlicker{0%,100%{opacity:1}45%{opacity:.88}50%{opacity:1}72%{opacity:.93}}
+.vh-art{z-index:1}
+.vh.available .vh-smoke{display:none!important}
+.vh.available .vh-glow{display:none}
+.vh.occupied .vh-glow{display:none}
+.vh.occupied .vh-art{filter:drop-shadow(0 6px 4px #2a40563d)}
+.vh .pin-label{z-index:3}
+@media(prefers-reduced-motion:reduce){.vh.occupied .vh-lightbox{animation:none}}
+
+/* ===== v14: the student's room is the supplied photo; only invisible hotspots sit on it ===== */
+.home-modal .room-scene.photo-room{position:relative;aspect-ratio:16/9;height:auto!important;min-height:0!important;width:min(100%,calc((100svh - 215px)*16/9));margin:0 auto;border-radius:14px;overflow:hidden;
+  background:url('/assets/student-room.jpg') center/100% 100% no-repeat!important}
+.photo-room .room-window,.photo-room .bookcase,.photo-room .armchair,.photo-room .knitting-basket,.photo-room .mantel,.photo-room .room-rug{display:none!important}
+.photo-room .fireplace{position:absolute!important;inset:0!important;width:auto!important;height:auto!important;background:none!important;border:0!important;box-shadow:none!important;pointer-events:none}
+.photo-room .fireplace-opening{position:absolute!important;left:42%!important;top:53%!important;width:16%!important;height:19%!important;right:auto!important;bottom:auto!important;transform:none!important;background:none!important;border:0!important;pointer-events:auto;cursor:pointer;border-radius:10px}
+.photo-room .fireplace-opening:hover{box-shadow:inset 0 0 30px #b99aff55}
+.photo-room .stocking{position:absolute!important;left:56%!important;top:45%!important;width:6%!important;height:17%!important;right:auto!important;bottom:auto!important;transform:none!important;background:none!important;border:0!important;box-shadow:none!important;padding:0;pointer-events:auto;cursor:pointer;border-radius:12px}
+.photo-room .stocking span{display:none!important}
+.photo-room .stocking em{display:none;position:absolute;left:50%;top:-34%;transform:translateX(-50%);font-style:normal;font-size:clamp(18px,2.4vw,34px);filter:drop-shadow(0 0 8px #ffe9a8);animation:letterBob 1.4s ease-in-out infinite}
+.photo-room .stocking.has-letter em{display:block}
+.photo-room .stocking.has-letter{animation:stockGlow 1.6s ease-in-out infinite}
+@keyframes stockGlow{0%,100%{box-shadow:0 0 0 0 #ffe08a00}50%{box-shadow:0 0 26px 10px #ffe08aaa}}
+@keyframes letterBob{50%{transform:translate(-50%,-8px)}}
+.photo-room .portal-glow{position:absolute!important;left:43%!important;top:54%!important;width:14%!important;height:17%!important;right:auto!important;bottom:auto!important;transform:none!important;border-radius:50%;pointer-events:none;opacity:0;background:radial-gradient(ellipse,#e0d0ffcc 0,#8fdcffaa 35%,#9b6bff55 60%,transparent 75%);transition:opacity .8s;animation:portalSwirl 3s linear infinite}
+.photo-room .portal-glow.active{opacity:1}
+@keyframes portalSwirl{50%{transform:scale(1.12)}}
+.photo-room .room-cat{position:absolute!important;left:63%!important;top:74%!important;width:11%!important;height:auto!important;aspect-ratio:1;right:auto!important;bottom:auto!important;transform:none!important;background:none;border:0;padding:0;cursor:pointer}
+.photo-room .room-cat img{width:100%;height:100%;object-fit:contain}
+.room-footer .glass-btn#leaveHouse{margin-left:auto;border-color:#e0a1a1aa}
+.photo-room .fireplace{left:0!important;top:0!important;right:0!important;bottom:0!important;width:100%!important;height:100%!important;transform:none!important;margin:0!important;max-width:none!important;max-height:none!important}
+
+/* ===== v14: enchanted world — houses in a ring around the giant tree ===== */
+.enchanted-settlement{position:relative!important;height:clamp(640px,calc(100svh - 150px),920px)!important;min-height:640px!important;overflow:hidden!important;
+  background:linear-gradient(180deg,#050f20 0,#10244a 22%,#27406b 24%,#c6d8e8 25%,#f1f6fa 26.4%,#e1ebf2 60%,#d3e0ea 100%)!important;border-radius:26px!important}
+.enchanted-settlement .realm-moon{top:4%!important}
+.realm-roads{position:absolute!important;inset:0!important;width:100%!important;height:100%!important;z-index:1!important}
+.realm-homes{position:absolute!important;inset:0!important;display:block!important;grid-template-columns:none!important;padding:0!important;z-index:5!important;pointer-events:none}
+.realm-homes .realm-home{position:absolute!important;pointer-events:auto;width:clamp(44px,7.4vw,112px)!important;height:auto!important;transform:translate(-50%,-72%);display:flex!important;flex-direction:column;align-items:center}
+.realm-homes .realm-home:hover,.realm-homes .realm-home:focus-visible{transform:translate(-50%,-76%) scale(1.08)!important}
+.realm-homes .realm-home.teleporting{transform:translate(-50%,-72%)}
+.realm-homes .realm-home img{width:100%!important;aspect-ratio:4/3;object-fit:contain;flex:none!important}
+.realm-home .portal-ring{bottom:26%}
+.realm-home .portal-tag{margin-top:-4px;max-width:150%}
+.realm-cactus,.realm-tree{position:absolute!important;left:50%!important;top:60%!important;transform:translate(-50%,-50%)!important;height:60%!important;width:auto!important;max-width:42%!important;object-fit:contain;z-index:3!important;filter:drop-shadow(0 18px 18px #00000040)}
+.realm-tree{display:none}
+#mapPage.realm-awake .realm-cactus{display:none!important}
+#mapPage.realm-awake .realm-tree{display:block!important}
+.realm-caption{z-index:6!important;bottom:8px!important}
+@media(max-width:700px){.enchanted-settlement{height:min(820px,calc(100svh - 110px))!important;min-height:660px!important}
+ .realm-homes .realm-home{width:12.4vw!important}.realm-home .portal-tag .txt{display:none}.realm-home .portal-tag{padding:1px 4px;font-size:6px}
+ .realm-cactus,.realm-tree{height:50%!important;max-width:56%!important;top:58%!important}}
+
+/* ===== v14: full-frame novel with big characters ===== */
+.novel-portrait{display:none!important}
+.novel-stage{position:relative;z-index:2;flex:1;min-height:0}
+.novel-char{position:absolute;bottom:-3vh;height:min(92vh,1000px);max-width:48vw;object-fit:contain;filter:brightness(.5) saturate(.8) drop-shadow(0 14px 26px #000b);opacity:.92;transition:filter .35s,transform .35s;user-select:none;pointer-events:none}
+.novel-char.left{left:1%}.novel-char.right{right:1%}.novel-char.solo{left:50%;transform:translateX(-50%)}
+.novel-char.active{filter:brightness(1) drop-shadow(0 14px 26px #000b);opacity:1;z-index:2}
+.novel-char.left.active{transform:translateY(-6px) scale(1.03)}.novel-char.right.active{transform:translateY(-6px) scale(1.03)}
+.novel-char.enter{animation:charEnter .5s ease-out}
+@keyframes charEnter{from{opacity:0;transform:translateY(30px)}}
+.novel-char.solo.active{animation:none}
+.novel-box{width:min(940px,calc(100% - 28px));margin:0 auto clamp(10px,2.4vh,26px)!important;min-height:clamp(120px,19vh,190px)!important;background:linear-gradient(180deg,#14233bd9,#0b1527ee)!important;backdrop-filter:blur(6px);z-index:5!important}
+.novel-choice.right{border-color:#8fe3a7;background:#1f5c3acc}.novel-choice.wrong{border-color:#e08a8a;opacity:.55}
+@media(max-width:700px){.novel-char{height:62vh;max-width:70vw}.novel-char.left{left:-8%}.novel-char.right{right:-8%}.novel-box{min-height:150px!important}}
+
+/* ===== v14: daily task kinds ===== */
+.task-kind{display:inline-block;margin-bottom:8px;padding:3px 10px;border-radius:12px;background:#ffffff14;font-size:11px;letter-spacing:.14em;font-weight:800;color:#ffd98a}
+.listen-card{margin:6px 0 14px;padding:14px;border:1px dashed #f1d59a88;border-radius:14px;background:#ffffff0d;display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.listen-card p{flex:1 1 100%;margin:0}.listen-note{font-size:12px;color:#c9d2da}
+#writeAnswer{width:100%;min-height:120px;padding:12px;border-radius:12px;border:1px solid #f1d59a66;background:#0e1a2cdd;color:#f6f0e4;font:500 15px/1.6 'DM Sans',sans-serif;resize:vertical}
+.write-meta{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:10px}
