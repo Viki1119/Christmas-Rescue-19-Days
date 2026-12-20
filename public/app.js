@@ -2,10 +2,12 @@ const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 const LEVELS=['A1','A2','B1','B2','C1','C2'];
 const HOUSE_NAMES=['The Lantern House','The Gingerbread Home','The Pinecone Cottage','The Snowflake House','The Holly Cottage','The Red Sled House','The Bell Tower Home','The Bluebird Cottage','The Candlelight House','The Toymaker’s Home','The Starry Cottage','The Reindeer Lodge','The Cocoa House','The Wishing Well Home','The Northlight Cottage'];
 const POSITIONS=[
-[10,20],[30,20],[50,20],[70,20],[90,20],
-[10,50],[30,50],[50,50],[70,50],[90,50],
-[10,80],[30,80],[50,80],[70,80],[90,80]
+[11,51],[30.5,51],[50,51],[69.5,51],[89,51],
+[11,66],[30.5,66],[50,66],[69.5,66],[89,66],
+[11,81],[30.5,81],[50,81],[69.5,81],[89,81]
 ];
+/* chimney position inside each house illustration (fraction of width / height) */
+const CHIMNEYS=[[.62,.11],[.17,.09],[.75,.09],[.34,.11],[.39,.09],[.24,.10],[.76,.08],[.24,.06],[.64,.06],[.29,.07],[.71,.10],[.28,.06],[.64,.07],[.62,.08],[.28,.05]];
 const COLORS=[['#d35f51','#753b3c'],['#d7a36e','#8c5340'],['#a9b68a','#526b50'],['#a9c8d2','#526f84'],['#c68d79','#8e4845'],['#d6a15e','#9a473e'],['#b8b7a4','#65746c'],['#9bbbc9','#4d718a'],['#dfbd80','#93603d'],['#c49e80','#81534c'],['#b3a5c9','#655678'],['#a6b98d','#5b7753'],['#c98c79','#844a46'],['#b4c5c0','#5d7778'],['#c7a9a0','#76565d']];
 const modal=$('#modal'),modalContent=$('#modalContent');
 let racePollTimer=null,activeHouse=null,houseData=null,currentLevel=sessionStorage.getItem('rescue_level')||'A1',houseCode=sessionStorage.getItem('rescue_house_code')||'',furniture=[],completed=[],inventory=[],answers={},homework={},treeItems=[],personalTreeItems=[],sharedTreeItems=[],sharedMessages=[],treeMode='shared',messages=[],guestName=sessionStorage.getItem('rescue_guest_name')||'',adminKey=sessionStorage.getItem('rescueAdminKey')||'',villageState=[],catTimer=null;
@@ -75,6 +77,116 @@ $('#marketBack').onclick=()=>showPage('village');
 function showPage(p){if((p==='calendar'||p==='market')&&!activeHouse){showModal('<div class="modal-body"><h2>Your personal world awaits</h2><p>Enter your own house first. The advent calendar and winter market are personal spaces.</p></div>');return}$$('[data-page-panel]').forEach(x=>x.classList.toggle('active',x.dataset.pagePanel===p));$$('.nav').forEach(x=>x.classList.toggle('active',x.dataset.page===p));window.scrollTo({top:0,behavior:'smooth'});if(p==='calendar')renderCalendar();if(p==='tree')renderTree();if(p==='market')renderMarket()}
 $$('.nav').forEach(b=>b.onclick=()=>showPage(b.dataset.page));
 $$('[data-map-go]').forEach(b=>b.onclick=()=>showPage(b.dataset.mapGo));
+/* Enchanted settlement: every magical house is a teleport to a shop or a mini-game (not a personal room). */
+const PORTALS=[
+{game:'words',tag:'Mini-game · Word explorer'},{game:'bake',tag:'Mini-game · Gingerbread recipe'},{page:'market',tag:'Shop · Winter market'},
+{game:'snow',tag:'Mini-game · Catch snowflakes'},{game:'ornament',tag:'Mini-game · Ornament studio'},{game:'race',tag:'Mini-game · Snowy race'},
+{game:'memory',tag:'Mini-game · Winter memory'},{game:'spell',tag:'Mini-game · Winter spelling'},{page:'market',tag:'Shop · Winter market'},
+{page:'workshop',tag:'Shop · Toy workshop'},{page:'market',tag:'Shop · Winter market'},{page:'market',tag:'Shop · Winter market'},
+{page:'market',tag:'Shop · Winter market'},{page:'market',tag:'Shop · Winter market'},{page:'market',tag:'Shop · Winter market'}];
+function teleportTo(p,btn){
+  if(document.querySelector('.portal-flash'))return;
+  const f=document.createElement('div');f.className='portal-flash';f.innerHTML='<span></span>';document.body.appendChild(f);
+  if(btn)btn.classList.add('teleporting');
+  setTimeout(()=>{f.remove();if(btn)btn.classList.remove('teleporting');if(p.game)openGame(p.game);else showPage(p.page)},750);
+}
+function renderEnchantedHomes(){
+  const box=document.querySelector('.realm-homes');if(!box)return;box.innerHTML='';
+  PORTALS.forEach((p,i)=>{
+    const n=String(i+1).padStart(2,'0'),b=document.createElement('button');b.type='button';b.className='realm-home';
+    b.setAttribute('aria-label',`${HOUSE_NAMES[i]}: teleport to ${p.tag}`);
+    b.innerHTML=`<span class="portal-ring" aria-hidden="true"></span><img src="/assets/hom${i+1}.png" alt="" draggable="false"><span class="portal-tag"><b>${n}</b> ${$esc(p.tag)}</span>`;
+    b.onclick=()=>teleportTo(p,b);box.appendChild(b);
+  });
+}
+renderEnchantedHomes();
+
+/* ===== Visual novel player: 24 chapters x 6 English levels (data: window.RESCUE_NOVEL) ===== */
+let novelState=null;
+function novelChapters(){return (window.RESCUE_NOVEL&&window.RESCUE_NOVEL.chapters)||[]}
+function novelBackground(ch){const t=(ch.title||'').toLowerCase();if(Number(ch.day)===1)return '/assets/user-fireplace-stocking.jpg';if(/workshop|toymaker/.test(t))return '/assets/toy-workshop.webp';return '/assets/user-winter-village.jpg'}
+function novelText(line){const i=Math.max(0,LEVELS.indexOf(currentLevel));return (line.texts&&(line.texts[i]||line.texts[0]))||''}
+function closeNovel(){if(novelState&&novelState.timer)clearInterval(novelState.timer);document.getElementById('novelOverlay')?.remove();document.removeEventListener('keydown',novelKey);novelState=null}
+function novelKey(e){if(!novelState)return;if(e.key==='Escape'){closeNovel()}else if(e.key===' '||e.key==='Enter'||e.key==='ArrowRight'){if(document.activeElement&&document.activeElement.tagName==='BUTTON'&&e.key!=='ArrowRight')return;e.preventDefault();novelNext()}}
+function markNovelSeen(n){try{const prev=Number(answers.novel)||0;if(n>prev){answers.novel=n;saveProgress()}}catch(e){}}
+function openNovel(n=1,opts={}){
+  const ch=novelChapters().find(c=>Number(c.day)===Number(n));
+  if(!ch)return;
+  closeNovel();closeModal();
+  novelState={n:Number(n),ch,idx:0,opts,timer:null,full:'',typing:false,choiceDone:false};
+  const o=document.createElement('div');o.id='novelOverlay';o.className='novel-overlay';o.setAttribute('role','dialog');o.setAttribute('aria-label','Story chapter '+n);
+  o.innerHTML=`<div class="novel-bg"></div><div class="novel-shade"></div>
+  <header class="novel-top"><div><span class="eyebrow">CHAPTER ${n} OF 24 · ${$esc(currentLevel)}</span><h2>${$esc(ch.title)}</h2></div>
+  <div class="novel-tools"><button class="glass-btn" id="novelRecap">Short recap</button><button class="glass-btn" id="novelSkip">Skip chapter</button><button class="glass-btn" id="novelClose" aria-label="Close story">✕</button></div></header>
+  <aside class="novel-recap-panel" id="novelRecapPanel" hidden><span class="eyebrow">RECAP</span><p>${$esc(ch.summary||ch.scene||'')}</p><button class="glass-btn" id="novelRecapClose">Back to the story</button></aside>
+  <div class="novel-stage"><img class="novel-portrait" id="novelPortrait" alt="" draggable="false"></div>
+  <section class="novel-box" id="novelBox"><div class="novel-name" id="novelName"></div><p class="novel-text" id="novelText"></p><div class="novel-choices" id="novelChoices"></div><div class="novel-foot"><span id="novelProgress"></span><button class="gold-btn" id="novelNext">Next ▶</button></div></section>`;
+  document.body.appendChild(o);document.addEventListener('keydown',novelKey);
+  o.querySelector('.novel-bg').style.backgroundImage=`url('${novelBackground(ch)}')`;
+  $('#novelClose').onclick=closeNovel;
+  $('#novelSkip').onclick=()=>novelEnd();
+  $('#novelRecap').onclick=()=>{$('#novelRecapPanel').hidden=false};
+  $('#novelRecapClose').onclick=()=>{$('#novelRecapPanel').hidden=true};
+  $('#novelNext').onclick=novelNext;
+  $('#novelBox').onclick=e=>{if(e.target.closest('button'))return;novelNext()};
+  novelShowLine();
+}
+function novelType(text,done){
+  const s=novelState,el=$('#novelText');if(!s||!el)return;clearInterval(s.timer);s.full=text;s.typing=true;let i=0;el.textContent='';
+  if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches){el.textContent=text;s.typing=false;done&&done();return}
+  s.timer=setInterval(()=>{i+=2;el.textContent=text.slice(0,i);if(i>=text.length){clearInterval(s.timer);s.typing=false;done&&done()}},18);
+}
+function novelShowLine(){
+  const s=novelState;if(!s)return;const line=s.ch.lines[s.idx];if(!line)return novelAfterLines();
+  const img=$('#novelPortrait');img.classList.remove('in');img.src='/assets/'+encodeURI(line.portrait||'character-elf-neutral.png');img.alt=line.speaker||'';
+  requestAnimationFrame(()=>img.classList.add('in'));
+  $('#novelName').textContent=line.speaker||'';$('#novelChoices').innerHTML='';$('#novelNext').hidden=false;
+  $('#novelProgress').textContent=`${s.idx+1} / ${s.ch.lines.length}`;
+  novelType(novelText(line));
+}
+function novelNext(){
+  const s=novelState;if(!s)return;
+  if(s.typing){clearInterval(s.timer);s.typing=false;$('#novelText').textContent=s.full;return}
+  if(s.mode==='end')return;
+  if(s.mode==='choice')return;
+  if(s.mode==='reaction'){s.mode='';return novelFinishLines()}
+  s.idx++;
+  if(s.idx<s.ch.lines.length)novelShowLine();else novelAfterLines();
+}
+function novelAfterLines(){
+  const s=novelState;if(!s)return;
+  if(s.ch.choice&&!s.choiceDone){
+    s.mode='choice';const c=s.ch.choice;$('#novelName').textContent='Your choice';$('#novelNext').hidden=true;$('#novelProgress').textContent='';
+    $('#novelPortrait').classList.remove('in');
+    novelType(c.question,()=>{});
+    $('#novelChoices').innerHTML=(c.options||[]).map((o,i)=>`<button class="glass-btn novel-choice" data-i="${i}">${$esc(o)}</button>`).join('');
+    $$('#novelChoices .novel-choice').forEach(b=>b.onclick=()=>{
+      s.choiceDone=true;s.mode='reaction';$('#novelChoices').innerHTML='';$('#novelNext').hidden=false;
+      $('#novelName').textContent='Story';novelType((c.reactions&&(c.reactions[Number(b.dataset.i)]||c.reactions[0]))||'');
+    });
+    return;
+  }
+  novelFinishLines();
+}
+function novelFinishLines(){novelEnd()}
+function novelEnd(){
+  const s=novelState;if(!s)return;clearInterval(s.timer);s.typing=false;s.mode='end';markNovelSeen(s.n);
+  const n=s.n,box=$('#novelBox'),arrival=s.opts&&s.opts.arrival&&n===1;
+  $('#novelPortrait').classList.remove('in');
+  box.innerHTML=`<div class="novel-name">Chapter ${n} complete</div><p class="novel-text">${$esc(s.ch.summary||'')}</p><div class="novel-foot novel-end-actions">`+
+   (arrival?`<button class="gold-btn" id="novelGoTree">Go to the Great Tree ▶</button>`:(n<24?`<button class="gold-btn" id="novelNextCh">Next chapter ▶</button>`:`<button class="gold-btn" id="novelDone">Finish</button>`))+
+   `<button class="glass-btn" id="novelAll">All 24 chapters</button><button class="glass-btn" id="novelAgain">Read again</button></div>`;
+  box.onclick=null;
+  $('#novelGoTree')&&($('#novelGoTree').onclick=()=>{closeNovel();showPage('tree')});
+  $('#novelNextCh')&&($('#novelNextCh').onclick=()=>openNovel(n+1));
+  $('#novelDone')&&($('#novelDone').onclick=closeNovel);
+  $('#novelAll').onclick=()=>{closeNovel();openStoryIndex()};
+  $('#novelAgain').onclick=()=>openNovel(n,s.opts);
+}
+function teleportToNovel(){
+  const f=document.createElement('div');f.className='portal-flash';f.innerHTML='<span></span>';document.body.appendChild(f);
+  setTimeout(()=>{f.remove();showPage('map');openNovel(1,{arrival:true})},750);
+}
 // Christmas workshop: an interactive, locally saved stocking designer.
 let sockSvg=null,sockPart='body',sockColors={},sockStickers=[];
 const sockPartVars={body:'--sock-body',cuff:'--sock-cuff',loop:'--sock-loop',heel:'--sock-heel',toe:'--sock-toe',stitch:'--sock-stitch'};
@@ -113,11 +225,11 @@ function renderHouses(state=[]){
     const s=state.find(x=>Number(x.id)===i+1)||{};
     const makeButton=()=>{
       const b=document.createElement('button');
-      b.className=`house-pin image-house ${s.occupied?'occupied':'available'}`;
-      b.setAttribute('aria-label',HOUSE_NAMES[i]);
+      b.className=`house-pin vh ${s.occupied?'occupied':'available'}`;
+      b.setAttribute('aria-label',HOUSE_NAMES[i]+' — house '+(i+1));
       b.setAttribute('title',`${HOUSE_NAMES[i]} · ${s.occupied?'Occupied':'Available'}`);
-      const houseNumber=String(i+1).padStart(2,'0');
-      b.innerHTML=`<span class="house-lot" aria-hidden="true"></span><img class="house-art" src="/assets/hom${i+1}.png" alt=""><span class="window-glow" aria-hidden="true"></span><span class="house-smoke ${i===7?'bluebird-smoke':''}" aria-hidden="true"></span><span class="pin-label"><b>${houseNumber}</b> · ${HOUSE_NAMES[i].replace(/^The /,'')}</span>`;
+      const houseNumber=String(i+1).padStart(2,'0'),[cx,cy]=CHIMNEYS[i];
+      b.innerHTML=`<span class="vh-figure"><img class="vh-art" src="/assets/hom${i+1}.png" alt="" draggable="false"><span class="vh-glow" aria-hidden="true"></span><span class="vh-smoke" aria-hidden="true" style="left:${cx*100}%;top:${cy*100}%"><i></i><i></i><i></i></span><span class="vh-number" aria-hidden="true">${houseNumber}</span></span><span class="pin-label"><b>${houseNumber}</b> · ${HOUSE_NAMES[i].replace(/^The /,'')}</span>`;
       b.onclick=()=>houseDetails(i+1,s);
       return b;
     };
@@ -128,7 +240,7 @@ function renderHouses(state=[]){
 }
 async function refreshVillage(){try{const r=await api('/state');villageState=r.houses||[];sharedTreeItems=r.sharedTreeItems||[];sharedMessages=r.messages||[];renderHouses(villageState);renderTree()}catch(e){renderHouses(villageState||[]);$('#villageStatus').textContent='The village connection is unavailable. Houses remain visible; sign-in needs the server connection.'}}
 function houseDetails(id,s){showModal(`<div class="modal-body entry-card"><span class="eyebrow">${s.occupied?'WELCOME BACK':'A LITTLE HOME IN THE VILLAGE'}</span><h2>${$esc(HOUSE_NAMES[id-1])}</h2><p>${s.occupied?'Enter your private house code to return to your home.':'Your teacher has given you a private house code. Enter it to move into this home.'}</p><form id="houseEnterForm"><div class="form-row"><label>YOUR NAME</label><input id="playerName" maxlength="32" value="${$esc(guestName)}" placeholder="Your name" required></div><div class="form-row"><label>HOUSE ACCESS CODE</label><input id="houseCodeInput" autocomplete="off" placeholder="WINTER-XXXX-XXXX" required></div><div class="form-row"><label>YOUR ENGLISH LEVEL</label><select id="playerLevel">${LEVELS.map(x=>`<option ${x===currentLevel?'selected':''}>${x}</option>`).join('')}</select></div><div class="form-actions"><button class="gold-btn" type="submit">${s.occupied?'Enter my house':'Move into this house'}</button><button class="glass-btn" type="button" id="cancelHouse">Cancel</button></div><p id="enterError" class="error"></p></form><p class="guest-note">Keep your access code private. If you do not have one, ask your teacher.</p></div>`);$('#cancelHouse').onclick=closeModal;$('#houseEnterForm').onsubmit=async e=>{e.preventDefault();const btn=e.submitter;btn.disabled=true;$('#enterError').textContent='Opening your home…';try{const r=await fetch('/api/enter',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({house_id:id,code:$('#houseCodeInput').value.trim(),name:$('#playerName').value.trim(),level:$('#playerLevel').value})});const d=await r.json();if(!r.ok)throw new Error(d.error||'Could not enter this house.');houseCode=d.house.code;sessionStorage.setItem('rescue_house_code',houseCode);activeHouse=id;houseData=d.house;syncHouseLocalAssets(d.house);guestName=d.house.owner_name;currentLevel=d.house.level||'A1';sessionStorage.setItem('rescue_level',currentLevel);sessionStorage.setItem('rescue_guest_name',guestName);loadProgressData(d.progress);const room=await api(`/house/${id}`);furniture=safeParse(room.house.furniture_json||'[]',[]);closeModal();renderCalendar();refreshVillage();openInterior(true)}catch(err){$('#enterError').textContent=err.message;btn.disabled=false}}}
-$('#joinBtn').onclick=()=>{if(activeHouse&&houseCode){openInterior(false);return}showModal(`<div class="modal-body"><span class="eyebrow">YOUR OWN LITTLE CORNER</span><h2>Find your house</h2><p>Choose your cottage in the village and enter the private code from your teacher.</p><button class="gold-btn" id="chooseHome">Explore the houses</button></div>`);$('#chooseHome').onclick=()=>{closeModal();$('#houseGrid').scrollIntoView({behavior:'smooth',block:'center'})}};
+const _joinBtn=$('#joinBtn');if(_joinBtn)_joinBtn.onclick=()=>{if(activeHouse&&houseCode){openInterior(false);return}showModal(`<div class="modal-body"><span class="eyebrow">YOUR OWN LITTLE CORNER</span><h2>Find your house</h2><p>Choose your cottage in the village and enter the private code from your teacher.</p><button class="gold-btn" id="chooseHome">Explore the houses</button></div>`);$('#chooseHome').onclick=()=>{closeModal();($('#villageScene')||$('#houseGrid')).scrollIntoView({behavior:'smooth',block:'center'})}};
 function loadProgressData(p={}){completed=Array.isArray(p.completed)?p.completed:[];inventory=Array.isArray(p.inventory)?p.inventory:[];answers=p.answers&&typeof p.answers==='object'?p.answers:{};homework=p.homework&&typeof p.homework==='object'?p.homework:{};treeItems=Array.isArray(p.treeItems)?p.treeItems:[];personalTreeItems=Array.isArray(p.personalTreeItems)?p.personalTreeItems:[];messages=Array.isArray(p.messages)?p.messages:[]}
 async function saveProgress(){if(!activeHouse||!houseCode)return false;try{await api('/progress',{method:'PUT',body:JSON.stringify({completed,inventory,answers,homework,treeItems,personalTreeItems,messages})});const r=await api('/state');sharedTreeItems=r.sharedTreeItems||[];sharedMessages=r.messages||[];renderTree();return true}catch(e){console.warn('Progress sync failed',e);return false}}
 
@@ -140,10 +252,10 @@ function openStoryIndex(){
  for(let n=1;n<=24;n++){
   const chapter=ADVENTURE_DAYS[String(n)]?.[currentLevel]||ADVENTURE_DAYS[String(n)]?.A1;
   if(!chapter)continue;
-  cards.push(`<button class="story-index-item" data-story-chapter="${n}"><img src="${chapterPortrait(n)}" alt="" loading="lazy"><span>CHAPTER ${String(n).padStart(2,'0')}</span><b>${$esc(chapter.title||`Winter chapter ${n}`)}</b><small>${$esc(chapter.location||'The Enchanted World')}</small></button>`);
+  cards.push(`<button class="story-index-item" data-story-chapter="${n}"><img src="${chapterPortrait(n)}" alt="" loading="lazy"><span>CHAPTER ${String(n).padStart(2,'0')}${n<=(Number(answers.novel)||0)?' ✓':''}</span><b>${$esc(chapter.title||`Winter chapter ${n}`)}</b><small>${$esc(chapter.location||'The Enchanted World')}</small></button>`);
  }
  showModal(`<div class="modal-body story-index"><span class="eyebrow">YOUR PERSONAL STORY · 24 CHAPTERS</span><h2>The Christmas Rescue</h2><p>Return to any chapter. The Advent calendar remains a separate 19-door journey.</p><div class="story-index-grid">${cards.join('')}</div><button class="glass-btn" id="closeStoryIndex">Close</button></div>`,'story-modal-card');
- $$('[data-story-chapter]').forEach(b=>b.onclick=()=>openStoryChapter(Number(b.dataset.storyChapter)));
+ $$('[data-story-chapter]').forEach(b=>b.onclick=()=>openNovel(Number(b.dataset.storyChapter)));
  $('#closeStoryIndex').onclick=closeModal;
 }
 function openStoryChapter(n){
@@ -155,7 +267,7 @@ function openStoryChapter(n){
  $$('.chapter-answer').forEach(b=>b.onclick=()=>{const ok=Number(b.dataset.answer)===Number(chapter.correctIndex);$('#chapterFeedback').textContent=ok?(chapter.correctFeedback||'Well done!'):(chapter.tryAgainFeedback||'Try again.');if(ok)b.disabled=true});
  $('#chapterBack').onclick=openStoryIndex;
 }
-function openInterior(firstEntry=false){const h=houseData||{},name=h.owner_name||guestName||'Little resident';const showLetter=firstEntry&&!answers.introSeen;const storyChapterNo=Math.min(24,Math.max(1,new Date().getMonth()===11?new Date().getDate():1));const roomChapter=ADVENTURE_DAYS[String(storyChapterNo)]?.[currentLevel]||ADVENTURE_DAYS[String(storyChapterNo)]?.A1;showModal(`<div class="home-fullscreen"><div class="home-top"><div><span class="eyebrow">YOUR HOME · ${String(activeHouse).padStart(2,'0')} · ${$esc(h.level||currentLevel)}</span><h2>Welcome home, ${$esc(name)}.</h2></div><button class="glass-btn" id="exitRoom">Back to village</button></div><div class="room-scene" id="roomScene"><div class="room-window"></div><div class="bookcase left-shelf"><i></i><i></i><i></i></div><div class="bookcase right-shelf"><i></i><i></i><i></i></div><div class="armchair"></div><div class="knitting-basket"></div><button class="room-cat" id="roomCat" aria-label="Pet the cat"><img src="/assets/student-cat.png" alt="The house cat"><i></i><b></b></button><div class="fireplace"><div class="fireplace-opening" id="fireplaceOpening"></div><div class="mantel"></div><div class="stocking" id="stocking"><span></span></div><div class="portal-glow" id="portalGlow"></div></div><div class="room-rug"></div></div><div class="room-footer"><p id="roomMessage">The fireplace is quiet. A red stocking hangs above it.</p><button class="gold-btn" id="roomCalendar">Open my Advent calendar</button><button class="glass-btn" id="roomStory">Open the 24-day story</button><button class="glass-btn" id="roomTree">Visit the village square</button><button class="glass-btn" id="openMailbox">Open my mailbox</button><button class="glass-btn" id="writeNote">Write a village note</button></div><div class="room-story-overlay ${showLetter?'':'visible'}" id="roomStoryOverlay"><div class="room-story-card"><span class="eyebrow">THE 24-DAY STORY · CHAPTER ${storyChapterNo} · ${currentLevel}</span><div class="room-story-content"><img src="${chapterPortrait(storyChapterNo)}" alt="Story character"><div><h2>${$esc(roomChapter?.title||'The Christmas Rescue')}</h2><p>${$esc(roomChapter?.story||roomChapter?.subtitle||'A new chapter begins in the winter village.')}</p><div class="room-story-actions"><button class="gold-btn" id="roomStoryContinue">Continue</button><button class="glass-btn" id="roomStorySkip">Skip story</button><button class="glass-btn" id="roomStoryAll">All 24 chapters</button></div></div></div></div></div>${showLetter?`<div class="letter-overlay" id="letterOverlay"><div class="falling-letter"></div><div class="letter-card" id="letterCard"><span class="eyebrow">A LETTER FROM THE VILLAGE</span><h3>Dear ${$esc(name)},</h3><p>Christmas is in danger. Our tree has disappeared, and the village has lost its light. We need someone curious, kind and brave enough to help us find it.</p><p>Will you come with us?</p><strong>With hope,<br>The Winter Village</strong><button class="gold-btn" id="readLetter">Read the letter</button></div><div class="portal-card" id="portalCard"><span class="portal-ring"></span><h3>A voice comes through the light…</h3><p>“Come with us. The village is waiting.”</p><button class="gold-btn" id="enterPortal">Enter the magical world</button></div></div>`:''}</div>`,'home-modal');$('#exitRoom').onclick=()=>{closeModal();showPage('village')};$('#fireplaceOpening').onclick=()=>$('#roomCalendar').click();$('#roomCalendar').onclick=()=>{if(!activeHouse||!houseCode)return;$('#portalGlow')?.classList.add('active');closeModal();showPage('calendar')};$('#roomStory').onclick=()=>$('#roomStoryOverlay').classList.add('visible');$('#roomStoryContinue').onclick=()=>$('#roomStoryOverlay').classList.remove('visible');$('#roomStorySkip').onclick=()=>$('#roomStoryOverlay').classList.remove('visible');$('#roomStoryAll').onclick=openStoryIndex;$('#roomCat').onclick=()=>{$('#roomMessage').textContent='The cat purrs softly and curls up beside the warm fireplace.';$('#roomCat').classList.add('petted')};$('#roomTree').onclick=()=>{closeModal();showPage('village')};$('#openMailbox').onclick=openMailbox;$('#writeNote').onclick=writeVillageNote;if(showLetter){setTimeout(()=>$('#letterCard')?.classList.add('visible'),1800);$('#readLetter').onclick=()=>{$('#letterCard').classList.remove('visible');$('#portalGlow').classList.add('active');$('#portalCard').classList.add('visible');$('#roomMessage').textContent='A portal of light opens inside the fireplace.';answers.introSeen='yes';saveProgress()};$('#enterPortal').onclick=()=>{closeModal();showPage('village');showModal(`<div class="portal-arrival"><span class="eyebrow">WELCOME TO THE MAGICAL REALM</span><h2>The village needs your help.</h2><p>An elf steps through the glowing portal and offers to show you the square.</p><button class="gold-btn" id="arrivalGo">Let’s begin</button></div>`);$('#arrivalGo').onclick=closeModal}}}
+function openInterior(firstEntry=false){const h=houseData||{},name=h.owner_name||guestName||'Little resident';const showLetter=firstEntry&&!answers.introSeen;const storyChapterNo=Math.min(24,Math.max(1,new Date().getMonth()===11?new Date().getDate():1));const roomChapter=ADVENTURE_DAYS[String(storyChapterNo)]?.[currentLevel]||ADVENTURE_DAYS[String(storyChapterNo)]?.A1;showModal(`<div class="home-fullscreen"><div class="home-top"><div><span class="eyebrow">YOUR HOME · ${String(activeHouse).padStart(2,'0')} · ${$esc(h.level||currentLevel)}</span><h2>Welcome home, ${$esc(name)}.</h2></div><button class="glass-btn" id="exitRoom">Back to village</button></div><div class="room-scene" id="roomScene"><div class="room-window"></div><div class="bookcase left-shelf"><i></i><i></i><i></i></div><div class="bookcase right-shelf"><i></i><i></i><i></i></div><div class="armchair"></div><div class="knitting-basket"></div><button class="room-cat" id="roomCat" aria-label="Pet the cat"><img src="/assets/student-cat.png" alt="The house cat"><i></i><b></b></button><div class="fireplace"><div class="fireplace-opening" id="fireplaceOpening"></div><div class="mantel"></div><div class="stocking" id="stocking"><span></span></div><div class="portal-glow" id="portalGlow"></div></div><div class="room-rug"></div></div><div class="room-footer"><p id="roomMessage">The fireplace is quiet. A red stocking hangs above it.</p><button class="gold-btn" id="roomCalendar">Open my Advent calendar</button><button class="glass-btn" id="roomStory">Open the 24-day story</button><button class="glass-btn" id="roomTree">Visit the village square</button><button class="glass-btn" id="openMailbox">Open my mailbox</button><button class="glass-btn" id="writeNote">Write a village note</button></div><div class="room-story-overlay ${showLetter?'':'visible'}" id="roomStoryOverlay"><div class="room-story-card"><span class="eyebrow">THE 24-DAY STORY · CHAPTER ${storyChapterNo} · ${currentLevel}</span><div class="room-story-content"><img src="${chapterPortrait(storyChapterNo)}" alt="Story character"><div><h2>${$esc(roomChapter?.title||'The Christmas Rescue')}</h2><p>${$esc(roomChapter?.story||roomChapter?.subtitle||'A new chapter begins in the winter village.')}</p><div class="room-story-actions"><button class="gold-btn" id="roomStoryContinue">Continue</button><button class="glass-btn" id="roomStorySkip">Skip story</button><button class="glass-btn" id="roomStoryAll">All 24 chapters</button></div></div></div></div></div>${showLetter?`<div class="letter-overlay" id="letterOverlay"><div class="falling-letter"></div><div class="letter-card" id="letterCard"><span class="eyebrow">A LETTER FROM THE VILLAGE</span><h3>Dear ${$esc(name)},</h3><p>Christmas is in danger. Our tree has disappeared, and the village has lost its light. We need someone curious, kind and brave enough to help us find it.</p><p>Will you come with us?</p><strong>With hope,<br>The Winter Village</strong><button class="gold-btn" id="readLetter">Read the letter</button></div><div class="portal-card" id="portalCard"><span class="portal-ring"></span><h3>A voice comes through the light…</h3><p>“Come with us. The village is waiting.”</p><button class="gold-btn" id="enterPortal">Enter the magical world</button></div></div>`:''}</div>`,'home-modal');$('#exitRoom').onclick=()=>{closeModal();showPage('village')};$('#fireplaceOpening').onclick=()=>$('#roomCalendar').click();$('#roomCalendar').onclick=()=>{if(!activeHouse||!houseCode)return;$('#portalGlow')?.classList.add('active');closeModal();showPage('calendar')};$('#roomStory').onclick=()=>$('#roomStoryOverlay').classList.add('visible');$('#roomStoryContinue').onclick=()=>$('#roomStoryOverlay').classList.remove('visible');$('#roomStorySkip').onclick=()=>$('#roomStoryOverlay').classList.remove('visible');$('#roomStoryAll').onclick=openStoryIndex;$('#roomCat').onclick=()=>{$('#roomMessage').textContent='The cat purrs softly and curls up beside the warm fireplace.';$('#roomCat').classList.add('petted')};$('#roomTree').onclick=()=>{closeModal();showPage('village')};$('#openMailbox').onclick=openMailbox;$('#writeNote').onclick=writeVillageNote;if(showLetter){setTimeout(()=>$('#letterCard')?.classList.add('visible'),1800);$('#readLetter').onclick=()=>{$('#letterCard').classList.remove('visible');$('#portalGlow').classList.add('active');$('#portalCard').classList.add('visible');$('#roomMessage').textContent='A portal of light opens inside the fireplace.';answers.introSeen='yes';saveProgress()};$('#enterPortal').onclick=()=>{closeModal();teleportToNovel()}}}
 function todayAvailable(){const d=new Date();if(d.getMonth()!==11)return 5;return Math.max(5,Math.min(24,d.getDate()))}
 function renderCalendar(){
  const board=$('#calendarBoard');board.innerHTML='';const available=todayAvailable();
